@@ -1,0 +1,18 @@
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: parse done: 5485 fold records — the file's 5484, 1 built-in prelude records synthesised; store 953582 expression, 67 level, 38897 name nodes t=0.284s (parse 0.284s)
+con-ron: install 0/5485 inductive Eq t=0.303s
+con-ron: install 1000/5485 theorem Lean.Omega.LinearCombo.coordinate_eval_2 t=0.417s
+con-ron: install 2000/5485 theorem Tree3.Grid.lower2._proof_1_2 t=0.451s
+con-ron: install 3000/5485 theorem Lean.Grind.CommRing.Mon.mult.inj t=0.479s
+con-ron: install 4000/5485 theorem List.concat_eq_append t=0.498s
+con-ron: install 5000/5485 theorem Tree3.Measure.no_tally t=0.517s
+con-ron: install done: 5485/5485 declarations installed, 5296 checks pending; store 1026673 expression (1026673 persistent), 270 level, 39152 name nodes t=0.531s (install 0.247s)
+con-ron: check 1000/5296 theorem _private.Init.Data.Nat.Gcd.0.PSigma.casesOn._arg_pusher t=0.549s
+con-ron: check 2000/5296 definition _private.Init.Prelude.0.Nat.lt_of_le_of_ne.match_1_1 t=0.665s
+con-ron: check 3000/5296 theorem Lean.Grind.CommRing.Mon.mul.go.induct_unfolding t=0.812s
+con-ron: check 4000/5296 theorem Tree3.Binary.Spine.big._proof_1_2 t=1.536s
+con-ron: check 5000/5296 theorem Tree3.Measure.gain_mono t=2.206s
+con-ron: accepted 5484 declarations (--verified)
+con-ron: check done: 5296/5296 t=2.268s (check 1.737s)
+con-ron: done: parse 0.284s, install 0.247s, check 1.737s, 4 workers t=2.269s
+exit 0

@@ -1,0 +1,248 @@
+ctor TreeAudit.Rooted.mk type 936975
+(forallE V_0 : Sort@3,
+  (forallE pts_1 : (List@[0] V_0),
+    (forallE nodup_2 : (List.Nodup@[0] V_0 pts_1),
+      (forallE all_3 : (forallE x_3 : V_0,
+        (Membership.mem@[0, 0] V_0 (List@[0] V_0) (List.instMembership@[0] V_0) pts_1 x_3)),
+        (forallE label_4 : (forallE a_4 : V_0,
+          (Fin (OfNat.ofNat@[0] Nat 3 (instOfNatNat 3)))),
+          (forallE anc_5 : (forallE a_5 : V_0,
+            (forallE a_6 : V_0,
+              Sort@0)),
+            (forallE root_6 : V_0,
+              (forallE least_7 : (forallE x_7 : V_0,
+                (anc_5 root_6 x_7)),
+                (forallE refl_8 : (forallE x_8 : V_0,
+                  (anc_5 x_8 x_8)),
+                  (forallE trans_9 : (forallE x_9 : V_0,
+                    (forallE y_10 : V_0,
+                      (forallE z_11 : V_0,
+                        (forallE a_12 : (anc_5 x_9 y_10),
+                          (forallE a_13 : (anc_5 y_10 z_11),
+                            (anc_5 x_9 z_11)))))),
+                    (forallE anti_10 : (forallE x_10 : V_0,
+                      (forallE y_11 : V_0,
+                        (forallE a_12 : (anc_5 x_10 y_11),
+                          (forallE a_13 : (anc_5 y_11 x_10),
+                            (Eq@[3] V_0 x_10 y_11))))),
+                      (forallE path_11 : (forallE x_11 : V_0,
+                        (forallE y_12 : V_0,
+                          (forallE z_13 : V_0,
+                            (forallE a_14 : (anc_5 x_11 z_13),
+                              (forallE a_15 : (anc_5 y_12 z_13),
+                                (Or (anc_5 x_11 y_12) (anc_5 y_12 x_11))))))),
+                        TreeAudit.Rooted))))))))))))
+
+def TreeAudit.Rooted.label type 937029
+(forallE self_0 : TreeAudit.Rooted,
+  (forallE a_1 : (TreeAudit.Rooted.V self_0),
+    (Fin (OfNat.ofNat@[0] Nat 3 (instOfNatNat 3)))))
+value 937031
+(lam self_0 : TreeAudit.Rooted,
+  (proj TreeAudit.Rooted 4 self_0))
+
+def TreeAudit.Rooted.anc type 937035
+(forallE self_0 : TreeAudit.Rooted,
+  (forallE a_1 : (TreeAudit.Rooted.V self_0),
+    (forallE a_2 : (TreeAudit.Rooted.V self_0),
+      Sort@0)))
+value 937037
+(lam self_0 : TreeAudit.Rooted,
+  (proj TreeAudit.Rooted 5 self_0))
+
+def TreeAudit.Rooted.Inf type 937072
+(forallE T_0 : TreeAudit.Rooted,
+  (forallE v_1 : (TreeAudit.Rooted.V T_0),
+    (forallE x_2 : (TreeAudit.Rooted.V T_0),
+      (forallE y_3 : (TreeAudit.Rooted.V T_0),
+        Sort@0))))
+value 937177
+(lam T_0 : TreeAudit.Rooted,
+  (lam z_1 : (TreeAudit.Rooted.V T_0),
+    (lam x_2 : (TreeAudit.Rooted.V T_0),
+      (lam y_3 : (TreeAudit.Rooted.V T_0),
+        (And (TreeAudit.Rooted.anc T_0 z_1 x_2) (And (TreeAudit.Rooted.anc T_0 z_1 y_3) (forallE w_4 : (TreeAudit.Rooted.V T_0),
+          (forallE a_5 : (TreeAudit.Rooted.anc T_0 w_4 x_2),
+            (forallE a_6 : (TreeAudit.Rooted.anc T_0 w_4 y_3),
+              (TreeAudit.Rooted.anc T_0 w_4 z_1))))))))))
+
+def TreeAudit.Rooted.Child type 937035
+(forallE self_0 : TreeAudit.Rooted,
+  (forallE a_1 : (TreeAudit.Rooted.V self_0),
+    (forallE a_2 : (TreeAudit.Rooted.V self_0),
+      Sort@0)))
+value 937068
+(lam T_0 : TreeAudit.Rooted,
+  (lam x_1 : (TreeAudit.Rooted.V T_0),
+    (lam y_2 : (TreeAudit.Rooted.V T_0),
+      (And (TreeAudit.Rooted.anc T_0 x_1 y_2) (And (Ne@[3] (TreeAudit.Rooted.V T_0) x_1 y_2) (forallE z_3 : (TreeAudit.Rooted.V T_0),
+        (forallE a_4 : (TreeAudit.Rooted.anc T_0 x_1 z_3),
+          (forallE a_5 : (TreeAudit.Rooted.anc T_0 z_3 y_2),
+            (Or (Eq@[3] (TreeAudit.Rooted.V T_0) z_3 x_1) (Eq@[3] (TreeAudit.Rooted.V T_0) z_3 y_2))))))))))
+
+def TreeAudit.Rooted.Separate type 937072
+(forallE T_0 : TreeAudit.Rooted,
+  (forallE v_1 : (TreeAudit.Rooted.V T_0),
+    (forallE x_2 : (TreeAudit.Rooted.V T_0),
+      (forallE y_3 : (TreeAudit.Rooted.V T_0),
+        Sort@0))))
+value 937105
+(lam T_0 : TreeAudit.Rooted,
+  (lam v_1 : (TreeAudit.Rooted.V T_0),
+    (lam x_2 : (TreeAudit.Rooted.V T_0),
+      (lam y_3 : (TreeAudit.Rooted.V T_0),
+        (Exists@[3] (TreeAudit.Rooted.V T_0) (lam i_4 : (TreeAudit.Rooted.V T_0),
+          (Exists@[3] (TreeAudit.Rooted.V T_0) (lam j_5 : (TreeAudit.Rooted.V T_0),
+            (And (TreeAudit.Rooted.Child T_0 v_1 i_4) (And (TreeAudit.Rooted.Child T_0 v_1 j_5) (And (Ne@[3] (TreeAudit.Rooted.V T_0) i_4 j_5) (And (TreeAudit.Rooted.anc T_0 i_4 x_2) (TreeAudit.Rooted.anc T_0 j_5 y_3)))))))))))))
+
+def TreeAudit.Rooted.Wiki type 937109
+(forallE R_0 : TreeAudit.Rule,
+  (forallE T_1 : TreeAudit.Rooted,
+    (forallE U_2 : TreeAudit.Rooted,
+      Sort@0)))
+value 937159
+(lam R_0 : TreeAudit.Rule,
+  (lam T_1 : TreeAudit.Rooted,
+    (lam U_2 : TreeAudit.Rooted,
+      (Exists@[3] (forallE a_3 : (TreeAudit.Rooted.V T_1),
+        (TreeAudit.Rooted.V U_2)) (lam f_3 : (forallE a_3 : (TreeAudit.Rooted.V T_1),
+        (TreeAudit.Rooted.V U_2)),
+        (And (Function.Injective@[3, 3] (TreeAudit.Rooted.V T_1) (TreeAudit.Rooted.V U_2) f_3) (And (forallE x_4 : (TreeAudit.Rooted.V T_1),
+          (R_0 (TreeAudit.Rooted.label T_1 x_4) (TreeAudit.Rooted.label U_2 (f_3 x_4)))) (And (forallE x_4 : (TreeAudit.Rooted.V T_1),
+          (forallE y_5 : (TreeAudit.Rooted.V T_1),
+            (forallE a_6 : (TreeAudit.Rooted.anc T_1 x_4 y_5),
+              (TreeAudit.Rooted.anc U_2 (f_3 x_4) (f_3 y_5))))) (forallE v_4 : (TreeAudit.Rooted.V T_1),
+          (forallE x_5 : (TreeAudit.Rooted.V T_1),
+            (forallE y_6 : (TreeAudit.Rooted.V T_1),
+              (forallE a_7 : (TreeAudit.Rooted.Child T_1 v_4 x_5),
+                (forallE a_8 : (TreeAudit.Rooted.Child T_1 v_4 y_6),
+                  (forallE a_9 : (Ne@[3] (TreeAudit.Rooted.V T_1) x_5 y_6),
+                    (TreeAudit.Rooted.Separate U_2 (f_3 v_4) (f_3 x_5) (f_3 y_6))))))))))))))))
+
+def TreeAudit.Rooted.Meets type 937109
+(forallE R_0 : TreeAudit.Rule,
+  (forallE T_1 : TreeAudit.Rooted,
+    (forallE U_2 : TreeAudit.Rooted,
+      Sort@0)))
+value 937196
+(lam R_0 : TreeAudit.Rule,
+  (lam T_1 : TreeAudit.Rooted,
+    (lam U_2 : TreeAudit.Rooted,
+      (Exists@[3] (forallE a_3 : (TreeAudit.Rooted.V T_1),
+        (TreeAudit.Rooted.V U_2)) (lam f_3 : (forallE a_3 : (TreeAudit.Rooted.V T_1),
+        (TreeAudit.Rooted.V U_2)),
+        (And (Function.Injective@[3, 3] (TreeAudit.Rooted.V T_1) (TreeAudit.Rooted.V U_2) f_3) (And (forallE x_4 : (TreeAudit.Rooted.V T_1),
+          (R_0 (TreeAudit.Rooted.label T_1 x_4) (TreeAudit.Rooted.label U_2 (f_3 x_4)))) (forallE z_4 : (TreeAudit.Rooted.V T_1),
+          (forallE x_5 : (TreeAudit.Rooted.V T_1),
+            (forallE y_6 : (TreeAudit.Rooted.V T_1),
+              (forallE a_7 : (TreeAudit.Rooted.Inf T_1 z_4 x_5 y_6),
+                (TreeAudit.Rooted.Inf U_2 (f_3 z_4) (f_3 x_5) (f_3 y_6)))))))))))))
+
+def TreeAudit.Position type 4847
+(forallE n_0 : Nat,
+  Sort@3)
+value 950272
+(lam n_0 : Nat,
+  (Subtype@[3] Nat (lam i_1 : Nat,
+    (And (LE.le@[0] Nat instLENat (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) i_1) (LE.le@[0] Nat instLENat i_1 n_0)))))
+
+def TreeAudit.Admissible type 443
+(forallE a_0 : Nat,
+  Sort@0)
+value 950335
+(lam n_0 : Nat,
+  (Exists@[55] (forallE a_1 : (TreeAudit.Position n_0),
+    TreeAudit.Rooted) (lam t_1 : (forallE a_1 : (TreeAudit.Position n_0),
+    TreeAudit.Rooted),
+    (And (forallE i_2 : (TreeAudit.Position n_0),
+      (LE.le@[0] Nat instLENat (List.length@[0] (TreeAudit.Rooted.V (t_1 i_2)) (TreeAudit.Rooted.pts (t_1 i_2))) (Subtype.val@[3] Nat (lam i_3 : Nat,
+        (And (LE.le@[0] Nat instLENat (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) i_3) (LE.le@[0] Nat instLENat i_3 n_0))) i_2))) (forallE i_2 : (TreeAudit.Position n_0),
+      (forallE j_3 : (TreeAudit.Position n_0),
+        (forallE a_4 : (LT.lt@[0] Nat instLTNat (Subtype.val@[3] Nat (lam i_4 : Nat,
+          (And (LE.le@[0] Nat instLENat (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) i_4) (LE.le@[0] Nat instLENat i_4 n_0))) i_2) (Subtype.val@[3] Nat (lam i_4 : Nat,
+          (And (LE.le@[0] Nat instLENat (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) i_4) (LE.le@[0] Nat instLENat i_4 n_0))) j_3)),
+          (Not (Exists@[3] (forallE a_5 : (TreeAudit.Rooted.V (t_1 i_2)),
+            (TreeAudit.Rooted.V (t_1 j_3))) (lam f_5 : (forallE a_5 : (TreeAudit.Rooted.V (t_1 i_2)),
+            (TreeAudit.Rooted.V (t_1 j_3))),
+            (And (Function.Injective@[3, 3] (TreeAudit.Rooted.V (t_1 i_2)) (TreeAudit.Rooted.V (t_1 j_3)) f_5) (And (forallE x_6 : (TreeAudit.Rooted.V (t_1 i_2)),
+              (Eq@[3] (Fin (OfNat.ofNat@[0] Nat 3 (instOfNatNat 3))) (TreeAudit.Rooted.label (t_1 i_2) x_6) (TreeAudit.Rooted.label (t_1 j_3) (f_5 x_6)))) (forallE z_6 : (TreeAudit.Rooted.V (t_1 i_2)),
+              (forallE x_7 : (TreeAudit.Rooted.V (t_1 i_2)),
+                (forallE y_8 : (TreeAudit.Rooted.V (t_1 i_2)),
+                  (forallE a_9 : (TreeAudit.Rooted.Inf (t_1 i_2) z_6 x_7 y_8),
+                    (TreeAudit.Rooted.Inf (t_1 j_3) (f_5 z_6) (f_5 x_7) (f_5 y_8))))))))))))))))))
+
+thm TreeAudit.one_based_iff type 951954
+(forallE n_0 : Nat,
+  (Iff (TreeAudit.Admissible n_0) (Tree3.Reach n_0)))
+
+thm TreeAudit.one_based_result type 951981
+(Exists@[3] Nat (lam N_0 : Nat,
+  (And (TreeAudit.Admissible N_0) (And (forallE n_1 : Nat,
+    (forallE a_2 : (TreeAudit.Admissible n_1),
+      (LE.le@[0] Nat instLENat n_1 N_0))) (Eq@[3] Nat (Nat.mod N_0 (Nat.pow (OfNat.ofNat@[0] Nat 10 (instOfNatNat 10)) (OfNat.ofNat@[0] Nat 100 (instOfNatNat 100)))) (OfNat.ofNat@[0] Nat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943 (instOfNatNat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))))))
+
+def Tree3.IsTREE3 type 443
+(forallE a_0 : Nat,
+  Sort@0)
+value 6202
+(lam N_0 : Nat,
+  (And (Tree3.Reach N_0) (forallE n_1 : Nat,
+    (forallE a_2 : (Tree3.Reach n_1),
+      (LE.le@[0] Nat instLENat n_1 N_0)))))
+
+def Tree3.Reach type 443
+(forallE a_0 : Nat,
+  Sort@0)
+value 6195
+(lam n_0 : Nat,
+  (Exists@[3] (forallE a_1 : Nat,
+    Tree3.RT) (lam x_1 : (forallE a_1 : Nat,
+    Tree3.RT),
+    (Tree3.BadAt (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) n_0 x_1))))
+
+def Tree3.BadAt type 6165
+(forallE p_0 : Nat,
+  (forallE n_1 : Nat,
+    (forallE x_2 : (forallE a_2 : Nat,
+      Tree3.RT),
+      Sort@0)))
+value 6186
+(lam p_0 : Nat,
+  (lam n_1 : Nat,
+    (lam x_2 : (forallE a_2 : Nat,
+      Tree3.RT),
+      (And (forallE i_3 : Nat,
+        (forallE a_4 : (LT.lt@[0] Nat instLTNat i_3 n_1),
+          (LE.le@[0] Nat instLENat (Tree3.sz (x_2 i_3)) (HAdd.hAdd@[0, 0, 0] Nat Nat Nat (instHAdd@[0] Nat instAddNat) p_0 i_3)))) (forallE i_3 : Nat,
+        (forallE j_4 : Nat,
+          (forallE a_5 : (LT.lt@[0] Nat instLTNat i_3 j_4),
+            (forallE a_6 : (LT.lt@[0] Nat instLTNat j_4 n_1),
+              (Not (Tree3.Emb (x_2 i_3) (x_2 j_4)))))))))))
+
+def Tree3.VertexReach type 443
+(forallE a_0 : Nat,
+  Sort@0)
+value 918991
+(lam n_0 : Nat,
+  (Exists@[3] (forallE a_1 : (Fin n_0),
+    Tree3.RT) (lam x_1 : (forallE a_1 : (Fin n_0),
+    Tree3.RT),
+    (And (forallE i_2 : (Fin n_0),
+      (LE.le@[0] Nat instLENat (List.length@[0] (Tree3.V (x_1 i_2)) (Tree3.V.vertices (x_1 i_2))) (HAdd.hAdd@[0, 0, 0] Nat Nat Nat (instHAdd@[0] Nat instAddNat) (OfNat.ofNat@[0] Nat 1 (instOfNatNat 1)) (Fin.val n_0 i_2)))) (forallE i_2 : (Fin n_0),
+      (forallE j_3 : (Fin n_0),
+        (forallE a_4 : (LT.lt@[0] (Fin n_0) (instLTFin n_0) i_2 j_3),
+          (Not (Exists@[3] (forallE a_5 : (Tree3.V (x_1 i_2)),
+            (Tree3.V (x_1 j_3))) (lam f_5 : (forallE a_5 : (Tree3.V (x_1 i_2)),
+            (Tree3.V (x_1 j_3))),
+            (And (Function.Injective@[3, 3] (Tree3.V (x_1 i_2)) (Tree3.V (x_1 j_3)) f_5) (And (forallE a_6 : (Tree3.V (x_1 i_2)),
+              (Eq@[3] Tree3.Color (Tree3.V.label (x_1 j_3) (f_5 a_6)) (Tree3.V.label (x_1 i_2) a_6))) (forallE a_6 : (Tree3.V (x_1 i_2)),
+              (forallE b_7 : (Tree3.V (x_1 i_2)),
+                (Eq@[3] (Tree3.V (x_1 j_3)) (Tree3.V.lca (x_1 j_3) (f_5 a_6) (f_5 b_7)) (f_5 (Tree3.V.lca (x_1 i_2) a_6 b_7)))))))))))))))))
+
+thm Tree3.vertex_result type 925597
+(Exists@[3] Nat (lam N_0 : Nat,
+  (And (Tree3.VertexReach N_0) (And (forallE n_1 : Nat,
+    (forallE a_2 : (Tree3.VertexReach n_1),
+      (LE.le@[0] Nat instLENat n_1 N_0))) (Eq@[3] Nat (HMod.hMod@[0, 0, 0] Nat Nat Nat (instHMod@[0] Nat Nat.instMod) N_0 (HPow.hPow@[0, 0, 0] Nat Nat Nat (instHPow@[0, 0] Nat Nat (instPowNat@[0] Nat instNatPowNat)) (OfNat.ofNat@[0] Nat 10 (instOfNatNat 10)) (OfNat.ofNat@[0] Nat 100 (instOfNatNat 100)))) (OfNat.ofNat@[0] Nat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943 (instOfNatNat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))))))
+
+exit 0

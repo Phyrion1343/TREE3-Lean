@@ -1,0 +1,19 @@
+TreeAudit.one_based_result :
+  ∃ N,
+    Admissible N ∧
+      (∀ (n : Nat), Admissible n → n ≤ N) ∧
+        N.mod (Nat.pow 10 100) =
+          7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+'TreeAudit.one_based_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.one_based_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.two_positions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.Rooted.wiki_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.represent' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.embedding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.attain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.wiki_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.standard_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.labels_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0

@@ -1,0 +1,51 @@
+{
+  "export_file_path": "WikiCheck.ndjson",
+  "use_stdin": false,
+  "num_threads": 4,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "TreeAudit.Rooted",
+    "TreeAudit.Position",
+    "TreeAudit.Admissible",
+    "TreeAudit.index_iff",
+    "TreeAudit.one_based_iff",
+    "TreeAudit.one_based_result",
+    "TreeAudit.two_positions",
+    "TreeAudit.Rooted.Inf",
+    "TreeAudit.Rooted.Child",
+    "TreeAudit.Rooted.Separate",
+    "TreeAudit.Rooted.Wiki",
+    "TreeAudit.Rooted.Meets",
+    "TreeAudit.Rooted.Attain",
+    "TreeAudit.Rooted.Maximum",
+    "TreeAudit.Rooted.wiki_iff",
+    "TreeAudit.Rooted.exists_inf",
+    "TreeAudit.represent",
+    "TreeAudit.embedding_iff",
+    "TreeAudit.attain_iff",
+    "TreeAudit.wiki_reach",
+    "TreeAudit.maximum_iff",
+    "TreeAudit.standard_result",
+    "TreeAudit.labels_differ",
+    "TreeAudit.ordered_bound",
+    "Tree3.tree3_mod",
+    "Tree3.vertex_result",
+    "Tree3.VertexReach",
+    "Tree3.BadAt",
+    "Tree3.IsTREE3"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 110
+  }
+}

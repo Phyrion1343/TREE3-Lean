@@ -1,0 +1,27 @@
+{
+  "export_file_path": "Tree3.ndjson",
+  "use_stdin": false,
+  "num_threads": 4,
+  "stack_size_bytes": 67108864,
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "unpermitted_axiom_hard_error": true,
+  "nat_extension": true,
+  "string_extension": true,
+  "print_success_message": true,
+  "pp_declars": [
+    "Tree3.tree3_mod",
+    "Tree3.vertex_result",
+    "Tree3.VertexReach",
+    "Tree3.BadAt",
+    "Tree3.IsTREE3"
+  ],
+  "pp_to_stdout": true,
+  "pp_options": {
+    "proofs": false,
+    "width": 110
+  }
+}

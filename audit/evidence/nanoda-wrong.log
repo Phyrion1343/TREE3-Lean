@@ -1,0 +1,8 @@
+
+thread 'thread_3' (3616) panicked at src\tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (23764) panicked at src\tc.rs:173:26:
+A thread in `check_all_declars` panicked while being joined: Any { .. }
+exit 101

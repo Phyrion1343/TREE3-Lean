@@ -1,0 +1,18 @@
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6', 'version': '4.33.1'}}
+file Tree3.ndjson sha256 dc2081d7861924230a58adb9cb7b4ec7b4c636906decae8f04142bebb6c27da1
+records {'meta': 1, 'inductive': 166, 'def': 1685, 'thm': 3521, 'axiom': 3, 'quot': 4, 'opaque': 2} expressions 936938
+axiom declarations ['Classical.choice', 'Quot.sound', 'propext']
+references to ['Lean.ofReduceBool', 'Lean.ofReduceNat', 'Lean.trustCompiler', 'sorryAx'] found []
+theorem Tree3.tree3_mod type 713583 proof 918148
+theorem Tree3.vertex_result type 925597 proof 925639
+theorem Tree3.shape type 925645 proof 925685
+theorem Tree3.V.emb_iff_induced type 928623 proof 928636
+theorem Tree3.V.bijective_of_size type 936587 proof 936937
+theorem Tree3.V.nodup_vertices type 928802 proof 929809
+theorem Tree3.V.mem_vertices type 936336 proof 936493
+theorem Tree3.V.lca_greatest type 927026 proof 927482
+theorem Tree3.V.lca_common type 926687 proof 927013
+decimal literal in Tree3.tree3_mod 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+PASS
+negative test Wrong.ndjson WrongLastDigit type 936942 proof 918148 modified literal 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794944
+exit 0

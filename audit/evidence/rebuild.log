@@ -1,0 +1,129 @@
+nanoda_bin.exe de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8
+con-ron.exe 4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40
+con-leche.exe 4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0
+independent arithmetic sample 110 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+independent arithmetic sample 111 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+independent arithmetic sample 200 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
++ lean --version
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release) exit 0
++ lean -o Tree3Standalone.olean Tree3Standalone.lean
+e3.V.emb_iff_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.V.lca_greatest' depends on axioms: [propext]
+'Tree3.V.nodup_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.mem_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.size_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.bijective_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_result' depends on axioms: [propext, Classical.choice, Quot.sound] exit 0
++ lean -o WikiOrder.olean WikiOrder.lean
+ exit 0
++ lean -o WikiRepresent.olean WikiRepresent.lean
+ exit 0
++ lean -o WikiCheck.olean WikiCheck.lean
+t.embedding_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.attain_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.wiki_reach' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.maximum_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.standard_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.labels_differ' depends on axioms: [propext, Classical.choice, Quot.sound]
+'TreeAudit.ordered_bound' depends on axioms: [propext, Classical.choice, Quot.sound] exit 0
+rebuilt Tree3.ndjson dc2081d7861924230a58adb9cb7b4ec7b4c636906decae8f04142bebb6c27da1 identical to bundled file True
++ python check_export.py Tree3.ndjson --negative Wrong.ndjson
+size type 936587 proof 936937
+
+theorem Tree3.V.nodup_vertices type 928802 proof 929809
+
+theorem Tree3.V.mem_vertices type 936336 proof 936493
+
+theorem Tree3.V.lca_greatest type 927026 proof 927482
+
+theorem Tree3.V.lca_common type 926687 proof 927013
+
+decimal literal in Tree3.tree3_mod 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+
+PASS
+
+negative test Wrong.ndjson WrongLastDigit type 936942 proof 918148 modified literal 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794944 exit 0
++ nanoda_bin.exe nanoda.json
+And (forall (i : Nat), LT.lt i n → LE.le (Tree3.sz (x i)) (HAdd.hAdd p i))
+    (forall (i j : Nat), LT.lt i j → LT.lt j n → Not (Tree3.Emb (x i) (x j)))
+
+def Tree3.IsTREE3 (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Tree3.Reach a._@._internal._hyg.0) (forall (n : Nat), Tree3.Reach n → LE.le n a._@._internal._hyg.0)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 5786 declarations with no errors exit 0
++ con-ron.exe --verified --jobs=4 Tree3.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 5381 declarations (--verified) exit 0
++ con-leche.exe --verified --jobs=4 Tree3.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 5381 declarations (--verified) exit 0
+rebuilt WikiCheck.ndjson 69d920adf41ea96d4a4c74a517fad1bd1a26b894715ef781b15529b94750b286 identical to bundled file True
++ python check_export.py WikiCheck.ndjson --wiki
+iff type 949094 proof 949149
+
+theorem TreeAudit.standard_result type 949166 proof 949228
+
+theorem TreeAudit.labels_differ type 949471 proof 949759
+
+theorem TreeAudit.ordered_bound type 949780 proof 950267
+
+theorem TreeAudit.index_iff type 951510 proof 951952
+
+theorem TreeAudit.one_based_iff type 951954 proof 951967
+
+theorem TreeAudit.one_based_result type 951981 proof 952015
+
+theorem TreeAudit.two_positions type 953405 proof 953577
+
+decimal literal in Tree3.tree3_mod 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+
+PASS exit 0
++ nanoda_bin.exe nanoda-wiki.json
+And (forall (i : Nat), LT.lt i n → LE.le (Tree3.sz (x i)) (HAdd.hAdd p i))
+    (forall (i j : Nat), LT.lt i j → LT.lt j n → Not (Tree3.Emb (x i) (x j)))
+
+def Tree3.IsTREE3 (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Tree3.Reach a._@._internal._hyg.0) (forall (n : Nat), Tree3.Reach n → LE.le n a._@._internal._hyg.0)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 5895 declarations with no errors exit 0
++ con-ron.exe --verified --jobs=4 WikiCheck.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 5484 declarations (--verified) exit 0
++ con-leche.exe --verified --jobs=4 WikiCheck.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 5484 declarations (--verified) exit 0
++ python read_terms.py
+(Tree3.VertexReach n_1),
+
+      (LE.le@[0] Nat instLENat n_1 N_0))) (Eq@[3] Nat (HMod.hMod@[0, 0, 0] Nat Nat Nat (instHMod@[0] Nat Nat.instMod) N_0 (HPow.hPow@[0, 0, 0] Nat Nat Nat (instHPow@[0, 0] Nat Nat (instPowNat@[0] Nat instNatPowNat)) (OfNat.ofNat@[0] Nat 10 (instOfNatNat 10)) (OfNat.ofNat@[0] Nat 100 (instOfNatNat 100)))) (OfNat.ofNat@[0] Nat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943 (instOfNatNat 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943))))))) exit 0
+Expect three rejections of the modified last digit.
++ nanoda_bin.exe nanoda-wrong.json
+thread 'thread_1' (24624) panicked at src\tc.rs:955:71:
+assertion failed: self.def_eq(u, v)
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+thread 'main' (27112) panicked at src\tc.rs:173:26:
+A thread in `check_all_declars` panicked while being joined: Any { .. } exit 101
++ con-ron.exe --verified --jobs=4 Wrong.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: rejected: type mismatch in theorem [at theorem WrongLastDigit, fold position 5382] (--verified) t=2.004s exit 1
++ con-leche.exe --verified --jobs=4 Wrong.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: invalid: type mismatch in theorem WrongLastDigit [at theorem WrongLastDigit, fold position 5382] (--verified) t=3.9s exit 1
+PASS: both positive inputs checked and the altered digit rejected.
+exit 0

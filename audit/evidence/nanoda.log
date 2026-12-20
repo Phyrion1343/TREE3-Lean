@@ -1,0 +1,46 @@
+theorem Tree3.tree3_mod :
+  Eq (HMod.hMod Tree3.TREE3 (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+    (OfNat.ofNat
+      7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943) :=
+  _
+
+theorem Tree3.vertex_result :
+  Exists
+    (fun (N : Nat) =>
+    And (Tree3.VertexReach N)
+      (And (forall (n : Nat), Tree3.VertexReach n → LE.le n N)
+        (Eq (HMod.hMod N (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+          (OfNat.ofNat
+            7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))) :=
+  _
+
+def Tree3.VertexReach (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Exists
+    (fun (x : Fin a._@._internal._hyg.0 → Tree3.RT) =>
+    And
+      (forall (i : Fin a._@._internal._hyg.0),
+      LE.le (List.length (Tree3.V.vertices (x i))) (HAdd.hAdd (OfNat.ofNat 1) (Fin.val i)))
+      (forall (i j : Fin a._@._internal._hyg.0),
+      LT.lt i j → Not
+        (Exists
+          (fun (f : Tree3.V (x i) → Tree3.V (x j)) =>
+          And (Function.Injective f)
+            (And (forall (a : Tree3.V (x i)), Eq (Tree3.V.label (f a)) (Tree3.V.label a))
+              (forall (a b : Tree3.V (x i)), Eq (Tree3.V.lca (f a) (f b)) (f (Tree3.V.lca a b))))))))
+
+def Tree3.BadAt (p n : Nat) (x : Nat → Tree3.RT) : Sort 0 :=
+  And (forall (i : Nat), LT.lt i n → LE.le (Tree3.sz (x i)) (HAdd.hAdd p i))
+    (forall (i j : Nat), LT.lt i j → LT.lt j n → Not (Tree3.Emb (x i) (x j)))
+
+def Tree3.IsTREE3 (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Tree3.Reach a._@._internal._hyg.0) (forall (n : Nat), Tree3.Reach n → LE.le n a._@._internal._hyg.0)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 5786 declarations with no errors
+exit 0

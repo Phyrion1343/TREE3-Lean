@@ -1,0 +1,226 @@
+inductive TreeAudit.Rooted : Type 1
+
+def TreeAudit.Position (n : Nat) : Type 0 :=
+  Subtype (fun (i : Nat) => And (LE.le (OfNat.ofNat 1) i) (LE.le i n))
+
+def TreeAudit.Admissible (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Exists
+    (fun (t : TreeAudit.Position a._@._internal._hyg.0 → TreeAudit.Rooted) =>
+    And
+      (forall (i : TreeAudit.Position a._@._internal._hyg.0),
+      LE.le (List.length (TreeAudit.Rooted.pts (t i))) (Subtype.val i))
+      (forall (i j : TreeAudit.Position a._@._internal._hyg.0),
+      LT.lt (Subtype.val i) (Subtype.val j) → Not
+        (Exists
+          (fun (f : TreeAudit.Rooted.V (t i) → TreeAudit.Rooted.V (t j)) =>
+          And (Function.Injective f)
+            (And
+              (forall (x : TreeAudit.Rooted.V (t i)),
+              Eq (TreeAudit.Rooted.label (t i) x) (TreeAudit.Rooted.label (t j) (f x)))
+              (forall (z x y : TreeAudit.Rooted.V (t i)),
+              TreeAudit.Rooted.Inf (t i) z x y → TreeAudit.Rooted.Inf (t j) (f z) (f x) (f y)))))))
+
+theorem TreeAudit.index_iff (n : Nat) :
+  Iff (TreeAudit.Admissible n) (TreeAudit.Rooted.Attain (TreeAudit.Rooted.Meets Eq) n) :=
+  _
+
+theorem TreeAudit.one_based_iff (n : Nat) : Iff (TreeAudit.Admissible n) (Tree3.Reach n) := _
+
+theorem TreeAudit.one_based_result :
+  Exists
+    (fun (N : Nat) =>
+    And (TreeAudit.Admissible N)
+      (And (forall (n : Nat), TreeAudit.Admissible n → LE.le n N)
+        (Eq (Nat.mod N (Nat.pow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+          (OfNat.ofNat
+            7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))) :=
+  _
+
+theorem TreeAudit.two_positions :
+  let x : Fin (OfNat.ofNat 2) → TreeAudit.Rooted :=
+    fun (i : Fin (OfNat.ofNat 2)) =>
+    ite (Eq (Fin.val i) (OfNat.ofNat 0)) (TreeAudit.one (OfNat.ofNat 0)) (TreeAudit.one (OfNat.ofNat 1));
+  And
+    (forall (i : Fin (OfNat.ofNat 2)),
+    LE.le (List.length (TreeAudit.Rooted.pts (x i))) (HAdd.hAdd (Fin.val i) (OfNat.ofNat 1)))
+    (And (forall (i j : Fin (OfNat.ofNat 2)), LT.lt i j → Not (TreeAudit.Rooted.Wiki Eq (x i) (x j)))
+      (TreeAudit.Rooted.Wiki
+        (fun (x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14 :
+            Fin (OfNat.ofNat 3)) =>
+        LE.le x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14)
+        (x (OfNat.ofNat 0)) (x (OfNat.ofNat 1)))) :=
+  _
+
+def TreeAudit.Rooted.Inf (T : TreeAudit.Rooted) (v x y : TreeAudit.Rooted.V T) : Sort 0 :=
+  And (TreeAudit.Rooted.anc T v x)
+    (And (TreeAudit.Rooted.anc T v y)
+      (forall (w : TreeAudit.Rooted.V T),
+      TreeAudit.Rooted.anc T w x → TreeAudit.Rooted.anc T w y → TreeAudit.Rooted.anc T w v))
+
+def TreeAudit.Rooted.Child (self : TreeAudit.Rooted)
+  (a._@._internal._hyg.0 a._@._internal._hyg.0 : TreeAudit.Rooted.V self) :
+  Sort 0 :=
+  And (TreeAudit.Rooted.anc self a._@._internal._hyg.0 a._@._internal._hyg.0)
+    (And (Ne a._@._internal._hyg.0 a._@._internal._hyg.0)
+      (forall (z : TreeAudit.Rooted.V self),
+      TreeAudit.Rooted.anc self a._@._internal._hyg.0 z → TreeAudit.Rooted.anc self z
+          a._@._internal._hyg.0 →
+      Or (Eq z a._@._internal._hyg.0) (Eq z a._@._internal._hyg.0)))
+
+def TreeAudit.Rooted.Separate (T : TreeAudit.Rooted) (v x y : TreeAudit.Rooted.V T) : Sort 0 :=
+  Exists
+    (fun (i : TreeAudit.Rooted.V T) =>
+    Exists
+      (fun (j : TreeAudit.Rooted.V T) =>
+      And (TreeAudit.Rooted.Child T v i)
+        (And (TreeAudit.Rooted.Child T v j)
+          (And (Ne i j) (And (TreeAudit.Rooted.anc T i x) (TreeAudit.Rooted.anc T j y))))))
+
+def TreeAudit.Rooted.Wiki (R : TreeAudit.Rule) (T U : TreeAudit.Rooted) : Sort 0 :=
+  Exists
+    (fun (f : TreeAudit.Rooted.V T → TreeAudit.Rooted.V U) =>
+    And (Function.Injective f)
+      (And
+        (forall (x : TreeAudit.Rooted.V T), R (TreeAudit.Rooted.label T x) (TreeAudit.Rooted.label U (f x)))
+        (And
+          (forall (x y : TreeAudit.Rooted.V T),
+          TreeAudit.Rooted.anc T x y → TreeAudit.Rooted.anc U (f x) (f y))
+          (forall (v x y : TreeAudit.Rooted.V T),
+          TreeAudit.Rooted.Child T v x → TreeAudit.Rooted.Child T v y → Ne x y →
+          TreeAudit.Rooted.Separate U (f v) (f x) (f y)))))
+
+def TreeAudit.Rooted.Meets (R : TreeAudit.Rule) (T U : TreeAudit.Rooted) : Sort 0 :=
+  Exists
+    (fun (f : TreeAudit.Rooted.V T → TreeAudit.Rooted.V U) =>
+    And (Function.Injective f)
+      (And
+        (forall (x : TreeAudit.Rooted.V T), R (TreeAudit.Rooted.label T x) (TreeAudit.Rooted.label U (f x)))
+        (forall (z x y : TreeAudit.Rooted.V T),
+        TreeAudit.Rooted.Inf T z x y → TreeAudit.Rooted.Inf U (f z) (f x) (f y))))
+
+def TreeAudit.Rooted.Attain (E : TreeAudit.Rooted → TreeAudit.Rooted → Sort 0)
+  (a._@._internal._hyg.0 : Nat) :
+  Sort 0 :=
+  Exists
+    (fun (x : Fin a._@._internal._hyg.0 → TreeAudit.Rooted) =>
+    And
+      (forall (j : Fin a._@._internal._hyg.0),
+      LE.le (List.length (TreeAudit.Rooted.pts (x j))) (HAdd.hAdd (Fin.val j) (OfNat.ofNat 1)))
+      (forall (i j : Fin a._@._internal._hyg.0), LT.lt i j → Not (E (x i) (x j))))
+
+def TreeAudit.Rooted.Maximum (E : TreeAudit.Rooted → TreeAudit.Rooted → Sort 0)
+  (a._@._internal._hyg.0 : Nat) :
+  Sort 0 :=
+  And (TreeAudit.Rooted.Attain E a._@._internal._hyg.0)
+    (forall (n : Nat), TreeAudit.Rooted.Attain E n → LE.le n a._@._internal._hyg.0)
+
+theorem TreeAudit.Rooted.wiki_iff :
+  forall {T U : TreeAudit.Rooted} {R : TreeAudit.Rule},
+  Iff (TreeAudit.Rooted.Wiki R T U) (TreeAudit.Rooted.Meets R T U) :=
+  _
+
+theorem TreeAudit.Rooted.exists_inf (T : TreeAudit.Rooted) (x y : TreeAudit.Rooted.V T) :
+  Exists (fun (z : TreeAudit.Rooted.V T) => TreeAudit.Rooted.Inf T z x y) :=
+  _
+
+theorem TreeAudit.represent (T : TreeAudit.Rooted) :
+  Exists
+    (fun (s : Tree3.RT) =>
+    Exists
+      (fun (f : TreeAudit.Rooted.V (TreeAudit.fromRT s) → TreeAudit.Rooted.V T) =>
+      TreeAudit.Iso (TreeAudit.fromRT s) T f)) :=
+  _
+
+theorem TreeAudit.embedding_iff :
+  forall {s t : Tree3.RT},
+  Iff (TreeAudit.Rooted.Wiki Eq (TreeAudit.fromRT s) (TreeAudit.fromRT t)) (Tree3.Emb s t) :=
+  _
+
+theorem TreeAudit.attain_iff (n : Nat) :
+  Iff (TreeAudit.Rooted.Attain (TreeAudit.Rooted.Meets Eq) n) (Tree3.VertexReach n) :=
+  _
+
+theorem TreeAudit.wiki_reach (n : Nat) :
+  Iff (TreeAudit.Rooted.Attain (TreeAudit.Rooted.Wiki Eq) n) (Tree3.Reach n) :=
+  _
+
+theorem TreeAudit.maximum_iff (N : Nat) :
+  Iff (TreeAudit.Rooted.Maximum (TreeAudit.Rooted.Meets Eq) N) (Tree3.IsTREE3 N) :=
+  _
+
+theorem TreeAudit.standard_result :
+  Exists
+    (fun (N : Nat) =>
+    And (TreeAudit.Rooted.Maximum (TreeAudit.Rooted.Meets Eq) N)
+      (And (TreeAudit.Rooted.Maximum (TreeAudit.Rooted.Wiki Eq) N)
+        (Eq (HMod.hMod N (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+          (OfNat.ofNat
+            7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))) :=
+  _
+
+theorem TreeAudit.labels_differ :
+  And
+    (TreeAudit.Rooted.Wiki
+      (fun (x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14 :
+          Fin (OfNat.ofNat 3)) =>
+      LE.le x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14)
+      (TreeAudit.one (OfNat.ofNat 0)) (TreeAudit.one (OfNat.ofNat 1)))
+    (Not (TreeAudit.Rooted.Wiki Eq (TreeAudit.one (OfNat.ofNat 0)) (TreeAudit.one (OfNat.ofNat 1)))) :=
+  _
+
+theorem TreeAudit.ordered_bound :
+  forall {n : Nat},
+  TreeAudit.Rooted.Attain
+      (TreeAudit.Rooted.Wiki
+        (fun (x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14 :
+            Fin (OfNat.ofNat 3)) =>
+        LE.le x1._@.WikiCheck.2055526849._hygCtx._hyg.14 x2._@.WikiCheck.2055526849._hygCtx._hyg.14)) n →
+  LE.le n Tree3.TREE3 :=
+  _
+
+theorem Tree3.tree3_mod :
+  Eq (HMod.hMod Tree3.TREE3 (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+    (OfNat.ofNat
+      7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943) :=
+  _
+
+theorem Tree3.vertex_result :
+  Exists
+    (fun (N : Nat) =>
+    And (Tree3.VertexReach N)
+      (And (forall (n : Nat), Tree3.VertexReach n → LE.le n N)
+        (Eq (HMod.hMod N (HPow.hPow (OfNat.ofNat 10) (OfNat.ofNat 100)))
+          (OfNat.ofNat
+            7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943)))) :=
+  _
+
+def Tree3.VertexReach (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  Exists
+    (fun (x : Fin a._@._internal._hyg.0 → Tree3.RT) =>
+    And
+      (forall (i : Fin a._@._internal._hyg.0),
+      LE.le (List.length (Tree3.V.vertices (x i))) (HAdd.hAdd (OfNat.ofNat 1) (Fin.val i)))
+      (forall (i j : Fin a._@._internal._hyg.0),
+      LT.lt i j → Not
+        (Exists
+          (fun (f : Tree3.V (x i) → Tree3.V (x j)) =>
+          And (Function.Injective f)
+            (And (forall (a : Tree3.V (x i)), Eq (Tree3.V.label (f a)) (Tree3.V.label a))
+              (forall (a b : Tree3.V (x i)), Eq (Tree3.V.lca (f a) (f b)) (f (Tree3.V.lca a b))))))))
+
+def Tree3.BadAt (p n : Nat) (x : Nat → Tree3.RT) : Sort 0 :=
+  And (forall (i : Nat), LT.lt i n → LE.le (Tree3.sz (x i)) (HAdd.hAdd p i))
+    (forall (i j : Nat), LT.lt i j → LT.lt j n → Not (Tree3.Emb (x i) (x j)))
+
+def Tree3.IsTREE3 (a._@._internal._hyg.0 : Nat) : Sort 0 :=
+  And (Tree3.Reach a._@._internal._hyg.0) (forall (n : Nat), Tree3.Reach n → LE.le n a._@._internal._hyg.0)
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 5895 declarations with no errors
+exit 0

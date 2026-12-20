@@ -1,0 +1,9 @@
+79 original SHA256 matches
+identical standalone sha256 669c16dff8593b470bd66a60d6f0c559a89cd7582cc4d07d8c0671cced1e5b6d
+matched 71 module bodies after excluding imports and section wrappers
+Tree3Standalone.lean keyword hits []
+WikiOrder.lean keyword hits []
+WikiRepresent.lean keyword hits []
+WikiCheck.lean keyword hits []
+PASS
+exit 0

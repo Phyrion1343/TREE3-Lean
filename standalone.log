@@ -1,0 +1,81 @@
+lean Tree3Standalone.lean
+Tree3.V.emb_iff {s t : RT} : Emb s t ↔ V.Copies s t
+Tree3.V.emb_iff_induced {s t : RT} : Emb s t ↔ V.Induced s t
+Tree3.V.size_vertices (t : RT) : (V.vertices t).length = sz t
+Tree3.vertex_reach_iff (n : Nat) : VertexReach n ↔ Reach n
+Tree3.vertex_result :
+  ∃ N,
+    VertexReach N ∧
+      (∀ (n : Nat), VertexReach n → n ≤ N) ∧
+        N % 10 ^ 100 =
+          7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+Tree3.exists_tree3 : ∃ N, IsTREE3 N
+Tree3.tree3_spec : IsTREE3 TREE3
+Tree3.decimal {N m : Nat} (hm : 110 ≤ m) (hs : N + 1 = 4 * tower m) : N % 10 ^ 100 = C
+Tree3.Comb.K_exact {c : Color} {k : Nat} {l : List RT} (hk : 2 ^ 32 ≤ k) (h : Run sz Emb k l)
+  (hl : Comb.All (Comb.K c) l) (best : Comb.Dominates c k (k + l.length)) : k + l.length = 2 ^ (tower (k - 3) + 2)
+Tree3.Binary.codec_exists (c : Color) (r : Nat) : Nonempty (Binary.Codec c r)
+Tree3.restricted_suffix {N : Nat} {seq : List RT} (hn : IsTREE3 N) (h : Run sz Emb 1 seq) (eq : seq.length = N)
+  (w : Visit Comb.World seq) : Restrictions w.pos w.l
+Tree3.shape (N : Nat) (h : IsTREE3 N) : ∃ m, 110 ≤ m ∧ N + 1 = 4 * tower m
+Tree3.tree3_mod :
+  TREE3 % 10 ^ 100 =
+    7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+Tree3.final_result : ∃ N, IsTREE3 N ∧ N % 10 ^ 100 = C
+Tree3.mod_of_maximum {N : Nat} (h : IsTREE3 N) : N % 10 ^ 100 = C
+'Tree3.kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.exists_tree3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Emb.reverse_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Grid.upper1' depends on axioms: [propext, Quot.sound]
+'Tree3.Grid.upper2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Grid.upper3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Grid.lower1' depends on axioms: [propext, Quot.sound]
+'Tree3.Grid.lower2' depends on axioms: [propext, Quot.sound]
+'Tree3.Grid.lower3' depends on axioms: [propext, Quot.sound]
+'Tree3.Comb.Q_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Comb.K_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Comb.K_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Comb.outside_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Records.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Records.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Binary.rank_bound' depends on axioms: [propext, Quot.sound]
+'Tree3.Binary.table_reflect' depends on axioms: [propext, Quot.sound]
+'Tree3.Binary.Spine.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Binary.codec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Binary.Codec.copy_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Binary.early_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Binary.barred' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.restricted_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.seed_of_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.stage_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.sparse_of_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.frontier_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.shape_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.certificate' does not depend on any axioms
+'Tree3.fixed' depends on axioms: [propext, Quot.sound]
+'Tree3.tower_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Restrictions.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Book.word_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Book.good_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Book.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Measure.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.Measure.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.extract_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.extract_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.final_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.mod_of_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.V.emb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.V.emb_iff_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.V.lca_greatest' depends on axioms: [propext]
+'Tree3.V.nodup_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.mem_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.size_vertices' depends on axioms: [propext, Quot.sound]
+'Tree3.V.bijective_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+lean exit 0

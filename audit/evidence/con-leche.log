@@ -1,0 +1,18 @@
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: parse done: 5382 fold records — the file's 5381, 1 built-in prelude records synthesised t=0.2s (parse 0.2s)
+con-leche: install 0/5382 inductive Eq t=0.2s
+con-leche: install 1000/5382 theorem Lean.Omega.LinearCombo.coordinate_eval_2 t=0.6s
+con-leche: install 2000/5382 theorem Tree3.Grid.lower2._proof_1_2 t=0.6s
+con-leche: install 3000/5382 theorem Lean.Grind.CommRing.Mon.mult.inj t=0.7s
+con-leche: install 4000/5382 theorem List.concat_eq_append t=0.7s
+con-leche: install 5000/5382 theorem Tree3.Measure.no_tally t=0.8s
+con-leche: install done: 5382/5382 declarations installed, 5196 checks pending t=0.8s (install 0.5s)
+con-leche: check 1000/5196 theorem _private.Init.Data.Nat.Gcd.0.PSigma.casesOn._arg_pusher t=0.9s
+con-leche: check 2000/5196 definition _private.Init.Prelude.0.Nat.lt_of_le_of_ne.match_1_1 t=1.1s
+con-leche: check 3000/5196 theorem Lean.Grind.Semiring.pow_add t=1.5s
+con-leche: check 4000/5196 theorem Tree3.Binary.Spine.big._proof_1_2 t=2.9s
+con-leche: check 5000/5196 theorem Tree3.Measure.gain_mono._proof_1_6 t=4.3s
+con-leche: check done: 5196/5196 t=4.4s (check 3.6s)
+con-leche: done: parse 0.2s, install 0.5s, check 3.6s, 4 workers t=4.4s
+con-leche: accepted 5381 declarations (--verified)
+exit 0

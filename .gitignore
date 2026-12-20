@@ -1,0 +1,11 @@
+.lake/
+*.olean
+*.ilean
+Scratch.lean
+*.zip
+__pycache__/
+*.pyc
+/audit/tools/
+/audit/work/Wrong.ndjson
+/audit/work/Query.lean
+/audit/evidence/export-stderr.log

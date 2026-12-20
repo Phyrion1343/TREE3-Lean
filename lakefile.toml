@@ -1,0 +1,6 @@
+name = "tree3"
+version = "0.1.0"
+defaultTargets = ["Tree3"]
+
+[[lean_lib]]
+name = "Tree3"

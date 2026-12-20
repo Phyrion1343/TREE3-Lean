@@ -1,0 +1,3 @@
+lake env leanchecker --fresh -v Tree3
+replaying Tree3 with --fresh
+leanchecker exit 0

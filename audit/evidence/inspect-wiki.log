@@ -1,0 +1,31 @@
+metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6', 'version': '4.33.1'}}
+file WikiCheck.ndjson sha256 69d920adf41ea96d4a4c74a517fad1bd1a26b894715ef781b15529b94750b286
+records {'meta': 1, 'inductive': 169, 'def': 1710, 'thm': 3596, 'axiom': 3, 'quot': 4, 'opaque': 2} expressions 953578
+axiom declarations ['Classical.choice', 'Quot.sound', 'propext']
+references to ['Lean.ofReduceBool', 'Lean.ofReduceNat', 'Lean.trustCompiler', 'sorryAx'] found []
+theorem Tree3.tree3_mod type 713583 proof 918148
+theorem Tree3.vertex_result type 925597 proof 925639
+theorem Tree3.shape type 925645 proof 925685
+theorem Tree3.V.emb_iff_induced type 928623 proof 928636
+theorem Tree3.V.bijective_of_size type 936587 proof 936937
+theorem Tree3.V.nodup_vertices type 928802 proof 929809
+theorem Tree3.V.mem_vertices type 936336 proof 936493
+theorem Tree3.V.lca_greatest type 927026 proof 927482
+theorem Tree3.V.lca_common type 926687 proof 927013
+theorem TreeAudit.Rooted.wiki_iff type 939224 proof 940623
+theorem TreeAudit.Rooted.exists_inf type 940640 proof 940842
+theorem TreeAudit.represent type 946666 proof 946780
+theorem TreeAudit.embedding_iff type 947231 proof 947253
+theorem TreeAudit.attain_iff type 948301 proof 948959
+theorem TreeAudit.wiki_reach type 948964 proof 949062
+theorem TreeAudit.maximum_iff type 949094 proof 949149
+theorem TreeAudit.standard_result type 949166 proof 949228
+theorem TreeAudit.labels_differ type 949471 proof 949759
+theorem TreeAudit.ordered_bound type 949780 proof 950267
+theorem TreeAudit.index_iff type 951510 proof 951952
+theorem TreeAudit.one_based_iff type 951954 proof 951967
+theorem TreeAudit.one_based_result type 951981 proof 952015
+theorem TreeAudit.two_positions type 953405 proof 953577
+decimal literal in Tree3.tree3_mod 7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+PASS
+exit 0

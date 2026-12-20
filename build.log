@@ -1,0 +1,156 @@
+Clean directory, no prebuilt project modules
+Lean (version 4.33.1, x86_64-w64-windows-gnu, commit 819816b2e0a3bf405af45ae5c7af2491d8f5bee6, Release)
+Lake version 5.0.0-src+819816b (Lean version 4.33.1)
+lake build
+✔ [2/73] Built Tree3.Wqo (3.0s)
+✔ [3/73] Built Tree3.Tower (2.0s)
+✔ [4/73] Built Tree3.Segment (2.0s)
+✔ [5/73] Built Tree3.Matches (2.8s)
+✔ [6/73] Built Tree3.Decimal (3.3s)
+✔ [7/73] Built Tree3.Potential (3.3s)
+✔ [8/73] Built Tree3.Tree (2.9s)
+✔ [9/73] Built Tree3.Geometry (3.2s)
+✔ [10/73] Built Tree3.Scale (3.3s)
+✔ [11/73] Built Tree3.Existence (3.0s)
+✔ [12/73] Built Tree3.Size (3.0s)
+✔ [13/73] Built Tree3.Reorder (3.1s)
+✔ [14/73] Built Tree3.Cover (3.1s)
+✔ [15/73] Built Tree3.Reverse (2.7s)
+✔ [16/73] Built Tree3.Grid (2.9s)
+✔ [17/73] Built Tree3.Comb (2.7s)
+✔ [18/73] Built Tree3.Layers (2.8s)
+✔ [19/73] Built Tree3.TailCount (2.9s)
+✔ [20/73] Built Tree3.Compete (2.0s)
+✔ [21/73] Built Tree3.Tail (2.8s)
+✔ [22/73] Built Tree3.Global (2.7s)
+✔ [23/73] Built Tree3.Closed (2.7s)
+✔ [24/73] Built Tree3.Prune (2.0s)
+✔ [25/73] Built Tree3.Records (2.0s)
+✔ [26/73] Built Tree3.Sparse (2.8s)
+✔ [27/73] Built Tree3.Growth (2.9s)
+✔ [28/73] Built Tree3.Bounds (3.1s)
+✔ [29/73] Built Tree3.Three (2.7s)
+✔ [30/73] Built Tree3.Stage (2.7s)
+✔ [31/73] Built Tree3.Tags (2.9s)
+✔ [32/73] Built Tree3.CombCode (2.9s)
+✔ [33/73] Built Tree3.Triple (3.1s)
+✔ [34/73] Built Tree3.Seed (3.2s)
+✔ [35/73] Built Tree3.Rank (3.0s)
+✔ [36/73] Built Tree3.BinList (2.9s)
+✔ [37/73] Built Tree3.Marker (2.8s)
+✔ [38/73] Built Tree3.Spine (2.7s)
+✔ [39/73] Built Tree3.BinCode (2.8s)
+✔ [40/73] Built Tree3.Copy (2.8s)
+✔ [41/73] Built Tree3.Start (2.9s)
+✔ [42/73] Built Tree3.Visits (2.9s)
+✔ [43/73] Built Tree3.Reduction (2.8s)
+✔ [44/73] Built Tree3.Compress (2.9s)
+✔ [45/73] Built Tree3.Arms (2.9s)
+✔ [46/73] Built Tree3.Degree (2.8s)
+✔ [47/73] Built Tree3.Brush (2.9s)
+✔ [48/73] Built Tree3.Path (3.3s)
+✔ [49/73] Built Tree3.Words (3.6s)
+✔ [50/73] Built Tree3.WordBound (3.1s)
+✔ [51/73] Built Tree3.WordCode (2.9s)
+✔ [52/73] Built Tree3.Inside (3.2s)
+✔ [53/73] Built Tree3.Local (2.8s)
+✔ [54/73] Built Tree3.Measure (2.0s)
+✔ [55/73] Built Tree3.Counts (2.0s)
+✔ [56/73] Built Tree3.Values (3.3s)
+✔ [57/73] Built Tree3.Split (2.0s)
+✔ [58/73] Built Tree3.Moving (3.0s)
+✔ [59/73] Built Tree3.Combine (2.9s)
+✔ [60/73] Built Tree3.Reserve (2.9s)
+✔ [61/73] Built Tree3.Plans (3.4s)
+✔ [62/73] Built Tree3.Request (2.0s)
+✔ [63/73] Built Tree3.Daughters (3.4s)
+✔ [64/73] Built Tree3.Harvest (3.7s)
+✔ [65/73] Built Tree3.Assign (3.0s)
+✔ [66/73] Built Tree3.Extract (3.1s)
+✔ [67/73] Built Tree3.Result (3.1s)
+✔ [68/73] Built Tree3.Vertex (3.1s)
+✔ [69/73] Built Tree3.Ancestor (2.9s)
+✔ [70/73] Built Tree3.Card (3.0s)
+✔ [71/73] Built Tree3.Specification (2.0s)
+ℹ [72/73] Built Tree3 (3.0s)
+info: Tree3.lean:7:0: Tree3.V.emb_iff {s t : RT} : Emb s t ↔ V.Copies s t
+info: Tree3.lean:8:0: Tree3.V.emb_iff_induced {s t : RT} : Emb s t ↔ V.Induced s t
+info: Tree3.lean:9:0: Tree3.V.size_vertices (t : RT) : (V.vertices t).length = sz t
+info: Tree3.lean:10:0: Tree3.vertex_reach_iff (n : Nat) : VertexReach n ↔ Reach n
+info: Tree3.lean:11:0: Tree3.vertex_result :
+  ∃ N,
+    VertexReach N ∧
+      (∀ (n : Nat), VertexReach n → n ≤ N) ∧
+        N % 10 ^ 100 =
+          7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+info: Tree3.lean:12:0: Tree3.exists_tree3 : ∃ N, IsTREE3 N
+info: Tree3.lean:13:0: Tree3.tree3_spec : IsTREE3 TREE3
+info: Tree3.lean:14:0: Tree3.decimal {N m : Nat} (hm : 110 ≤ m) (hs : N + 1 = 4 * tower m) : N % 10 ^ 100 = C
+info: Tree3.lean:15:0: Tree3.Comb.K_exact {c : Color} {k : Nat} {l : List RT} (hk : 2 ^ 32 ≤ k) (h : Run sz Emb k l)
+  (hl : Comb.All (Comb.K c) l) (best : Comb.Dominates c k (k + l.length)) : k + l.length = 2 ^ (tower (k - 3) + 2)
+info: Tree3.lean:16:0: Tree3.Binary.codec_exists (c : Color) (r : Nat) : Nonempty (Binary.Codec c r)
+info: Tree3.lean:17:0: Tree3.restricted_suffix {N : Nat} {seq : List RT} (hn : IsTREE3 N) (h : Run sz Emb 1 seq) (eq : seq.length = N)
+  (w : Visit Comb.World seq) : Restrictions w.pos w.l
+info: Tree3.lean:18:0: Tree3.shape (N : Nat) (h : IsTREE3 N) : ∃ m, 110 ≤ m ∧ N + 1 = 4 * tower m
+info: Tree3.lean:19:0: Tree3.tree3_mod :
+  TREE3 % 10 ^ 100 =
+    7690275548760900376071959421557083648485131366514498280582114787490400639413352394460301413731794943
+info: Tree3.lean:20:0: Tree3.final_result : ∃ N, IsTREE3 N ∧ N % 10 ^ 100 = C
+info: Tree3.lean:21:0: Tree3.mod_of_maximum {N : Nat} (h : IsTREE3 N) : N % 10 ^ 100 = C
+info: Tree3.lean:23:0: 'Tree3.kruskal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:24:0: 'Tree3.exists_tree3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:25:0: 'Tree3.tree3_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:26:0: 'Tree3.Emb.reverse_equal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:27:0: 'Tree3.Grid.upper1' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:28:0: 'Tree3.Grid.upper2' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:29:0: 'Tree3.Grid.upper3' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:30:0: 'Tree3.Grid.lower1' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:31:0: 'Tree3.Grid.lower2' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:32:0: 'Tree3.Grid.lower3' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:33:0: 'Tree3.Comb.Q_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:34:0: 'Tree3.Comb.K_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:35:0: 'Tree3.Comb.K_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:36:0: 'Tree3.Comb.outside_trim' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:37:0: 'Tree3.Records.interleave' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:38:0: 'Tree3.Records.no_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:39:0: 'Tree3.Binary.rank_bound' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:40:0: 'Tree3.Binary.table_reflect' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:41:0: 'Tree3.Binary.Spine.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:42:0: 'Tree3.Binary.codec_exists' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:43:0: 'Tree3.Binary.Codec.copy_reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:44:0: 'Tree3.Binary.early_impossible' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:45:0: 'Tree3.Binary.barred' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:46:0: 'Tree3.restricted_suffix' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:47:0: 'Tree3.seed_of_skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:48:0: 'Tree3.stage_of_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:49:0: 'Tree3.sparse_of_stage' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:50:0: 'Tree3.frontier_of_sparse' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:51:0: 'Tree3.shape_of_frontier' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:52:0: 'Tree3.certificate' does not depend on any axioms
+info: Tree3.lean:53:0: 'Tree3.fixed' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:54:0: 'Tree3.tower_stable' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:55:0: 'Tree3.decimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:56:0: 'Tree3.Restrictions.bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:57:0: 'Tree3.Book.word_bounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:58:0: 'Tree3.Book.good_code' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:59:0: 'Tree3.Book.inside' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:60:0: 'Tree3.Measure.keep' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:61:0: 'Tree3.Measure.score_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:62:0: 'Tree3.extract_pair' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:63:0: 'Tree3.extract_triple' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:64:0: 'Tree3.skeleton' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:65:0: 'Tree3.shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:66:0: 'Tree3.tree3_mod' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:67:0: 'Tree3.final_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:68:0: 'Tree3.mod_of_maximum' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:69:0: 'Tree3.V.emb_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:70:0: 'Tree3.V.emb_iff_induced' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:71:0: 'Tree3.V.lca_greatest' depends on axioms: [propext]
+info: Tree3.lean:72:0: 'Tree3.V.nodup_vertices' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:73:0: 'Tree3.V.mem_vertices' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:74:0: 'Tree3.V.size_vertices' depends on axioms: [propext, Quot.sound]
+info: Tree3.lean:75:0: 'Tree3.V.bijective_of_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:76:0: 'Tree3.vertex_reach_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+info: Tree3.lean:77:0: 'Tree3.vertex_result' depends on axioms: [propext, Classical.choice, Quot.sound]
+Build completed successfully (73 jobs).
+lake build exit 0
