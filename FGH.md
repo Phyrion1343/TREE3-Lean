@@ -6,11 +6,32 @@ $$
 \boxed{F_\alpha(F_\kappa(3))<\mathrm{TREE}(3)<F_\alpha(F_{\kappa+1}(3)).}
 $$
 
-还有一组更紧的界。两端都用 $H(x)=F_\alpha(F_\kappa(x))$，只改变传入 $H$ 的自然数。
+令 $H(x)=F_\alpha(F_\kappa(x))$，$L=17\,233\,161\,839\,417$。[新界](Phi/FiniteWindow.lean) 在两端使用同一函数，去掉了旧上界输入中的 $F_V$。
+
+**仅用本仓库的 Lean 4.33.1 证明**，有
 
 $$
-\boxed{H(5000)<\mathrm{TREE}(3)<H(F_V(F_3(3))).}
+\boxed{H(L)<\mathrm{TREE}(3)<H(F_4(50)).}
 $$
+
+**再用 [Dstty 的小写树定理](https://github.com/Dstty/weak-tree3/tree/615d64d95d5ed194f5f5c62c6621d34569d80c66)** $\mathrm{tree}(3)=844\,424\,930\,131\,960$ 的上界部分，可以收紧为
+
+$$
+\boxed{H(L)<\mathrm{TREE}(3)<H\!\left(2^{2^{58}}\right).}
+$$
+
+两档上界的验证范围不同。第一档是无前提定理 `tree3_fgh_finite_window`。第二档由 `tree3_fgh_weak_window` 和 [WeakLink](audit/fgh/WeakLink.lean) 通过同一份[地址树命题](Phi/WeakSpec.lean) 衔接。后者用 Lean 4.19.0 单独检查，依赖原生求值。独立内核复验覆盖主库中的无前提定理和带前提的推导。
+
+[FiniteWindow](Phi/FiniteWindow.lean) 中的 `tree3_fgh_inputs` 和 `tree3_fgh_input_order` 还证明了
+
+$$
+\begin{aligned}
+H(5000)&<H(L)<\mathrm{TREE}(3)<H(F_4(50))<H(F_V(F_3(3))),\\
+H(2^{2^{58}})&<H(F_3(3))<H(F_4(50)).
+\end{aligned}
+$$
+
+两行的每个不等号都可单独复验，不需要小写树精确值。`vertex_fgh_finite_window` 和 `vertex_fgh_weak_window` 给出相应的顶点表述。`tree3_fgh_seed_below` 还覆盖每个 $u\le L$、$x\le F_\kappa(u)$ 的 $F_\alpha(x)<\mathrm{TREE}(3)$。两条上界也分别覆盖不小于其相应内层函数值的所有外层输入。
 
 ## 与平方下标和先前结果的比较
 
@@ -134,12 +155,12 @@ $$
 1. [Partial](Phi/Partial.lean) 与 [Encode](Phi/Encode.lean) 用无序树编码序数。有限元项的孩子包含两个零及从高位到低位的自然部分和。若发生嵌入，统计超过每个阈值的孩子数便能恢复系数的字典序比较。`reflect` 包括根下移的情况。编码大小至多 $2^{4\|t\|^2}$。
 2. [Trace](Phi/Trace.lean) 与 [Compute](Phi/Compute.lean) 以两组待求值项模拟整个递归，分别记录 $B$ 以上的偏移和 $B$ 以下的下标。每一步用一段[两叉梳](Tree3/Layers.lean)扩张下一项的大小预算。[FGHFrames](FGHFrames.lean) 与 [FGHBlocks](FGHBlocks.lean) 将状态下降转为原树之间的坏序。
 3. [Start](Phi/Start.lean) 与 [Seed](Phi/Seed.lean) 核验前缀及跨段禁嵌入。[FGHSeed](FGHSeed.lean) 的显式序列提供起始预算。原有 $F_\alpha(3)$ 下界的前十棵树参考 [Hyp cos 的原帖](https://googology.fandom.com/wiki/User_blog:Hyp_cos/tree_function_and_TREE`283`29?oldid=234663)。这些下界都使用 [ExactRecursion](ExactRecursion.lean) 和 [ExactTower](ExactTower.lean) 的精确塔高定理。
-4. 新构造在[第九项](Phi/Floor.lean)用了两个大小为 4 的标记。第十、十一项各有一个标记，其他孩子分别为五片叶子，以及两条两顶点链和两片叶子。在第十二项开始的第一段，除标记外留三个叶子和一棵可变的单色树。这一段有 262,140 项。之后只用至多三个额外孩子，因此前段的树不能嵌入后段。
+4. 新构造在[第九项](Phi/Floor.lean)用了两个大小为 4 的标记。第十、十一项各有一个标记，其他孩子分别为五片叶子，以及两条两顶点链和两片叶子。在第十二项开始的第一段，除标记外留三个叶子和一棵可变的单色树。这一段现在取 $m_0=844\,424\,930\,131\,960$ 项。[Legs](Phi/Legs.lean) 形式化了 [Giroux 定理 8 的构造](https://arxiv.org/pdf/2601.19658#page=2)。先放三叶星和有两个分叉点的树，接着按主干长 $i$、短臂参数 $a$、长臂参数 $b$ 依次递减。两臂的顶点数分别是 $a+1,b+1$。若起始预算是 $p$，固定 $i$ 的一段结束后，下一预算 $q$ 满足 $q+2=(p-i-2a)2^{a+1}+i$。从预算 6 依次到 7、12、95、422,212,465,065,982，再逐项缩短单链。`reflect` 验证了嵌入必然导致三个参数逐坐标不减。之后只用至多三个额外孩子，因此前段的树不能嵌入后段。
 5. [Plain](Phi/Plain.lean) 用两份相同的单色序数编码和一棵变化的梳形树模拟 $F_V$。内层的每一步先付清编码大小，再用梳形树序列积累下一步的预算。[Ladder](Phi/Ladder.lean) 在外面放两条等长的链并逐段缩短它们。较早的两条链至多有一条能放进后段的可变位置，因此前段不能嵌入后段。由此得到 $F_V$ 的 500 轮迭代界。
 6. [Stack](Phi/Stack.lean) 把分隔各段的两条链换成两个相同的序数编码 $C(u)$。当 $u$ 严格下降时，两份旧编码都不能嵌入新编码，仍然只有一个可变位置。[Twice](Phi/Twice.lean) 的 `downV` 证明在 $V+a$ 的极限步，基本序列落在 $V+b$，其中 $b<a\le V$，且 $\|b\|\le\|a\|+2+3(x+1)$。`runV` 由此逐步模拟 $F_{V+a}$，偏移为零时调用单色模拟。起始编码 $C(D_{20}(1))$ 至多占 200 个顶点。
 7. [Triple](Phi/Triple.lean) 让三个位置分别记录 $a,b,c<V$。记 $P(u,v)$ 为有两个孩子 $u,v$ 的单色树，取 $A=C(a)$，$D=P(A,C(b))$，$E=P(D,C(c))$。根下除标记外的三个孩子依次为 $A,D,\operatorname{box}(E,y)$，其中 $\operatorname{box}(E,y)$ 的孩子是 $E,E,y$。三个位置都含有 $A$，所以若发生嵌入，目标的第一个位置也必须容得下它。首计数器相等时消去相同的孩子，再对后两个位置重复计数。`separates` 由此排除向字典序更小的三元组嵌入。若三元组完全相同，嵌入会迫使梳形树 $y$ 嵌入对应的目标。
 8. [Offsets](Phi/Offsets.lean) 的 `reduce` 对 $V\cdot j+a$ 的极限步直接使用第 2 节规定的最大值。对 $0<a\le V$ 为极限的情形，得到偏移 $b<a$，满足 $\|b\|\le\|a\|+\|V\cdot j\|+1+3(x+1)$。`climb` 统一处理 $j=0,1,2$ 三层递归，偏移归零时转入下一层。每次下降用一段梳形树坏序列支付下一步的顶点数开销。
-9. 对 $x\le5000$，初始计数器取 $D_{6+3(x+1)}(1),0,0$。`diag_size` 给出 $C(D_n(1))$ 的线性大小界 $4n+20$，初始树除梳形树以外的开销至多 $240+48x$。第 4 步留下的预算足以启动模拟。最后对每个 $y\le F_\kappa(x)$，构造继续展开 $F_\alpha(y)$ 的计算，得到严格长于该值的坏序列。5000 是已核验的可用输入，证明没有求出最大可用输入。
+9. 对 $x\le L$，初始计数器取 $D_{6+3(x+1)}(1),0,0$。`diag_size` 给出 $C(D_n(1))$ 的线性大小界 $4n+20$，初始树除梳形树以外的开销至多 $240+48x$。第 4 步留下的预算足以启动模拟。最后对每个 $y\le F_\kappa(x)$，构造继续展开 $F_\alpha(y)$ 的计算，得到严格长于该值的坏序列。具体使用 $512+49x\le12+m_0$。因此可以取 $L=\lfloor(m_0-500)/49\rfloor$，这是该预算不等式允许的最大整数。
 
 ### 上界
 
@@ -148,15 +169,20 @@ $$
 3. [Length](Phi/Length.lean) 和 [Rows](Phi/Rows.lean) 将下降转成位置界。对低秩类与 $U_3\times R$ 交错的段，左分量失败的部分并入低秩类，右分量失败则降低 $r(R)$。当 $r(R)<V$ 时，所需的移位下标为 $B+r(R)+1$。
 4. [Term](Phi/Term.lean)、[Scene](Phi/Scene.lean)、[Marker](Phi/Marker.lean)、[Deck](Phi/Deck.lean)、[Eighth](Phi/Eighth.lean) 和 [Early](Phi/Early.lean) 覆盖首项到第八项的分支。最紧的情况暂时留下 $U_3\times U_0$。[Pivot](Phi/Pivot.lean) 在第一次使用相关行时拆分，使后续右分量的秩严格低于 $V$。
 5. [Prefix](Phi/Prefix.lean) 和 [Eighth](Phi/Eighth.lean) 处理首次拆分前的前缀。设固定标记大小为 4。根与两个标记已经占 9 个顶点。若第九项采用双标记，后面便不再允许双标记。在等待第一次出现至多三个额外同色孩子的过程中，若先出现五个这样的孩子，它们只能是五片叶子，从而使后续额外孩子数至多为四。
-6. [Prefix](Phi/Prefix.lean) 的 `pair_forced` 和 `four_length` 细分了四个同色孩子的情形。到第十一项，四棵树总共至多占 6 个顶点。若其中没有三片叶子，就恰好是两条两顶点链和两片叶子。这一情形只能出现在第十一项，先前的五叶子项已排除更多孩子。下一项若还在同一分支，就不能再有两条可匹配的链，因而至少有三片叶子。一旦出现三片叶子和一棵树 $t$，后续四个以上同色孩子的每一个都必须避开 $t$。第九项为单标记加四片叶子的情况另行处理。`low_tail` 将剩余类的秩压到 $V$ 以下。
+6. [Prefix](Phi/Prefix.lean) 的 `pair_forced` 和 `four_length` 细分了四个同色孩子的情形。到第十一项，四棵树总共至多占 6 个顶点。若其中没有三片叶子，就恰好是两条两顶点链和两片叶子。这一情形只能出现在第十一项，先前的五叶子项已排除更多孩子。下一项若还在同一分支，就不能再有两条可匹配的链，因而至少有三片叶子。一旦出现三片叶子和一棵树 $t$，后续四个以上同色孩子的每一个都必须避开 $t$。第九项为单标记加四片叶子的情况另行处理。两类后续序列都可以投影到从预算 4 开始的单色树问题。
 7. 第一次出现至多三棵树的同色森林后，每个后来的同类森林都必须避开它。[ShortForest](Phi/ShortForest.lean) 和 [Product](Phi/Product.lean) 对每个分支先累加分量秩，最后只取一次幂。匹配失败时，有一个分量的秩严格小于 $V$，因而这一段的秩严格小于 $\theta=\omega^\kappa$。
 8. [Descent](Phi/Descent.lean) 的 `Rate.log_length` 是上界下降的关键。对一个非主项的极限正规形 $a>3$，秩小于 `op [a]` 的受控下降可用 $F_a$ 估计。这里 $a=\kappa$，所需的初始预算由 `Rate.log_length` 中的不等式 $16(w+i+1)\le x$ 给出，其中 $w$ 是描述大小上界，$i$ 是起始位置。把秩写成按降序排列的主项列表。若主项 $p$ 的正规形为 `op [b]`，取 $\ell(p)=b+1$，其他主项取 $\ell(p)=p$。`strict` 验证这个变换在主项上严格保序。由右至左为每项分配 $F_{\ell(p)+4}$。当一项被若干较小项替代时，`idx_close` 将新下标控制在 $\ell(p)+3$ 以内，范数预算保证一次后继展开有足够多的迭代。相同的左侧前缀复用原来的中间值。这一步只对 $F_3$ 使用输入单调性。
-9. [Launch](Phi/Launch.lean) 设 $w_0=10^6(\operatorname{overhead}(20)+2^{100})$，第一段的位置界是 $r=F_V(w_0)$，第二段是 $p=F_\kappa(F_3(r))$。[Early](Phi/Early.lean) 证明每个 $z\ge F_3(p)$ 都满足 $\mathrm{TREE}(3)<F_\alpha(z)$。`limit_room` 对这里的两个极限下标 $a=V,\kappa$ 给出 $x\ge3,\ y\ge32x+32$ 时 $32F_3(F_a(x))+32\le F_a(y)$。由 $32w_0+32\le F_3(3)$ 连用两次，就能把 $z$ 取成 $F_\kappa(F_V(F_3(3)))$。
-10. [Compare](Phi/Compare.lean) 推出 $12x+16\le y\Rightarrow F_\alpha(x)<F_\alpha(y)$。[Adjacent](Phi/Adjacent.lean) 结合 `limit_room`、`index_gap` 和相应的范数估计，把新旧界连成严格不等式链。每次比较都核对了实际输入。
+9. [Spiders](Phi/Spiders.lean) 给出两种从第十二项开始的投影。若后续项都含标记、三片叶子和一棵可变树，就只保留可变树。若四个孩子都在一个按大小可比较的类中，就把每个大小为 $s>1$ 的孩子变成大小为 $s-1$ 的链，把叶子删去，再加一个共同的根。两种变换都恰好少 8 个顶点。第二种变换若得到嵌入，链的匹配给出原来非叶子孩子的匹配，剩下的位置能容纳原来的叶子。`into_path` 处理根落到链上的情形。第十项已经出现三叶子时，剩余孩子全是叶子，只需按个数编码成一条链。标记单独出现只能是该段最后一项。
+10. [WeakUpper](Phi/WeakUpper.lean) 从预算 4 的单色坏序列出发独立证明长度界。首棵树如果是三叶星，后面的树只能有二叉或更小的分支。若第二棵树的两条臂都非平凡，则其余树每次分叉都有一侧为叶子。[Forks](Phi/Forks.lean) 给出对这类树的归纳划分。其他情形由链、有限个孩子和一段初始路径处理。[Coordinates](Phi/Coordinates.lean)、[Branches](Phi/Branches.lean) 和 [Boxes](Phi/Boxes.lean) 用自然数组描述每一类。同一类中若早项的每一坐标都不大于后项，就能嵌入。用掉一个 $d+1$ 维类中的向量后，后来的向量至少有一个坐标变小。固定该坐标和值，得到至多 $(d+1)s$ 个 $d$ 维类，其中 $s$ 为这棵树的大小。四维分支首次使用时 $s\le6$，余下最多 24 个三维类。`Cover.length` 由此给出 $F_4(48)$ 界。
+11. 令 $m$ 为上述单色序列的最长长度。`weak_spec` 同时证明最大值存在且可达到。设
+    $$r=\max(10^6,\min(m,F_4(48)))+16,\qquad a=8192\operatorname{overhead}(2+r),\qquad p=F_\kappa(a).$$
+    [Prefix](Phi/Prefix.lean) 将第一段的结束位置控制在 $r$ 内。`capped_length` 对第二段直接用 $16(w+i+1)\le a$。[Early](Phi/Early.lean) 证明每个 $z\ge F_3(p)$ 都满足 $\mathrm{TREE}(3)<F_\alpha(z)$。[Launch](Phi/Launch.lean) 的 `limit_room` 给出 $a\ge3,\ y\ge32a+32$ 时 $32F_3(F_\kappa(a))+32\le F_\kappa(y)$。`finite_room` 证明 $y=F_4(50)$ 足够。
+12. 更紧的界只额外用到 $m\le844\,424\,930\,131\,960$。由此 $r\le844\,424\,930\,131\,976$。当 $n+1\le2^{50}$ 时，递推中的每个因子至多 $2^{208}$，所以 $\operatorname{overhead}(n)\le2^{6+208n}$。代入 $n=2+r$ 得 $32a+32\le2^{25+208(2+r)}\le 2^{2^{58}}$。这里的 $2^{2^{58}}$ 是普通自然数幂。这个估计没有断言输入已经最优。
+13. [Compare](Phi/Compare.lean) 推出 $12x+16\le y\Rightarrow F_\alpha(x)<F_\alpha(y)$。[FiniteWindow](Phi/FiniteWindow.lean) 结合 `limit_room` 逐项核验上述函数值的严格比较。
 
 ## 4. 复验
 
-在仓库根目录用 Lean 4.33.1 构建。`FGH.lean` 列出要核对的 50 条定理及其公理依赖。
+在仓库根目录用 Lean 4.33.1 构建。`FGH.lean` 列出要核对的 66 条定理及其公理依赖。
 
 ~~~sh
 lake build
@@ -164,7 +190,7 @@ lake env lean FGH.lean
 lake env leanchecker --fresh -v FGH
 ~~~
 
-[Lean 输出](audit/fgh/lean.log)包含定理类型和两次空环境重放的结果。原版 `leanchecker` 与编译器共用内核。[Lean4Lean](https://github.com/leanprover/lean4lean/tree/8223d223ed98661882e95d9d6a7126df7097cd76) 使用 Lean 编写的检查器重放了含导入库在内的 118,315 个声明。日志保留这 50 个目标及最终计数。安装该检查器后可用 `lake env lean4lean --fresh -v FGH` 重放。
+[Lean 输出](audit/fgh/lean.log)包含定理类型和两次空环境重放的结果。原版 `leanchecker` 与编译器共用内核。[Lean4Lean](https://github.com/leanprover/lean4lean/tree/8223d223ed98661882e95d9d6a7126df7097cd76) 使用 Lean 编写的检查器重放了含导入库在内的 118,666 个声明。日志保留这 66 个目标及最终计数。安装该检查器后可用 `lake env lean4lean --fresh -v FGH` 重放。
 
 另可用[复验脚本](audit/fgh/replay.py)将这些目标和它们的传递依赖一起导出。需要与工程工具链匹配的 [lean4export](https://github.com/leanprover/lean4export/tree/15f6055e299ad5b89345e533cc2192f4cc00f659) 和包含三个检查器的目录，版本和获取方式见[审计说明](audit/README.md)。按本机情况替换路径。
 
@@ -172,4 +198,21 @@ lake env leanchecker --fresh -v FGH
 python -X utf8 audit/fgh/replay.py --exporter /path/to/lean4export --bin /path/to/checkers --negative
 ~~~
 
-[独立检查日志](audit/fgh/replay.log)记录了程序和导出文件的 SHA-256、目标及证明体编号、公理集合和结果。Nanoda 通过 8,065 条声明，con-ron 与 con-leche 在 `--verified` 下各接受 7,587 条。三者读取同一份导出，计数口径不同。con-ron 与 con-leche 共享设计。导出只含 `propext`、`Classical.choice`、`Quot.sound` 三项公理。反向测试在副本末尾另加声明，复用 `Tree3.tree3_fgh_window` 的证明体而将命题换成 `False`，三者均拒绝。脚本默认在临时目录重建导出，添加 `--keep FGH.ndjson` 可保留一份正例。
+[独立检查日志](audit/fgh/replay.log)记录了程序和导出文件的 SHA-256、目标及证明体编号、公理集合和结果。Nanoda 通过 8,432 条声明，con-ron 与 con-leche 在 `--verified` 下各接受 7,951 条。三者读取同一份导出，计数口径不同。con-ron 与 con-leche 共享设计。导出只含 `propext`、`Classical.choice`、`Quot.sound` 三项公理。反向测试在副本末尾另加声明，复用 `Tree3.tree3_fgh_finite_window` 的证明体而将命题换成 `False`，三者均拒绝。脚本默认在临时目录重建导出，添加 `--keep FGH.ndjson` 可保留一份正例。
+
+### 小写树精确值的单独复验
+
+[Dstty 的定理](https://github.com/Dstty/weak-tree3/blob/615d64d95d5ed194f5f5c62c6621d34569d80c66/lean/OpeningProgress.lean) 证明长度可达到且没有更长的序列。[原定义](https://github.com/Dstty/weak-tree3/blob/615d64d95d5ed194f5f5c62c6621d34569d80c66/lean/Target.lean) 把树表示成非空、无重复、对前缀封闭的有限地址集。第 $i$ 项从零计数，至多 $i+4$ 个顶点。嵌入为保持最长公共前缀的单射，允许根下移，无子女顺序或标签限制。大写 $\mathrm{TREE}(3)$ 仍用三标签相等嵌入和从第 1 项开始的大小限制。
+
+[Address](Phi/Address.lean) 为每个顶点取从根开始的孩子编号路径。它证明地址映射单射、前缀等价于祖先关系，且最长公共前缀正是最近公共祖先。即使两个孩子有相同的子树，它们的地址也不同。于是单色坏序列给出相同长度、相同逐项大小的地址树坏序列。上界只需这一个方向。下界已由本仓库的 `long_seed` 另行构造。
+
+两次编译使用同一份 [WeakSpec](Phi/WeakSpec.lean) 源码。Lean 4.19.0 的 [WeakLink](audit/fgh/WeakLink.lean) 从 `WeakTree3.tree3_exact` 推出 `Phi.Address.Upper 844424930131960`。Lean 4.33.1 的 `tree3_fgh_weak_window` 显式接收这个命题。两个版本分别编译，没有在同一环境中加载两个版本的二进制模块。外部精确值证明的有限计算用到 `native_decide` 和 `Lean.ofReduceBool`，这一部分的证明体未包含在主库的独立检查器导出中。详见[复验结果](audit/fgh/weak.log)。可在本仓库根目录按以下步骤复现。
+
+~~~sh
+git clone https://github.com/Dstty/weak-tree3.git .lake/weak-tree3
+git -C .lake/weak-tree3 checkout --detach 615d64d95d5ed194f5f5c62c6621d34569d80c66
+python -X utf8 audit/fgh/check_weak.py .lake/weak-tree3 --lean /path/to/lean-4.19.0/bin/lean
+python -X utf8 .lake/weak-tree3/certificates/run_certificates.py
+~~~
+
+最后一条命令另验作者提供的有限计算和小规模交叉检查。Lean 主库和外部定理的构建均不读取 Python 的计算结果。

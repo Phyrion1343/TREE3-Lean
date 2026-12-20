@@ -10,16 +10,30 @@ $$
 \boxed{F_\alpha(F_\kappa(3))<\mathrm{TREE}(3)<F_\alpha(F_{\kappa+1}(3)).}
 $$
 
-更紧的界在两侧使用同一个函数 $H(x)=F_\alpha(F_\kappa(x))$。
+令 $H(x)=F_\alpha(F_\kappa(x))$，$L=17\,233\,161\,839\,417$。[新界](Phi/FiniteWindow.lean) 在两端使用同一函数，去掉了旧上界输入中的 $F_V$。
+
+**仅用本仓库的 Lean 4.33.1 证明**，有
 
 $$
-\boxed{H(5000)<\mathrm{TREE}(3)<H(F_V(F_3(3))).}
+\boxed{H(L)<\mathrm{TREE}(3)<H(F_4(50)).}
 $$
 
-`Tree3.tree3_fgh_window` 和 `Tree3.vertex_fgh_window` 分别使用递归嵌入和顶点嵌入。`Tree3.tree3_fgh_refinement` 还验证了 $H(3)<H(5000)$ 以及
+**再用 [Dstty 的小写树定理](https://github.com/Dstty/weak-tree3/tree/615d64d95d5ed194f5f5c62c6621d34569d80c66)** $\mathrm{tree}(3)=844\,424\,930\,131\,960$ 的上界部分，可以收紧为
 
 $$
-H(F_V(F_3(3))) < H(F_{V+1}(3)) < F_\alpha(F_{\kappa+1}(3)) < F_\alpha(F_{V^2}(3)).
+\boxed{H(L)<\mathrm{TREE}(3)<H\!\left(2^{2^{58}}\right).}
+$$
+
+两档上界的验证范围不同。第一档是无前提定理 `tree3_fgh_finite_window`。第二档由 `tree3_fgh_weak_window` 和 [WeakLink](audit/fgh/WeakLink.lean) 通过同一份[地址树命题](Phi/WeakSpec.lean) 衔接。后者用 Lean 4.19.0 单独检查，依赖原生求值。独立内核复验覆盖主库中的无前提定理和带前提的推导。
+
+`tree3_fgh_inputs`、`tree3_fgh_input_order` 和 `tree3_fgh_refinement` 直接比较了函数值，得到
+
+$$
+\begin{aligned}
+H(5000)&<H(L)<\mathrm{TREE}(3),\\
+H\!\left(2^{2^{58}}\right)&<H(F_3(3))<H(F_4(50))<H(F_V(F_3(3)))\\
+&< H(F_{V+1}(3)) < F_\alpha(F_{\kappa+1}(3)) < F_\alpha(F_{V^2}(3)).
+\end{aligned}
 $$
 
 这里 $V^2$ 表示序数平方，Lean 中写作 $\varphi(V+V)$。以上严格比较都针对实际函数值。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
@@ -73,7 +87,7 @@ lake env leanchecker --fresh -v Tree3
 
 [Tree3.lean](Tree3.lean) 列出关键定理的类型与公理依赖。若增量构建只报告缓存命中，可以再执行 `lake env lean Tree3.lean` 查看输出。初版末位证明的分模块构建、内核重放和单文件检查记录见 [分模块构建日志](build.log)、[重放日志](check.log) 和 [单文件检查日志](standalone.log)。[SHA256SUMS.txt](SHA256SUMS.txt) 列出当前源码、配置、说明和历史日志的校验值。`leanchecker --fresh` 将主模块及其导入的常量在空环境里用 Lean 内核重新检查。它和编译器使用同一内核。
 
-`#print axioms Tree3.tree3_mod` 和 `#print axioms Tree3.vertex_result` 均只报告 `propext`、`Classical.choice`、`Quot.sound`。证明源码没有额外公理、`sorry`、`admit` 或 `native_decide`。固定点证书使用 `decide +kernel`。对结论应同时检查定理的完整类型和公理依赖，前者能看出是否仍有显式前提。
+`#print axioms Tree3.tree3_mod` 和 `#print axioms Tree3.vertex_result` 均只报告 `propext`、`Classical.choice`、`Quot.sound`。主库证明源码没有额外公理、`sorry`、`admit` 或 `native_decide`。固定点证书使用 `decide +kernel`。对结论应同时检查定理的完整类型和公理依赖，前者能看出是否仍有显式前提。
 
 ## 命题的精确定义
 

@@ -2,63 +2,199 @@ lean4export.exe b3a01a8f637f87b368d2db9e9fef843539f323493ac33621a8e1e005fb525dd7
 nanoda_bin.exe de57d9dd7f647eb57398bc3dab4dcaa1d64f961f3f49964d5455fbddc73b35a8
 con-ron.exe 4e351dd1d556da22efb44c17be30e3ff3900780730ce642ee007d1416d332d40
 con-leche.exe 4b7ba57f7e4f50afb21374a4f8f980fe0c8d347fde91a1f70e0462749014baa0
-FGH.ndjson 76553811 bytes, sha256 dcabb0c4189afcbf93a1077cf26f8b8a4a22e82a47e7f09339ba263d3f0ab3da
+FGH.ndjson 82100606 bytes, sha256 194a143474cbeb6920c347fd256fbb5d4e2e97a9e8bd09e2ef845e5ec727a99f
 metadata {'exporter': {'name': 'lean4export', 'version': '3.1.0'}, 'format': {'version': '3.1.0'}, 'lean': {'githash': '819816b2e0a3bf405af45ae5c7af2491d8f5bee6', 'version': '4.33.1'}}
-expressions 1419652
+expressions 1521575
 all axioms ['Classical.choice', 'Quot.sound', 'propext']
 forbidden references []
-theorem Tree3.tree3_fgh_window type 1320913 proof 1320930
-theorem Tree3.vertex_fgh_window type 1328327 proof 1328371
-theorem Tree3.tree3_fgh_adjacent type 1348468 proof 1348569
-theorem Tree3.tree3_fgh_refinement type 1347519 proof 1348459
-theorem Tree3.tree3_fgh_indices type 1348588 proof 1348657
-theorem Tree3.tree3_fgh_boundary type 1351625 proof 1351854
-theorem Tree3.tree3_fgh_above_index type 1351368 proof 1351608
-theorem Tree3.tree3_fgh_triple_below type 1091838 proof 1091947
-theorem Tree3.tree3_fgh_triple_above type 1320767 proof 1320898
-theorem Phi.Rate.log_length type 1261283 proof 1261423
-theorem Phi.Seed.Triple.separates type 273808 proof 274373
-theorem Phi.Seed.Triple.reduce type 228580 proof 229218
-theorem Phi.limit_room type 1319125 proof 1319837
-theorem Tree3.tree3_fgh_interval type 1377667 proof 1377824
-theorem Tree3.vertex_fgh_interval type 1377844 proof 1377862
-theorem Tree3.tree3_fgh_next_lower type 1378106 proof 1378306
-theorem Tree3.tree3_fgh_below type 1378309 proof 1378336
-theorem Tree3.tree3_fgh_floor type 1391202 proof 1391242
-theorem Tree3.tree3_fgh_exclusion type 1391717 proof 1391893
-theorem Tree3.tree3_fgh_comparison type 1394610 proof 1394875
-theorem Phi.block_power_eq type 1334692 proof 1334961
-theorem Phi.VV_eq type 1328375 proof 1328524
-theorem Phi.Seed.downV type 1353513 proof 1354050
-theorem Tree3.tree3_fgh_tighter type 1408683 proof 1408937
-theorem Tree3.tree3_fgh_threshold type 1408321 proof 1408360
-theorem Tree3.vertex_fgh_tighter type 1408948 proof 1408978
-theorem Phi.β_eq type 1392179 proof 1392396
-theorem Phi.multiple_eq type 1091439 proof 1091828
-theorem Phi.tower_eq type 1409460 proof 1409466
-theorem Phi.target_lt type 1336649 proof 1336818
-theorem Tree3.tree3_fgh type 1408291 proof 1408317
-theorem Tree3.tree3_fgh_strong type 1409470 proof 1409496
-theorem Tree3.vertex_fgh type 1409506 proof 1409521
-theorem Phi.φ_enumerates type 1332613 proof 1332919
-theorem Phi.φ_range type 1409535 proof 1409825
-theorem Phi.φ_zero type 1409832 proof 1410545
-theorem Phi.φ_unit type 1410547 proof 1410599
-theorem Phi.common_iff type 173449 proof 173790
-theorem Phi.φω_eq type 173812 proof 174010
-theorem Phi.ordinary_Λ type 174876 proof 174933
-theorem Phi.Λ_nf type 1410600 proof 1410614
-theorem Phi.Λ_lim type 1410955 proof 1410973
-theorem Phi.ordinary_fs type 1415516 proof 1415607
-theorem Phi.full_spec type 1416343 proof 1417337
-theorem Phi.fs_max type 221121 proof 221269
-theorem Phi.shortest type 1418330 proof 1418762
-theorem Phi.op_minimum type 1333085 proof 1333740
-theorem Phi.f_zero type 1418831 proof 1418877
-theorem Phi.f_succ type 1418889 proof 1419269
-theorem Phi.f_lim type 1419279 proof 1419651
-negative control WrongBound : False, proof 1320930
+theorem Tree3.tree3_fgh_finite_window type 1405793 proof 1405817
+theorem Tree3.vertex_fgh_finite_window type 1413207 proof 1413251
+theorem Tree3.tree3_fgh_inputs type 1417469 proof 1417827
+theorem Tree3.tree3_fgh_seed_below type 1105973 proof 1106110
+theorem Tree3.tree3_fgh_finite_above type 1405682 proof 1405776
+theorem Tree3.tree3_fgh_weak_window type 1427271 proof 1427285
+theorem Tree3.vertex_fgh_weak_window type 1427296 proof 1427315
+theorem Tree3.tree3_fgh_weak_above type 1427187 proof 1427265
+theorem Tree3.tree3_fgh_input_order type 1429417 proof 1429662
+theorem Phi.Finite.weak_spec type 1342517 proof 1342809
+theorem Phi.Finite.weak_upper type 1341697 proof 1342311
+theorem Phi.Address.upper type 1423964 proof 1424227
+theorem Phi.weak_exact type 1429821 proof 1429828
+theorem Phi.Pack.reflect type 1349662 proof 1350319
+theorem Phi.Seed.Legs.long_seed type 208835 proof 209411
+theorem Phi.Seed.Triple.lower_from type 1103510 proof 1104371
+theorem Tree3.tree3_fgh_window type 1432442 proof 1432456
+theorem Tree3.vertex_fgh_window type 1432474 proof 1432494
+theorem Tree3.tree3_fgh_adjacent type 1450462 proof 1450560
+theorem Tree3.tree3_fgh_refinement type 1449551 proof 1450453
+theorem Tree3.tree3_fgh_indices type 1450577 proof 1450646
+theorem Tree3.tree3_fgh_boundary type 1453572 proof 1453801
+theorem Tree3.tree3_fgh_above_index type 1453315 proof 1453555
+theorem Tree3.tree3_fgh_triple_below type 1431670 proof 1431745
+theorem Tree3.tree3_fgh_triple_above type 1432344 proof 1432430
+theorem Phi.Rate.log_length type 1274759 proof 1274899
+theorem Phi.Seed.Triple.separates type 289161 proof 289726
+theorem Phi.Seed.Triple.reduce type 222985 proof 223623
+theorem Phi.limit_room type 1400736 proof 1401448
+theorem Tree3.tree3_fgh_interval type 1479933 proof 1480090
+theorem Tree3.vertex_fgh_interval type 1480110 proof 1480128
+theorem Tree3.tree3_fgh_next_lower type 1480367 proof 1480567
+theorem Tree3.tree3_fgh_below type 1480570 proof 1480597
+theorem Tree3.tree3_fgh_floor type 1493187 proof 1493227
+theorem Tree3.tree3_fgh_exclusion type 1493702 proof 1493878
+theorem Tree3.tree3_fgh_comparison type 1496567 proof 1496832
+theorem Phi.block_power_eq type 1438815 proof 1439084
+theorem Phi.VV_eq type 1432498 proof 1432647
+theorem Phi.Seed.downV type 1455458 proof 1455995
+theorem Tree3.tree3_fgh_tighter type 1510610 proof 1510864
+theorem Tree3.tree3_fgh_threshold type 1510248 proof 1510287
+theorem Tree3.vertex_fgh_tighter type 1510875 proof 1510905
+theorem Phi.β_eq type 1494164 proof 1494381
+theorem Phi.multiple_eq type 1105572 proof 1105961
+theorem Phi.tower_eq type 1511387 proof 1511393
+theorem Phi.target_lt type 1414905 proof 1415074
+theorem Tree3.tree3_fgh type 1510218 proof 1510244
+theorem Tree3.tree3_fgh_strong type 1511397 proof 1511423
+theorem Tree3.vertex_fgh type 1511433 proof 1511448
+theorem Phi.φ_enumerates type 1436736 proof 1437042
+theorem Phi.φ_range type 1511462 proof 1511752
+theorem Phi.φ_zero type 1511759 proof 1512472
+theorem Phi.φ_unit type 1512474 proof 1512526
+theorem Phi.common_iff type 173451 proof 173792
+theorem Phi.φω_eq type 173814 proof 174012
+theorem Phi.ordinary_Λ type 174878 proof 174935
+theorem Phi.Λ_nf type 1512527 proof 1512541
+theorem Phi.Λ_lim type 1512882 proof 1512900
+theorem Phi.ordinary_fs type 1517443 proof 1517534
+theorem Phi.full_spec type 1518270 proof 1519264
+theorem Phi.fs_max type 215528 proof 215676
+theorem Phi.shortest type 1520257 proof 1520689
+theorem Phi.op_minimum type 1437208 proof 1437863
+theorem Phi.f_zero type 1520758 proof 1520804
+theorem Phi.f_succ type 1520816 proof 1521195
+theorem Phi.f_lim type 1521205 proof 1521574
+negative control WrongBound : False, proof 1405817
 checking nanoda_bin.exe FGH.ndjson
+theorem Tree3.tree3_fgh_finite_window :
+  let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  And (LT.lt (H (OfNat.ofNat 17233161839417)) Tree3.TREE3)
+    (LT.lt Tree3.TREE3 (H (Phi.f Phi.four (OfNat.ofNat 50)))) :=
+  _
+
+theorem Tree3.vertex_fgh_finite_window :
+  let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  Exists
+    (fun (N : Nat) =>
+    And (Tree3.VertexReach N)
+      (And (forall (n : Nat), Tree3.VertexReach n → LE.le n N)
+        (And (LT.lt (H (OfNat.ofNat 17233161839417)) N) (LT.lt N (H (Phi.f Phi.four (OfNat.ofNat 50))))))) :=
+  _
+
+theorem Tree3.tree3_fgh_inputs :
+  let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  And (LT.lt (H (OfNat.ofNat 5000)) (H (OfNat.ofNat 17233161839417)))
+    (And (LT.lt (H (OfNat.ofNat 17233161839417)) Tree3.TREE3)
+      (And (LT.lt Tree3.TREE3 (H (Phi.f Phi.four (OfNat.ofNat 50))))
+        (LT.lt (H (Phi.f Phi.four (OfNat.ofNat 50))) (H (Phi.f v (Phi.f Phi.three (OfNat.ofNat 3))))))) :=
+  _
+
+theorem Tree3.tree3_fgh_seed_below :
+  forall {u x : Nat},
+  LE.le u (OfNat.ofNat 17233161839417) → LE.le x
+      (Phi.f (Phi.multiple («Phi.φω» (OfNat.ofNat 0)) (OfNat.ofNat 3)) u) →
+  LT.lt (Phi.f (Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) («Phi.φω» (OfNat.ofNat 0))) x)
+    Tree3.TREE3 :=
+  _
+
+theorem Tree3.tree3_fgh_finite_above :
+  forall {x : Nat},
+  LE.le
+      (Phi.f (Phi.multiple («Phi.φω» (OfNat.ofNat 0)) (OfNat.ofNat 3)) (Phi.f Phi.four (OfNat.ofNat 50)))
+      x →
+  LT.lt Tree3.TREE3
+    (Phi.f (Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) («Phi.φω» (OfNat.ofNat 0))) x) :=
+  _
+
+theorem Tree3.tree3_fgh_weak_window (h : Phi.Address.Upper (OfNat.ofNat 844424930131960)) :
+  let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  And (LT.lt (H (OfNat.ofNat 17233161839417)) Tree3.TREE3)
+    (LT.lt Tree3.TREE3 (H (HPow.hPow (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 58))))) :=
+  _
+
+theorem Tree3.vertex_fgh_weak_window (h : Phi.Address.Upper (OfNat.ofNat 844424930131960)) :
+  let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  Exists
+    (fun (N : Nat) =>
+    And (Tree3.VertexReach N)
+      (And (forall (n : Nat), Tree3.VertexReach n → LE.le n N)
+        (And (LT.lt (H (OfNat.ofNat 17233161839417)) N)
+          (LT.lt N (H (HPow.hPow (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 58)))))))) :=
+  _
+
+theorem Tree3.tree3_fgh_weak_above (h : Phi.Address.Upper (OfNat.ofNat 844424930131960)) :
+  forall {x : Nat},
+  LE.le
+      (Phi.f (Phi.multiple («Phi.φω» (OfNat.ofNat 0)) (OfNat.ofNat 3))
+        (HPow.hPow (OfNat.ofNat 2) (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 58)))) x →
+  LT.lt Tree3.TREE3
+    (Phi.f (Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) («Phi.φω» (OfNat.ofNat 0))) x) :=
+  _
+
+theorem Tree3.tree3_fgh_input_order :
+  forall {n : Nat},
+  LE.le (OfNat.ofNat 2) n → LE.le n (HPow.hPow (OfNat.ofNat 2) (OfNat.ofNat 58)) → (let v : Phi.T :=
+    «Phi.φω» (OfNat.ofNat 0);
+  let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
+  let H : Nat → Nat := fun (x : Nat) => Phi.f α (Phi.f (Phi.multiple v (OfNat.ofNat 3)) x);
+  And (LT.lt (H (HPow.hPow (OfNat.ofNat 2) n)) (H (Phi.f Phi.three (OfNat.ofNat 3))))
+    (LT.lt (H (Phi.f Phi.three (OfNat.ofNat 3))) (H (Phi.f Phi.four (OfNat.ofNat 50))))) :=
+  _
+
+theorem Phi.Finite.weak_spec : Phi.MaxWeak Phi.weak := _
+
+theorem Phi.Finite.weak_upper :
+  forall {c : Tree3.Color} {l : List Tree3.RT},
+  Tree3.Run Tree3.sz Tree3.Emb (OfNat.ofNat 4) l → Phi.All (Phi.Mono c) l → LE.le
+    (HAdd.hAdd (HAdd.hAdd (OfNat.ofNat 4) (List.length l)) (OfNat.ofNat 1)) Phi.Finite.ceiling :=
+  _
+
+theorem Phi.Address.upper : forall {n : Nat}, Phi.Address.Upper n → LE.le Phi.weak n := _
+
+theorem Phi.weak_exact (h : Phi.Address.Upper (OfNat.ofNat 844424930131960)) :
+  Eq Phi.weak (OfNat.ofNat 844424930131960) :=
+  _
+
+theorem Phi.Pack.reflect :
+  forall {c : Tree3.Color} {P : Tree3.RT → Sort 0} {l m : List Tree3.RT} {x y : Tree3.RT},
+  Phi.Chain P → Phi.All P l → Phi.All P m → Phi.All (Phi.Mono c) m → LE.le (List.length l)
+      (List.length m) →
+  Phi.Pack.Code c l x → Phi.Pack.Code c m y → Tree3.Emb x y → Tree3.Matches Tree3.Emb l m :=
+  _
+
+theorem Phi.Seed.Legs.long_seed :
+  Exists
+    (fun (l : List Tree3.RT) =>
+    And (Tree3.Position.WeakRun (OfNat.ofNat 3) l) (Eq (List.length l) (OfNat.ofNat 844424930131960))) :=
+  _
+
+theorem Phi.Seed.Triple.lower_from :
+  forall {x : Nat} {w : List Tree3.RT} {y : Nat},
+  Tree3.Position.WeakRun (OfNat.ofNat 3) w → LE.le
+      (HAdd.hAdd (OfNat.ofNat 512) (HMul.hMul (OfNat.ofNat 49) x))
+      (HAdd.hAdd (OfNat.ofNat 12) (List.length w)) →
+  LE.le y (Phi.F (Phi.blocks (OfNat.ofNat 3)) x) → LT.lt (Phi.target y) Tree3.TREE3 :=
+  _
+
 theorem Tree3.tree3_fgh_window :
   let v : Phi.T := «Phi.φω» (OfNat.ofNat 0);
   let α : Phi.T := Phi.ordinalSum («Phi.φω» (OfNat.ofNat 3)) v;
@@ -434,12 +570,12 @@ axiom propext {a b : Sort 0} : Iff a b → Eq a b
 axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
   r a b → Eq (Quot.mk r a) (Quot.mk r b)
 
-Checked 8065 declarations with no errors exit 0
+Checked 8432 declarations with no errors exit 0
 checking con-ron.exe FGH.ndjson
-con-ron: accepted 7587 declarations (--verified)
+con-ron: accepted 7951 declarations (--verified)
 con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul exit 0
 checking con-leche.exe FGH.ndjson
-con-leche: accepted 7587 declarations (--verified)
+con-leche: accepted 7951 declarations (--verified)
 con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul exit 0
 checking nanoda_bin.exe Wrong.ndjson
 rejected as expected def_eq exit 101

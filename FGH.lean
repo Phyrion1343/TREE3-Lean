@@ -2,6 +2,22 @@ import Phi
 
 /-! Re-run with `lake env lean FGH.lean` to display types and dependencies. -/
 
+#check Tree3.tree3_fgh_finite_window
+#check Tree3.vertex_fgh_finite_window
+#check Tree3.tree3_fgh_inputs
+#check Tree3.tree3_fgh_seed_below
+#check Tree3.tree3_fgh_finite_above
+#check Tree3.tree3_fgh_weak_window
+#check Tree3.vertex_fgh_weak_window
+#check Tree3.tree3_fgh_weak_above
+#check Tree3.tree3_fgh_input_order
+#check Phi.Finite.weak_spec
+#check Phi.Finite.weak_upper
+#check Phi.Address.upper
+#check Phi.weak_exact
+#check Phi.Pack.reflect
+#check Phi.Seed.Legs.long_seed
+#check Phi.Seed.Triple.lower_from
 #check Tree3.tree3_fgh_window
 #check Tree3.vertex_fgh_window
 #check Tree3.tree3_fgh_adjacent
@@ -53,6 +69,22 @@ import Phi
 #check Phi.f_succ
 #check Phi.f_lim
 
+#print axioms Tree3.tree3_fgh_finite_window
+#print axioms Tree3.vertex_fgh_finite_window
+#print axioms Tree3.tree3_fgh_inputs
+#print axioms Tree3.tree3_fgh_seed_below
+#print axioms Tree3.tree3_fgh_finite_above
+#print axioms Tree3.tree3_fgh_weak_window
+#print axioms Tree3.vertex_fgh_weak_window
+#print axioms Tree3.tree3_fgh_weak_above
+#print axioms Tree3.tree3_fgh_input_order
+#print axioms Phi.Finite.weak_spec
+#print axioms Phi.Finite.weak_upper
+#print axioms Phi.Address.upper
+#print axioms Phi.weak_exact
+#print axioms Phi.Pack.reflect
+#print axioms Phi.Seed.Legs.long_seed
+#print axioms Phi.Seed.Triple.lower_from
 #print axioms Tree3.tree3_fgh_window
 #print axioms Tree3.vertex_fgh_window
 #print axioms Tree3.tree3_fgh_adjacent

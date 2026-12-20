@@ -1,0 +1,20 @@
+Dstty/weak-tree3 615d64d95d5ed194f5f5c62c6621d34569d80c66
+Lean (version 4.19.0, x86_64-w64-windows-gnu, commit 6caaee842e94, Release)
+Lean modules built in a separate directory, including the audits 79
+Modules in the import closure of OpeningProgress 75
+OpeningProgress OK
+Cross-version interface
+SHA-256 Phi/WeakSpec.lean d81bacf21ceeb44fed04b7795d2835b111db3c05d1d425fb531f0f7661c60d9f
+SHA-256 audit/fgh/WeakLink.lean 46b7b3c28fa336367aa95c8026f3a7d61c4bc84eb4cdb52e6506b8ddfb54302b
+WeakTree3.tree3_exact : WeakTree3.Tree3Target
+address_upper_from_exact : Phi.Address.Upper 844424930131960
+'WeakTree3.tree3_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+'address_upper_from_exact' depends on axioms: [propext, Classical.choice, Lean.ofReduceBool, Quot.sound]
+Weak-tree address interface checked
+Supplementary checks run with python -B certificates/run_certificates.py
+Standard: 95 trees through size 12; four state counts [7, 30, 102, 244].
+Depth-one subcase: 57 trees through size 12; four state counts [11, 61, 227, 622].
+Two layers: 45 trees through size 12; four state counts [10, 44, 119, 233].
+Cherry-comb: 34 trees through size 12; four state counts [10, 51, 153, 309].
+Two-layer switch: root-to-root and root-dive embedding rules checked.
+All certificate outputs match expected-output.txt.

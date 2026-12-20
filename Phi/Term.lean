@@ -4,7 +4,6 @@ open Tree3 RT Comb Binary Position Classical
 
 variable {a c d : Color} {x y t : RT} {l k : List RT} {i j : Nat} {P : RT → Prop}
 
-def Mono (d : Color) (x : RT) := ∀ t, Emb t x → color t = d
 def Closed (P : RT → Prop) := ∀ x, P x → ∀ t, Emb t x → P t
 theorem Closed.cut (p : Closed P) (x) : Closed (Tree.cut P x) :=
   fun _ px _ e => ⟨p _ px.1 _ e,fun f => px.2 (Emb.trans f e)⟩

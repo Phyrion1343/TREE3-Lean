@@ -197,7 +197,7 @@ theorem high (ha : Small 0 a) (ht : Small 0 t) (x) :
   omega
 
 /-- A single initial comb block pays for the first ordinal encoding. -/
-theorem launch (q) (big : 262140 ≤ q) {y} (limit : x ≤ 5000)
+theorem launch (q) (big : 512+49*x ≤ q) {y}
     (bound : y ≤ F (blocks 3) x) : Won q ⟨diag (6+3*(x+1)),Z,Z⟩ y := by
   obtain ⟨a,k,w,e⟩ := lower_block 2 x two_weight
   let n := 6+3*(x+1)
@@ -216,8 +216,8 @@ theorem launch (q) (big : 262140 ≤ q) {y} (limit : x ≤ 5000)
   simp only [cost,weight,wt_Z]
   omega
 
-theorem lower {y} (limit : x ≤ 5000) (bound : y ≤ F (blocks 3) x) : target y < TREE3 := by
-  obtain ⟨w,hw,e⟩ := first_weak
+theorem lower_from {w y} (hw : WeakRun 3 w) (limit : 512+49*x ≤ 12+w.length)
+    (bound : y ≤ F (blocks 3) x) : target y < TREE3 := by
   have one : Run sz Emb 12 (w.map fourSlot) := by
     apply hw.1.map_offset (e := 8) _ (by decide)
     · intro t _
@@ -225,7 +225,7 @@ theorem lower {y} (limit : x ≤ 5000) (bound : y ≤ F (blocks 3) x) : target y
       omega
     · intro t _ u m a
       exact cancel (k := [O,O,O]) (val_four (hw.2 _ m)) a
-  obtain ⟨l,r,v,g⟩ := launch (12+(w.map fourSlot).length) (by rw [List.length_map,e]; decide) limit bound
+  obtain ⟨l,r,v,g⟩ := launch (12+(w.map fourSlot).length) (by rw [List.length_map]; exact limit) bound
   have run := one.append r (by
     intro t m u k h
     obtain ⟨a,_,rfl⟩ := List.mem_map.mp m
@@ -245,5 +245,9 @@ theorem lower {y} (limit : x ≤ 5000) (bound : y ≤ F (blocks 3) x) : target y
   rw [exact_value]
   have := tower_gt (H [] 2)
   omega
+
+theorem lower {y} (limit : x ≤ 5000) (bound : y ≤ F (blocks 3) x) : target y < TREE3 := by
+  obtain ⟨w,hw,e⟩ := first_weak
+  exact lower_from hw (by omega) bound
 
 end Phi.Seed.Triple

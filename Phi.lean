@@ -1,6 +1,6 @@
 import Phi.Index
 import Phi.Seed
-import Phi.Adjacent
+import Phi.FiniteWindow
 
 /-! Bounds on the three-label TREE value. Addition here is ordinal
 addition. The exponent two on the upper function denotes composition. -/

@@ -10,8 +10,15 @@ noncomputable def threshold := F three secondArg
 noncomputable def κ := blocks 3
 def scale := overhead 20 + 2^100
 def warm := 1000000*scale
-noncomputable def reserve := F V warm
-noncomputable def startArg := F three reserve
+noncomputable def four := next three
+def Mono (d : Color) (x : RT) := ∀ t, Emb t x → color t = d
+def WeakLength (n : Nat) := ∃ (c : Color) (l : List RT),
+  Run sz Emb 4 l ∧ All (Mono c) l ∧ l.length = n
+def MaxWeak (n : Nat) := WeakLength n ∧ ∀ k, WeakLength k → k ≤ n
+noncomputable def weak := if h : ∃ n, MaxWeak n then h.choose else 0
+noncomputable def reserve := max 1000000 (min weak (F four 48)) + 16
+noncomputable def reduced := F κ (F four 50)
+noncomputable def startArg := 8192 * overhead (2+reserve)
 noncomputable def sharp := F κ (F V first)
 noncomputable def peak := F κ startArg
 noncomputable def cutoff := F three peak
@@ -90,10 +97,10 @@ theorem wt_κ : wt κ ≤ 5 := by
   have k : wt (pow κ) ≤ 6 := short_wt 2
   rw [wt_pow] at k; omega
 
-theorem warm_big : 1000000 ≤ warm := Nat.le_mul_of_pos_right _ scale_pos
-theorem warm_lt : warm < reserve := F_gt _ _
-theorem reserve_pay : F three reserve ≤ startArg := Nat.le_refl _
-theorem reserve_lt : reserve < startArg := Nat.lt_of_lt_of_le (F_gt _ _) reserve_pay
+theorem reserve_big : 1000000 ≤ reserve := by unfold reserve; omega
+theorem reserve_lt : reserve < startArg := by
+  have := overhead_big (2+reserve)
+  unfold startArg; omega
 theorem start_lt : startArg < peak := F_gt _ _
 theorem peak_le : peak ≤ cutoff := Nat.le_of_lt (F_gt _ _)
 theorem surplus {d : T} (hd : NF d) (e : three ≤ d) {n} (big : 5 ≤ n) :
@@ -119,9 +126,41 @@ theorem three_mono {x y : Nat} (le : x ≤ y) : F three x ≤ F three y := by
   rw [F,three,hier_succ _ _ two_nf,hier_succ _ _ two_nf]
   exact it _ _ _ _ (Nat.succ_le_succ le) le
 
-theorem first_peak : first < peak :=
-  Nat.lt_of_le_of_lt (three_mono (by have := warm_big; have := warm_lt; omega : 3 ≤ reserve))
-    start_lt
+theorem four_nf : NF four := three_nf.next
+theorem four_V : four < V := (lim_S 0).closed (.high 0) three_nf (three_low _)
+theorem four_B : four < B := lt_trans four_V V_lt
+
+theorem four_step (x) : F three (F four x) ≤ F four (x+1) := by
+  have out (n v) : iter (F three) (n+1) v = F three (iter (F three) n v) := by
+    induction n generalizing v with
+    | zero => rfl
+    | succ n h => exact h (F three v)
+  have same (n i j) (le : i ≤ j) : iter (F three) n i ≤ iter (F three) n j := by
+    induction n generalizing i j with
+    | zero => exact le
+    | succ n h => exact h _ _ (three_mono le)
+  have eq (n) : F four n = iter (F three) (n+1) n := hier_succ _ _ three_nf n
+  rw [eq,eq,out (x+1) (x+1)]
+  exact three_mono (same _ _ _ (Nat.le_succ _))
+
+theorem four_mono {x y} (e : x ≤ y) : F four x ≤ F four y := by
+  induction e with
+  | refl => exact Nat.le_refl _
+  | step _ ih => exact Nat.le_trans ih (Nat.le_trans (Nat.le_of_lt (F_gt _ _)) (four_step _))
+
+theorem first_peak : first < peak := by
+  have m : first ≤ F three startArg := three_mono (by have := reserve_big; have := reserve_lt; omega)
+  have k : four < κ := lt_trans four_V V_κ
+  have j := F_le four_nf κ_nf (.inl k) (x := startArg)
+    (by have := reserve_lt; have := reserve_big; have := three_cost; have := three_nf.next_wt
+        unfold four; omega)
+  apply Nat.lt_of_lt_of_le _ j
+  have v : F three (F three startArg) ≤ F four startArg := by
+    have h : 1 ≤ startArg := by have := reserve_lt; omega
+    obtain ⟨n,e⟩ := Nat.exists_eq_add_of_le h
+    rw [F,four,hier_succ _ _ three_nf,e,Nat.add_comm 1,iter,iter]
+    exact Nat.le_trans (Nat.le_add_right _ _) (gain _ (F_gt _) _ _)
+  exact Nat.lt_of_le_of_lt m (Nat.lt_of_lt_of_le (F_gt _ _) v)
 theorem first_le : first ≤ cutoff := Nat.le_trans (Nat.le_of_lt first_peak) peak_le
 
 /-- Compare two arguments of a limit function by simulating the chosen
@@ -157,11 +196,53 @@ theorem limit_room (ha : NF a) (l : Lim a) (lo : three < a) (wt_a : wt a ≤ 5)
   unfold b at *
   omega
 
+theorem overhead_room : 32*startArg+32 ≤ 2^(20*(2+reserve+1)^2+19) := by
+  have u := Nat.mul_le_mul_right (2^19) (overhead_bound (2+reserve))
+  rw [Nat.pow_add]
+  have t : ∀ n : Nat, 0 < n → 32*(8192*n)+32 ≤ n*524288 := by intro n h; omega
+  exact Nat.le_trans (t _ (overhead_pos (2+reserve))) u
+
+theorem finite_room : 32*startArg+32 ≤ F four 50 := by
+  have t := four_step 48
+  change _ ≤ F four 49 at t
+  have u := four_step 49
+  change _ ≤ F four 50 at u
+  have a : 1000000 ≤ F four 48 :=
+    Nat.le_trans first_huge (Nat.le_trans (three_mono (show 3 ≤ 48 by decide))
+      (F_le three_nf four_nf (.inl three_nf.lt_next) (by have := three_cost; omega)))
+  have b := surplus three_nf (refl _) (n := F four 48) (by omega)
+  have k := double_exponent (F four 49) (by omega)
+  have s := Nat.pow_le_pow_left (show 2+reserve+1 ≤ F four 49+1 by unfold reserve; omega) 2
+  have v := Nat.lt_two_pow_self (n := F four 49 + 1)
+  have w := pow2 (show F four 49 ≤ 2^(F four 49+1) by omega)
+  have g := Nat.le_self_pow (show 2 ≠ 0 by decide) (F four 49+1)
+  exact Nat.le_trans overhead_room (Nat.le_trans (pow2 (by omega))
+    (Nat.le_trans (F_three (by omega)) u))
+
+theorem finite_gap : 32*cutoff+32 ≤ reduced :=
+  limit_room κ_nf κ_spec.1 three_κ wt_κ (x := startArg)
+    (by have := reserve_lt; have := reserve_big; omega) finite_room
+
+theorem old_room : 32*F four 50+32 ≤ F V first := by
+  have h := four_step 50
+  change _ ≤ F four 51 at h
+  have l := F_gt four 50
+  have s := surplus three_nf (refl _) (n := F four 50) (by omega)
+  have g := four_mono (show 51 ≤ first by have := first_huge; omega)
+  have r := F_le four_nf (NF.high 0) (.inl four_V) (x := first)
+    (by have := first_huge; have := three_nf.next_wt; have := three_cost; unfold four; omega)
+  change F four first ≤ F V first at r
+  omega
+
+theorem reduced_gap : 12*reduced+16 ≤ sharp := by
+  have h := limit_room κ_nf κ_spec.1 three_κ wt_κ
+    (by have := F_gt four 50; omega : 3 ≤ F four 50) old_room
+  change 32*F three reduced+32 ≤ sharp at h
+  have := F_gt three reduced
+  omega
+
 theorem tight_gap : 32*cutoff+32 ≤ sharp := by
-  have k := limit_room (NF.high 0) (lim_S 0) (three_low 0) (by rw [wt_S]; decide)
-    (x := warm) (by have := warm_big; omega) scale_room
-  exact limit_room κ_nf κ_spec.1 three_κ wt_κ
-    (x := startArg) (by have := reserve_lt; have := warm_big; have := warm_lt; omega) k
+  have := finite_gap; have := reduced_gap; omega
 
 theorem two_cover (a_nf : NF a) (a_lim : Lim a) (three_a : three < a) (wt_a : wt a ≤ 11) : F a first ≤ F a (F a 3) := by
   have big := first_huge

@@ -1,7 +1,58 @@
 lake build
-Build completed successfully (131 jobs).
+Build completed successfully (141 jobs).
 
 lake env lean FGH.lean
+Tree3.tree3_fgh_finite_window :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  H 17233161839417 < Tree3.TREE3 ∧ Tree3.TREE3 < H (Phi.f Phi.four 50)
+Tree3.vertex_fgh_finite_window :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  ∃ N,
+    Tree3.VertexReach N ∧ (∀ (n : Nat), Tree3.VertexReach n → n ≤ N) ∧ H 17233161839417 < N ∧ N < H (Phi.f Phi.four 50)
+Tree3.tree3_fgh_inputs :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  H 5000 < H 17233161839417 ∧
+    H 17233161839417 < Tree3.TREE3 ∧
+      Tree3.TREE3 < H (Phi.f Phi.four 50) ∧ H (Phi.f Phi.four 50) < H (Phi.f v (Phi.f Phi.three 3))
+Tree3.tree3_fgh_seed_below {u x : Nat} (h : u ≤ 17233161839417) (p : x ≤ Phi.f (Phi.multiple (Phi.φω 0) 3) u) :
+  Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) x < Tree3.TREE3
+Tree3.tree3_fgh_finite_above {x : Nat} (p : Phi.f (Phi.multiple (Phi.φω 0) 3) (Phi.f Phi.four 50) ≤ x) :
+  Tree3.TREE3 < Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) x
+Tree3.tree3_fgh_weak_window (h : Phi.Address.Upper 844424930131960) :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  H 17233161839417 < Tree3.TREE3 ∧ Tree3.TREE3 < H (2 ^ 2 ^ 58)
+Tree3.vertex_fgh_weak_window (h : Phi.Address.Upper 844424930131960) :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  ∃ N, Tree3.VertexReach N ∧ (∀ (n : Nat), Tree3.VertexReach n → n ≤ N) ∧ H 17233161839417 < N ∧ N < H (2 ^ 2 ^ 58)
+Tree3.tree3_fgh_weak_above (h : Phi.Address.Upper 844424930131960) {x : Nat}
+  (p : Phi.f (Phi.multiple (Phi.φω 0) 3) (2 ^ 2 ^ 58) ≤ x) :
+  Tree3.TREE3 < Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) x
+Tree3.tree3_fgh_input_order {n : Nat} (lo : 2 ≤ n) (hi : n ≤ 2 ^ 58) :
+  have v := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) v;
+  have H := fun x => Phi.f α (Phi.f (Phi.multiple v 3) x);
+  H (2 ^ n) < H (Phi.f Phi.three 3) ∧ H (Phi.f Phi.three 3) < H (Phi.f Phi.four 50)
+Phi.Finite.weak_spec : Phi.MaxWeak Phi.weak
+Phi.Finite.weak_upper {c : Tree3.Color} {l : List Tree3.RT} (r : Tree3.Run Tree3.sz Tree3.Emb 4 l)
+  (ok : Phi.All (Phi.Mono c) l) : 4 + l.length + 1 ≤ Phi.Finite.ceiling
+Phi.Address.upper {n : Nat} (bound : Phi.Address.Upper n) : Phi.weak ≤ n
+Phi.weak_exact (h : Phi.Address.Upper 844424930131960) : Phi.weak = 844424930131960
+Phi.Pack.reflect {c : Tree3.Color} {P : Tree3.RT → Prop} {l m : List Tree3.RT} {x y : Tree3.RT} (p : Phi.Chain P)
+  (a : Phi.All P l) (b : Phi.All P m) (q : Phi.All (Phi.Mono c) m) (len : l.length ≤ m.length) (j : Phi.Pack.Code c l x)
+  (k : Phi.Pack.Code c m y) (h : Tree3.Emb x y) : Tree3.Matches Tree3.Emb l m
+Phi.Seed.Legs.long_seed : ∃ l, Tree3.Position.WeakRun 3 l ∧ l.length = 844424930131960
+Phi.Seed.Triple.lower_from {x : Nat} {w : List Tree3.RT} {y : Nat} (hw : Tree3.Position.WeakRun 3 w)
+  (limit : 512 + 49 * x ≤ 12 + w.length) (bound : y ≤ Phi.F (Phi.blocks 3) x) : Phi.target y < Tree3.TREE3
 Tree3.tree3_fgh_window :
   have v := Phi.φω 0;
   have α := Phi.ordinalSum (Phi.φω 3) v;
@@ -159,6 +210,22 @@ Phi.f_succ {a : Phi.T} (ha : Phi.NF a) (e : Phi.next a ≤ Phi.Λ) (n : Nat) :
   Phi.f (Phi.next a) n = Phi.iter (Phi.f a) (n + 1) n
 Phi.f_lim {a : Phi.T} (ha : Phi.NF a) (e : a ≤ Phi.Λ) (h : Phi.Lim a) (n : Nat) :
   Phi.f a n = Phi.f (Phi.fundamental a n) n
+'Tree3.tree3_fgh_finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_fgh_finite_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_inputs' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_seed_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_finite_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_weak_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_fgh_weak_window' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_weak_above' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_input_order' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Finite.weak_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Finite.weak_upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Address.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.weak_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Pack.reflect' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Seed.Legs.long_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Seed.Triple.lower_from' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.vertex_fgh_window' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh_adjacent' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -227,15 +294,23 @@ adding thmDecl Phi.φω_eq
 adding thmDecl Phi.multiple_eq
 adding thmDecl Phi.block_power_eq
 adding thmDecl Tree3.tree3_fgh_indices
-adding thmDecl Phi.ordinary_Λ
-adding thmDecl Tree3.tree3_fgh_floor
-adding thmDecl Phi.Rate.log_length
-adding thmDecl Phi.shortest
+adding thmDecl Phi.Seed.Legs.long_seed
 adding thmDecl Phi.Seed.Triple.separates
 adding thmDecl Phi.Seed.Triple.reduce
+adding thmDecl Phi.Seed.Triple.lower_from
+adding thmDecl Phi.ordinary_Λ
+adding thmDecl Tree3.tree3_fgh_seed_below
+adding thmDecl Tree3.tree3_fgh_floor
+adding thmDecl Phi.Pack.reflect
+adding thmDecl Phi.Finite.weak_upper
+adding thmDecl Phi.Finite.weak_spec
+adding thmDecl Phi.Rate.log_length
+adding thmDecl Phi.shortest
 adding thmDecl Tree3.tree3_fgh_triple_below
 adding thmDecl Tree3.tree3_fgh_above_index
 adding thmDecl Tree3.tree3_fgh_boundary
+adding thmDecl Phi.Address.upper
+adding thmDecl Tree3.tree3_fgh_weak_above
 adding thmDecl Phi.Seed.downV
 adding thmDecl Phi.VV_eq
 adding thmDecl Tree3.tree3_fgh_interval
@@ -257,15 +332,23 @@ adding thmDecl Tree3.tree3_fgh_refinement
 adding thmDecl Tree3.tree3_fgh_adjacent
 adding thmDecl Phi.φ_unit
 adding thmDecl Tree3.vertex_fgh_tighter
+adding thmDecl Tree3.tree3_fgh_finite_above
+adding thmDecl Tree3.tree3_fgh_finite_window
+adding thmDecl Tree3.vertex_fgh_finite_window
+adding thmDecl Tree3.tree3_fgh_inputs
 adding thmDecl Phi.f_lim
 adding thmDecl Phi.tower_eq
+adding thmDecl Tree3.tree3_fgh_input_order
 adding thmDecl Tree3.vertex_fgh
 adding thmDecl Tree3.tree3_fgh_below
+adding thmDecl Phi.weak_exact
 adding thmDecl Tree3.tree3_fgh_comparison
 adding thmDecl Phi.φ_range
 adding thmDecl Phi.ordinary_fs
+adding thmDecl Tree3.tree3_fgh_weak_window
 adding thmDecl Tree3.vertex_fgh_interval
 adding thmDecl Phi.f_zero
+adding thmDecl Tree3.vertex_fgh_weak_window
 adding thmDecl Phi.f_succ
-checked 118315 declarations
+checked 118666 declarations
 exit 0

@@ -11,7 +11,23 @@ ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "audit" / "tools"
 EXE = ".exe" if os.name == "nt" else ""
 EXPORT = BIN / "lean4export-15f6055e299ad5b89345e533cc2192f4cc00f659" / ".lake" / "build" / "bin" / ("lean4export" + EXE)
-GOALS = """Tree3.tree3_fgh_window
+GOALS = """Tree3.tree3_fgh_finite_window
+Tree3.vertex_fgh_finite_window
+Tree3.tree3_fgh_inputs
+Tree3.tree3_fgh_seed_below
+Tree3.tree3_fgh_finite_above
+Tree3.tree3_fgh_weak_window
+Tree3.vertex_fgh_weak_window
+Tree3.tree3_fgh_weak_above
+Tree3.tree3_fgh_input_order
+Phi.Finite.weak_spec
+Phi.Finite.weak_upper
+Phi.Address.upper
+Phi.weak_exact
+Phi.Pack.reflect
+Phi.Seed.Legs.long_seed
+Phi.Seed.Triple.lower_from
+Tree3.tree3_fgh_window
 Tree3.vertex_fgh_window
 Tree3.tree3_fgh_adjacent
 Tree3.tree3_fgh_refinement
