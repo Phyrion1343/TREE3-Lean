@@ -1,11 +1,13 @@
 import Phi.Rows
+import Phi.Compare
 namespace Phi
 open Tree3 Position Classical
 
-def Done (i : Nat) (l : List RT) := ∀ z, F (S 1) 3 ≤ z → i+l.length ≤ target z
 noncomputable def E := mf (next V)
-noncomputable def first := F E 3
-noncomputable def secondArg := F E first
+noncomputable def first := F three 3
+noncomputable def secondArg := F β first
+noncomputable def threshold := F three secondArg
+def Done (i : Nat) (l : List RT) := ∀ z, threshold ≤ z → i+l.length ≤ target z
 def scale := overhead 20 + 2^100
 variable {a b : T} {i j u v w z : Nat} {l : List RT} {P Q A : RT → Prop}
   {R : List RT → Prop} {c : Color}
@@ -17,22 +19,13 @@ theorem E_small : E < S 1 :=
   (Small.mf (show Small 1 (next V) from
     ⟨(NF.high _).next,(lim_S _).closed (.high _) (.high _) (high_lt (by decide))⟩)).lt
 theorem V_E : V < E := lt_trans (NF.high 0).lt_next (mf_more _)
-theorem three_E : three < E := lt_trans (three_low _) V_E
-theorem E_budget : wt (next E) ≤ 13 := by
-  have k := E_nf.next_wt
-  rw [E,wt_mf] at k
-  have := (NF.high 0).next_wt
-  unfold E
-  unfold V at *
-  rw [wt_S] at this
-  omega
+theorem three_β : three < β := lt_trans (three_low _) V_β
 
 theorem pow2 {i j : Nat} (e : i ≤ j) : 2^i ≤ 2^j := Nat.pow_le_pow_right (by decide) e
 
 set_option exponentiation.threshold 65536 in
 theorem first_big : 2^30000 ≤ first := by
-  have e := Nat.le_trans (F_three (x := 3) (by decide))
-    (F_le three_nf E_nf (.inl three_E) (by have := three_cost; omega))
+  have e := F_three (x := 3) (by decide)
   exact Nat.le_trans (n := 2^30000) (m := 2^(2^(2^(3+1)))) (pow2
     (show 30000 ≤ 2^(2^(3+1)) by decide)) e
 
@@ -52,18 +45,77 @@ theorem scale_pos : 1 ≤ scale := Nat.le_trans (overhead_pos 20) (Nat.le_add_ri
 theorem first_huge : 1000000 ≤ first := Nat.le_trans
   (Nat.le_mul_of_pos_right _ scale_pos) scale_big
 
-theorem launch : F E secondArg ≤ F (S 1) 3 := by
-  have k := F_le E_nf.next (.high 1) (.inl
-    ((lim_S _).closed (.high _) E_nf E_small)) (x := 3) E_budget
+theorem second_le : secondArg ≤ threshold := Nat.le_of_lt (F_gt _ _)
+theorem first_le : first ≤ threshold :=
+  Nat.le_trans (Nat.le_of_lt (F_gt β first)) second_le
+
+theorem surplus {d : T} (hd : NF d) (e : three ≤ d) {n} (big : 5 ≤ n) :
+    32*n+32 ≤ F d n := by
+  have p := F_le two_nf hd (.inl (lt_le two_nf.lt_next e)) (x := n)
+    (by have t := NF.unit.next_wt; rw [wt_unit] at t; unfold two; omega)
+  have q := Nat.mul_le_mul_right (n+1) (show 64 ≤ 2^(n+1) from pow2 (i := 6) (by omega))
+  rw [← F_two] at q
+  omega
+
+private theorem three_mono {x y : Nat} (le : x ≤ y) : F three x ≤ F three y := by
+  have aux {j k : Nat} (u : j ≤ k) : F two j ≤ F two k := by
+    have h := Nat.mul_le_mul (pow2 (Nat.succ_le_succ u)) (Nat.succ_le_succ u)
+    rw [← F_two,← F_two] at h
+    omega
+  have it (m n i j) (k : m ≤ n) (p : i ≤ j) : iter (F two) m i ≤ iter (F two) n j := by
+    induction m generalizing n i j with
+    | zero => exact Nat.le_trans p (Nat.le_trans (Nat.le_add_right _ _) (gain _ (F_gt _) _ _))
+    | succ m ih =>
+      cases n with
+      | zero => omega
+      | succ n => rw [iter,iter]; exact ih n _ _ (Nat.le_of_succ_le_succ k) (aux p)
+  rw [F,three,hier_succ _ _ two_nf,hier_succ _ _ two_nf]
+  exact it _ _ _ _ (Nat.succ_le_succ le) le
+
+private theorem second_cover : secondArg ≤ F β (F β 3) := by
+  have big := first_huge
+  have u : 32*first+32 ≤ F β 3 := by
+    have k := F_le three_nf.next β_nf (next_le three_nf β_nf three_β)
+      (x := 3) (by have := three_nf.next_wt; have := three_cost; omega)
+    apply Nat.le_trans _ k
+    rw [F,hier_succ _ _ three_nf]
+    exact Nat.le_trans (surplus three_nf (refl _) (n := first) (by omega))
+      (second (F_gt _) (by decide))
+  obtain ⟨n,lt,w⟩ := fs_spec false β_nf β_lim first
+  have := wt_β
+  have k := F_sim n (x := first) (y := F β 3) (by omega)
+  have j := F_le n.next β_nf (next_le n β_nf lt) (x := F β 3) (by have := n.next_wt; omega)
+  have eq : secondArg = F (fs false β first) first := hier_lim _ _ β_nf β_lim _
+  omega
+
+theorem launch : 12*threshold+16 ≤ F (next β) 3 := by
+  have g : first < secondArg := F_gt β first
+  have := first_huge
+  have e := second_cover
+  have le : threshold ≤ F β (F β (F β 3)) := Nat.le_trans (three_mono e)
+    (F_le three_nf β_nf (.inl three_β) (by have := three_cost; omega))
+  have := second_le
+  have v := surplus β_nf (.inl three_β) (n := F β (F β (F β 3))) (by omega)
+  rw [F,hier_succ _ _ β_nf]
+  change _ ≤ F β (F β (F β (F β 3)))
+  omega
+
+theorem next_cover : F (next β) 3 ≤ F (τ 2) 3 :=
+  F_gap β_nf.next (τ_nf 2) (lt_trans V_β β_nf.lt_next)
+    (next_le β_nf (τ_nf _) β_lt) (τ_small 2).lt (by have := β_nf.next_wt; have := wt_β; omega)
+
+theorem previous_gap : 12*F (τ 2) 3+16 ≤ F (S 1) 3 := by
+  have k := F_le (τ_nf 2).next (.high 1)
+    (.inl ((lim_S _).closed (.high _) (τ_nf _) (τ_small 2).lt)) (x := 3)
+    (by have s := (τ_nf 2).next_wt; rw [wt_τ] at s; omega)
   apply Nat.le_trans _ k
-  rw [F,hier_succ _ _ E_nf]
-  exact Nat.le_of_lt (F_gt E (F E secondArg))
-
-theorem first_le : first ≤ F (S 1) 3 := Nat.le_trans (Nat.le_of_lt (F_gt E first))
-  (Nat.le_trans (Nat.le_of_lt (F_gt E secondArg)) launch)
-
-theorem second_le : secondArg ≤ F (S 1) 3 :=
-  Nat.le_trans (Nat.le_of_lt (F_gt E secondArg)) launch
+  rw [F,hier_succ _ _ (τ_nf 2)]
+  apply Nat.le_trans _ (second (F_gt _) (by decide))
+  change 12*F (τ 2) 3+16 ≤ F (τ 2) (F (τ 2) 3)
+  have := launch
+  have := next_cover
+  have := surplus (n := F (τ 2) 3) (τ_nf 2) (.inl (lt_trans three_β β_lt)) (by omega)
+  omega
 
 theorem Done.cons {x} (h : Done (i+1) l) : Done i (x::l) := by
   intro z p

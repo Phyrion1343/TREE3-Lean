@@ -209,11 +209,17 @@ theorem all_runs (h : Run sz Emb 1 l) : Done 1 l := by
     rw [small_leaf p] at b
     exact (second_color (color t) l r b).cons
 
-theorem upper_strong (z : Nat) (h : F (S 1) 3 ≤ z) : TREE3 < f Λ z := by
+theorem upper_threshold (z : Nat) (h : threshold ≤ z) : TREE3 < f Λ z := by
   obtain ⟨l,r,e⟩ := reach_iff.mp tree3_spec.1
   have k := all_runs r z h
   rw [Λ_eq,← e]
   omega
+
+theorem upper_tower (z : Nat) (h : F (τ 2) 3 ≤ z) : TREE3 < f Λ z :=
+  upper_threshold z (by have := launch; have := next_cover; omega)
+
+theorem upper_strong (z : Nat) (h : F (S 1) 3 ≤ z) : TREE3 < f Λ z :=
+  upper_tower z (by have := previous_gap; omega)
 
 theorem upper : TREE3 < f Λ (f Λ 3) := by
   apply upper_strong

@@ -1,7 +1,28 @@
 lake build
-Build completed successfully (116 jobs).
+Build completed successfully (121 jobs).
 
 lake env lean FGH.lean
+Tree3.tree3_fgh_tighter :
+  have α := Phi.ordinalSum (Phi.φω 3) (Phi.φω 0);
+  have d := Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)];
+  have z := Phi.f Phi.three (Phi.f d (Phi.f Phi.three 3));
+  Phi.f α 3 < Tree3.TREE3 ∧
+    Tree3.TREE3 < Phi.f α z ∧
+      Phi.f α z < Phi.f α (Phi.f (Phi.next d) 3) ∧ Phi.f α (Phi.f (Phi.next d) 3) < Phi.f α (Phi.f (Phi.φω 1) 3)
+Tree3.tree3_fgh_threshold (z : Nat)
+  (h : Phi.f Phi.three (Phi.f (Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)]) (Phi.f Phi.three 3)) ≤ z) :
+  Tree3.TREE3 < Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) z
+Tree3.vertex_fgh_tighter :
+  have α := Phi.ordinalSum (Phi.φω 3) (Phi.φω 0);
+  have d := Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)];
+  ∃ N,
+    Tree3.VertexReach N ∧
+      (∀ (n : Nat), Tree3.VertexReach n → n ≤ N) ∧
+        Phi.f α 3 < N ∧ N < Phi.f α (Phi.f Phi.three (Phi.f d (Phi.f Phi.three 3)))
+Phi.β_eq : Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)] = Phi.β
+Phi.multiple_eq (n : Nat) : Phi.multiple (Phi.φω 0) n = Phi.blocks n
+Phi.tower_eq (k : Nat) : Phi.tower (k + 1) = Phi.τ (k + 1)
+Phi.target_lt {x y : Nat} (e : 12 * x + 16 ≤ y) : Phi.target x < Phi.target y
 Tree3.tree3_fgh :
   have α := Phi.ordinalSum (Phi.φω 3) (Phi.φω 0);
   Phi.f α 3 < Tree3.TREE3 ∧ Tree3.TREE3 < Phi.f α (Phi.f α 3)
@@ -36,6 +57,13 @@ Phi.f_succ {a : Phi.T} (ha : Phi.NF a) (e : Phi.next a ≤ Phi.Λ) (n : Nat) :
   Phi.f (Phi.next a) n = Phi.iter (Phi.f a) (n + 1) n
 Phi.f_lim {a : Phi.T} (ha : Phi.NF a) (e : a ≤ Phi.Λ) (h : Phi.Lim a) (n : Nat) :
   Phi.f a n = Phi.f (Phi.fundamental a n) n
+'Tree3.tree3_fgh_tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_fgh_tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.β_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.multiple_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.tower_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.target_lt' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh_strong' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.vertex_fgh' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -65,24 +93,31 @@ exit 0
 lake env lean4lean --fresh -v FGH
 [excerpt: selected declarations and final count]
 adding thmDecl Phi.fs_max
+adding thmDecl Phi.target_lt
 adding thmDecl Phi.common_iff
 adding thmDecl Phi.φω_eq
 adding thmDecl Phi.shortest
 adding thmDecl Phi.op_minimum
-adding thmDecl Phi.φ_zero
 adding thmDecl Phi.φ_enumerates
+adding thmDecl Phi.φ_zero
 adding thmDecl Phi.Λ_nf
+adding thmDecl Phi.ordinary_Λ
+adding thmDecl Phi.multiple_eq
+adding thmDecl Phi.β_eq
+adding thmDecl Tree3.tree3_fgh_threshold
+adding thmDecl Tree3.tree3_fgh
+adding thmDecl Tree3.tree3_fgh_tighter
 adding thmDecl Phi.full_spec
 adding thmDecl Phi.Λ_lim
-adding thmDecl Phi.ordinary_Λ
 adding thmDecl Tree3.tree3_fgh_strong
 adding thmDecl Phi.φ_unit
+adding thmDecl Tree3.vertex_fgh_tighter
 adding thmDecl Phi.f_lim
-adding thmDecl Tree3.tree3_fgh
+adding thmDecl Phi.tower_eq
 adding thmDecl Tree3.vertex_fgh
 adding thmDecl Phi.φ_range
 adding thmDecl Phi.ordinary_fs
 adding thmDecl Phi.f_zero
 adding thmDecl Phi.f_succ
-checked 117552 declarations
+checked 117751 declarations
 exit 0

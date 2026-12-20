@@ -2,15 +2,15 @@
 
 本项目研究 Friedman 的大写 TREE(3)。树有根、无序，顶点标签从三种颜色中选取。第 i 项至多有 i 个顶点。嵌入保持标签相等和最近公共祖先，根的像可以下移。
 
-## 快速增长层级中的一次与两次迭代
+## 快速增长层级中的上下界
 
-令 $\alpha=\varphi(1@\omega,3@0)+\varphi(1@\omega)$，采用[这里定义的基本序列和迭代约定](FGH.md)。[主定理](Phi.lean) `Tree3.tree3_fgh` 证明了
+令 $V=\varphi(1@\omega)$，$\alpha=\varphi(1@\omega,3@0)+V$，$\beta=\omega^{V\cdot4+1}$。按[本项目的基本序列和迭代约定](FGH.md)，[主定理](Phi.lean) `Tree3.tree3_fgh_tighter` 证明了
 
 $$
-F_\alpha(3)<\mathrm{TREE}(3)<F_\alpha(F_\alpha(3)).
+F_\alpha(3)<\mathrm{TREE}(3)<F_\alpha\!\left(F_3\!\left(F_\beta(F_3(3))\right)\right).
 $$
 
-同一文件还给出更强的上界 `Tree3.tree3_fgh_strong` 和直接按顶点嵌入表述的 `Tree3.vertex_fgh`。可查看[序数推导和证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
+新上界严格小于 $F_\alpha(F_{\beta+1}(3))$，后者又严格小于原来的 $F_\alpha(F_{\varphi(1@\omega,1@0)}(3))$。这两次数值比较也经过 Lean 证明。`Tree3.vertex_fgh_tighter` 直接使用顶点嵌入。原先的两次迭代界仍可由 `Tree3.tree3_fgh` 调用。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
 
 ## 梅森数与真因子
 

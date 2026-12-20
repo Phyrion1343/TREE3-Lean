@@ -2,6 +2,13 @@ import Phi
 
 /-! Re-run with `lake env lean FGH.lean` to display types and dependencies. -/
 
+#check Tree3.tree3_fgh_tighter
+#check Tree3.tree3_fgh_threshold
+#check Tree3.vertex_fgh_tighter
+#check Phi.β_eq
+#check Phi.multiple_eq
+#check Phi.tower_eq
+#check Phi.target_lt
 #check Tree3.tree3_fgh
 #check Tree3.tree3_fgh_strong
 #check Tree3.vertex_fgh
@@ -23,6 +30,13 @@ import Phi
 #check Phi.f_succ
 #check Phi.f_lim
 
+#print axioms Tree3.tree3_fgh_tighter
+#print axioms Tree3.tree3_fgh_threshold
+#print axioms Tree3.vertex_fgh_tighter
+#print axioms Phi.β_eq
+#print axioms Phi.multiple_eq
+#print axioms Phi.tower_eq
+#print axioms Phi.target_lt
 #print axioms Tree3.tree3_fgh
 #print axioms Tree3.tree3_fgh_strong
 #print axioms Tree3.vertex_fgh

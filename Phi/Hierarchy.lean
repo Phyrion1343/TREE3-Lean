@@ -77,11 +77,9 @@ theorem hier_gt {s : Bool} {f : Nat → Nat} (h : ∀ x, x < f x) (a : T) (x : N
     · rw [hier,WellFounded.fix_eq,step,dif_neg v]
       exact h x
 
-/-- Conditional index comparison. Only the norm of the *smaller* index
-is charged at a limit. -/
-theorem hier_le {s : Bool} {f : Nat → Nat} (h : ∀ x, x < f x)
+theorem hier_le_of {s : Bool} {f : Nat → Nat} (h : ∀ x, x < f x)
     (ha : NF a) (hb : NF b) (e : a ≤ b)
-    (cost : wt a ≤ x ∨ (s = false ∧ wt a ≤ 1+3*(x+1))) :
+    (cover : ∀ d, NF d → Lim d → a < d → d ≤ b → a ≤ fs s d x) :
     hier s f a x ≤ hier s f b x := by
   induction b using wf.induction with
   | h b ih =>
@@ -91,18 +89,29 @@ theorem hier_le {s : Bool} {f : Nat → Nat} (h : ∀ x, x < f x)
         have e : a ≤ t := by
           apply le_nlt
           exact fun l => nlt (next_le ht ha l) lt
-        apply Nat.le_trans (ih _ ht.lt_next ht e)
+        apply Nat.le_trans (ih _ ht.lt_next ht e (fun d n m k u =>
+          cover d n m k (trans u (.inl ht.lt_next))))
         rw [hier_succ _ _ ht,iter]
         have := gain (hier s f t) (hier_gt h t) x (hier s f t x)
         omega
       · have l : Lim b := ⟨by rintro rfl; exact nlt ha.zle lt,p⟩
         rw [hier_lim _ _ hb l]
         have r := fs_spec s hb l x
-        apply ih _ r.2.1 r.1
-        rcases cost with le|⟨ns,le⟩
-        · exact fs_covers s hb l ha lt le
-        · exact fs_max hb l (by simp [ns]) ⟨ha,lt,by have := wt_pos b; omega⟩
+        exact ih _ r.2.1 r.1 (cover b hb l lt (refl _))
+          (fun d n m k u => cover d n m k (trans u (.inl r.2.1)))
     · exact Nat.le_refl _
+
+/-- Conditional index comparison. Only the norm of the *smaller* index
+is charged at a limit. -/
+theorem hier_le {s : Bool} {f : Nat → Nat} (h : ∀ x, x < f x)
+    (ha : NF a) (hb : NF b) (e : a ≤ b)
+    (cost : wt a ≤ x ∨ (s = false ∧ wt a ≤ 1+3*(x+1))) :
+    hier s f a x ≤ hier s f b x := by
+  apply hier_le_of h ha hb e
+  intro d hd l lt _
+  rcases cost with le|⟨ns,le⟩
+  · exact fs_covers s hd l ha lt le
+  · exact fs_max hd l (by simp [ns]) ⟨ha,lt,by have := wt_pos d; omega⟩
 
 abbrev B := S 3
 abbrev V := S 0

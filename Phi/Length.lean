@@ -4,17 +4,17 @@ open Tree3 Position Classical
 
 variable {x y i u v w : Nat} {a b : T} {P Q : RT → Prop} {l : List RT}
 
-noncomputable def bump (a : T) := next (next (next (pow a)))
+noncomputable def bump (a : T) := next (next (next a))
 noncomputable def idx (a : T) := next (bump a)
-theorem NF.bump (h : NF a) : NF (Phi.bump a) := h.pow.next.next.next
+theorem NF.bump (h : NF a) : NF (Phi.bump a) := h.next.next.next
 theorem NF.idx (h : NF a) : NF (Phi.idx a) := h.bump.next
-theorem wt_idx (h : NF a) : wt (idx a) ≤ wt a + 13 := by
-  have := h.pow.next_wt
-  have := h.pow.next.next_wt
-  have := h.pow.next.next.next_wt
-  have := h.pow.next.next.next.next_wt
+theorem wt_idx (h : NF a) : wt (idx a) ≤ wt a + 12 := by
+  have := h.next_wt
+  have := h.next.next_wt
+  have := h.next.next.next_wt
+  have := h.next.next.next.next_wt
   unfold idx bump
-  have := wt_pow a; omega
+  omega
 
 theorem step_le (ha : NF a) (hb : NF b) (l : a ≤ b) : next a ≤ next b :=
   add_le_right ha hb .unit l
@@ -23,22 +23,22 @@ theorem three_bump (ha : NF a) : three ≤ bump a := by
   have e : next Z = unit := NF.unit.Zadd
   unfold three two
   rw [← e]
-  exact step_le NF.zero.next.next ha.pow.next.next
-    (step_le NF.zero.next ha.pow.next (step_le .zero ha.pow ha.pow.zle))
+  exact step_le NF.zero.next.next ha.next.next
+    (step_le NF.zero.next ha.next (step_le .zero ha ha.zle))
 
-theorem four_limit (ha : NF a) (hb : NF b) (p : Lim b) (e : pow a < b) :
+theorem four_limit (ha : NF a) (hb : NF b) (p : Lim b) (e : a < b) :
     idx a < b :=
-  p.closed hb ha.bump (p.closed hb ha.pow.next.next
-    (p.closed hb ha.pow.next (p.closed hb ha.pow e)))
+  p.closed hb ha.bump (p.closed hb ha.next.next
+    (p.closed hb ha.next (p.closed hb ha e)))
 
 theorem idx_base (ha : NF a) (l : a < B) : idx a < B :=
-  four_limit ha (.high _) (lim_S _) (Small.pow (show Small 3 a from ⟨ha,l⟩)).lt
+  four_limit ha (.high _) (lim_S _) l
 
-theorem idx_close (ha : NF a) (hb : NF b) (lt : a < b) : idx a < bump b := by
-  have k := pow_lt lt
-  have g : unit < pow b := pow_lt (le_lt ha.zle lt)
-  have p := four_limit ha hb.pow (limit_atom hb.pow (.op _) g) k
-  exact lt_trans p (lt_trans hb.pow.lt_next (lt_trans hb.pow.next.lt_next hb.pow.next.next.lt_next))
+/-- The induction only needs a weak comparison. When b = a+1 the
+fourth successor of a is exactly the third successor of b. -/
+theorem idx_close (ha : NF a) (hb : NF b) (lt : a < b) : idx a ≤ bump b :=
+  step_le ha.next.next.next hb.next.next
+    (step_le ha.next.next hb.next (step_le ha.next hb (next_le ha hb lt)))
 
 theorem second {g : Nat → Nat} (hg : ∀ n, n < g n) (h : 1 ≤ x) :
     g (g x) ≤ iter g (x+1) x := by
@@ -73,7 +73,7 @@ theorem Rate.length (h : Rate Tree P a w) (r : Run sz Emb i l) (ok : All P l)
     obtain ⟨b,v,lt,le,g⟩ := h.cut pt
     have pay := after_pay h p start (Nat.add_le_add_left cost w) le
     have k := ih g (fun y m => ⟨pl _ m,avoid _ m⟩) (by omega) pay
-    have j := F_le g.nf.idx h.nf.bump (.inl (idx_close g.nf h.nf lt))
+    have j := F_le g.nf.idx h.nf.bump (idx_close g.nf h.nf lt)
       (x := F (bump a) x) (by have := wt_idx g.nf; have := g.wt; omega)
     rw [List.length_cons,show i+(l.length+1) = i+1+l.length by omega,F,idx,hier_succ _ _ h.nf.bump]
     exact Nat.le_trans k (Nat.le_trans j (second (F_gt _) (by omega)))

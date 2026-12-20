@@ -1,4 +1,4 @@
-import Phi.Deck
+import Phi.Prefix
 namespace Phi
 open Tree3 RT Position Classical
 open Tree3.Comb hiding All
@@ -8,16 +8,6 @@ variable {c a : Color} {M t x y v : RT} {A : RT → Prop} {l k m : List RT}
 
 def Crumbs (a : Color) := All (· = leaf a)
 def Spare (a : Color) (k : List RT) := k = [] ∨ Crumbs a k
-def Quiet (c a : Color) (M : RT) (t : RT) :=
-  t = M ∨ FixedRoot c [M] (All (Mono c)) t ∨ FixedRoot c [M,M] (All (Mono c)) t ∨
-    FixedRoot c [M,leaf a] (All (Mono c)) t
-
-theorem quiet_rate (c a M) : Rated Tree (Quiet c a M) E (1+1+(1+3+(1+3+3))) := by
-  have q : Rated Forest (All (Mono c)) E 3 :=
-    ⟨_,(mono_rate c).bag,mf_lt (NF.high 0).lt_next⟩
-  have k := (q.fixed c [M,M]).union (q.fixed c [M,leaf a]) E_nf (.op _)
-  exact ((one_rate M 0).up V_E).union ((q.fixed c [M]).union k E_nf (.op _)) E_nf (.op _)
-
 theorem crumbs_rate (a i) : Rated Forest (Crumbs a) (S i) (1+1) := (one_rate (leaf a) _).bag
 
 def Late (c a : Color) (M : RT) (A : RT → Prop) (t : RT) :=
@@ -128,6 +118,49 @@ theorem fail_two (p : All (Mono c) m) (f : ¬ Matches Emb [leaf c,leaf c] m) :
   | x::y::l => exact (f (.cons (p _ List.mem_cons_self).tip
       (.cons ((all_cons p).2 _ List.mem_cons_self).tip (.nil _)))).elim
 
+private theorem last_triple (r : Run sz Emb 9 l)
+    (ok : All (Full c M (Quiet c a M) A (Mono c)) l)
+    (alt : v = leaf c ∨ v = leaf a)
+    (avoid : ∀ t ∈ l, ¬ Emb (Deck c M [v,leaf c,leaf c]) t) : Done 9 l := by
+  rcases alt with rfl|rfl
+  · have low := (quiet_rate c a M).sub (Q := Capped c a M (triple c)) (fun _ p => p.quiet)
+    refine end_full (c := c) (M := M) low h.high (mono_rate c)
+      r ?_ (by decide) (by decide) (by have := scale_pos; omega)
+      (fun q e => capped_length q e (triple_mono c) (by change 3 ≤ 5; decide)
+        (by decide) (by decide))
+    intro t mt
+    rcases ok _ mt with p|p
+    · left
+      have bad := avoid _ mt
+      rcases p with p|⟨_,_,rfl,f,u⟩|⟨_,_,rfl,f,u⟩|⟨_,_,rfl,f,u⟩
+      · exact .inl p
+      · exact .inr (.inl ⟨_,_,rfl,f,u,fun q => bad ((deck_into _ _ q).trans (perm_emb _ f.symm))⟩)
+      · exact .inr (.inr (.inl ⟨_,_,rfl,f,u,fun q => bad
+          ((deck_into _ _ (Matches.skip M q)).trans (perm_emb _ f.symm))⟩))
+      · exact .inr (.inr (.inr ⟨_,_,rfl,f,u,fun q => bad
+          ((deck_into _ _ (Matches.skip (leaf a) q)).trans (perm_emb _ f.symm))⟩))
+    · exact .inr p
+  · have low := (quiet_rate c a M).sub (Q := Waiting c M) (fun _ p => p.quiet a)
+    refine end_full (c := c) (M := M) low h.high (mono_rate c)
+      r ?_ (by decide) (by decide) (by have := scale_pos; omega)
+      (fun q e => waiting_length q e h.four)
+    intro t mt
+    have bad := avoid _ mt
+    rcases ok _ mt with p|p
+    · rcases p with p|p|⟨_,w,rfl,f,u⟩|⟨_,w,rfl,f,u⟩
+      · exact .inl (.inl p)
+      · exact .inl (.inr (.inl p))
+      · have no : ¬ Matches Emb [leaf c,leaf c] w := fun q =>
+          bad ((deck_into _ _ (q.cons h.marked)).trans (perm_emb _ f.symm))
+        have miss : ¬ Matches Emb (triple c) w := fun q =>
+          no ((Matches.skip (leaf c) (Matches.refl Emb.refl _)).whole q)
+        exact .inl (.inr (.inr ⟨_,_,rfl,f,u,miss⟩))
+      · have no : ¬ Matches Emb [leaf c,leaf c] w := fun q =>
+          bad ((deck_into _ _ (q.cons (.refl _))).trans (perm_emb _ f.symm))
+        exact .inr ⟨_,_,h.singleton,.inr ⟨_,rfl,fail_two u no⟩,
+          .inr ⟨by simp,_,rfl,f.trans (List.Perm.swap _ _ _)⟩⟩
+    · exact .inr p
+
 theorem eighth_deck (g : All (Piece A M) l) (n : ¬ Emb (Deck c M [leaf a,leaf a]) (Deck c M l))
     (cost : sz (Deck c M l) ≤ 8) : Ends (Tree.cut (Late c a M A) (Deck c M l)) 9 := by
   by_cases ne : l = []
@@ -146,8 +179,11 @@ theorem eighth_deck (g : All (Piece A M) l) (n : ¬ Emb (Deck c M [leaf a,leaf a
   · subst k
     have u : sz v ≤ 1 := by change 4+(sz v+2)+1 ≤ 8 at cost; omega
     intro ls r ok
-    refine end_full (c := c) (M := M) (quiet_rate c a M) h.high (mono_rate c)
-      r ?_ (by decide) (by decide) (by have := scale_pos; omega)
+    have alt : v = leaf c ∨ v = leaf a := by
+      rw [small_leaf u]
+      exact (h.alt v m).imp (congrArg leaf) (congrArg leaf)
+    refine last_triple h r ?_ alt (fun t mt e => (ok _ mt).2
+      ((deck_into _ _ (perm_matches p)).trans e))
     intro t mt
     obtain ⟨pt,bad⟩ := ok _ mt
     rcases split_mixed h pt with s|s|⟨l',y,k',rfl,e,f,ay,cy,m'⟩

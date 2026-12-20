@@ -100,6 +100,8 @@ structure Board (c a : Color) (M : RT) (A : RT → Prop) : Prop where
   four : sz M = 4
   alt : ∀ t, Piece A M t → color t = c ∨ color t = a
   apart : a ≠ c
+  marked : Emb (leaf a) M
+  singleton : A (leaf a)
   colored : ∀ t, Piece A M t → ¬ Emb (leaf a) t → Mono c t
   white : ∀ t, Piece A M t → ¬ Emb (leaf c) t → t = leaf a
 
@@ -108,7 +110,13 @@ theorem Marker.board (h : Marker c a P M) : Board c a M (Tree.cut P M) := by
     rcases q with q|rfl
     · exact q.1
     · exact h.term.1
-  refine ⟨h.rate,h.size,fun _ m => h.scene.alt (k _ m),h.scene.ne,?_,?_⟩
+  have mark := h.tips a (.inl rfl)
+  refine ⟨h.rate,h.size,fun _ m => h.scene.alt (k _ m),h.scene.ne,mark,
+    ⟨h.scene.cl _ h.term.1 _ mark,?_⟩,?_,?_⟩
+  · intro e
+    have p := e.size_le
+    rw [h.size] at p
+    exact (by decide : ¬ 4 ≤ 1) p
   · intro t p e y m
     exact (h.scene.alt (h.scene.cl _ (k _ p) _ m)).resolve_right
       (fun x => e ((root_leaf x).trans m))

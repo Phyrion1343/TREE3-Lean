@@ -111,16 +111,11 @@ theorem pivot (h : Rated Tree L E u) (hA : Rate Tree A B 11)
 
 theorem end_full (h : Rated Tree L E u) (hA : Rate Tree A B 11)
     (hD : Rate Tree D V 2) (r : Run sz Emb i l) (ok : All (Full c M L A D) l)
-    (p : 1 ≤ i) (e : i ≤ 10) (cap : u ≤ 10000*scale) : Done i l := by
+    (p : 1 ≤ i) (e : i ≤ 10) (cap : u ≤ 10000*scale)
+    (pre : ∀ {m}, Run sz Emb i m → All L m → i+m.length ≤ secondArg) : Done i l := by
   have big := first_huge
   have bud := scale_big
-  have next : first < secondArg := F_gt E _
-  have pre {m} (q : Run sz Emb i m) (v : All L m) : i+m.length ≤ secondArg := by
-    obtain ⟨a,g,b⟩ := h
-    have t := g.length (x := first) q v p (by omega)
-    have j := four_limit g.nf E_nf E_lim (pow_close (xs := [unit,Phi.next V]) (by decide) b)
-    exact Nat.le_trans t (F_le g.nf.idx E_nf (.inl j)
-      (by have := wt_idx g.nf; have := g.wt; omega))
+  have next : first < secondArg := F_gt β _
   intro z hz
   rcases first_out L l with v|⟨k,t,m,rfl,g,bad⟩
   · exact Nat.le_trans (pre r v) (Nat.le_trans second_le (Nat.le_trans hz
@@ -130,9 +125,7 @@ theorem end_full (h : Rated Tree L E u) (hA : Rate Tree A B 11)
   have tag := (ok t (List.mem_append_right _ List.mem_cons_self)).resolve_left bad
   obtain ⟨L',R',u',v',r',s',step,cover⟩ := pivot h hA hD tag cost (by omega)
     le (by omega) (by omega)
-  have after := Nat.le_trans step (Nat.le_trans (F_three (by omega))
-    (Nat.le_trans (F_le three_nf E_nf (.inl three_E) (by have := three_cost; omega))
-      (Nat.le_trans launch hz)))
+  have after := Nat.le_trans step (Nat.le_trans (F_three (by omega)) hz)
   have ok' : All (Mixed c L' A R') m := fun x mx =>
     cover _ (ok _ (List.mem_append_right _ (List.mem_cons_of_mem _ mx))) (avoid _ mx)
   obtain ⟨_,q,d⟩ := r'
