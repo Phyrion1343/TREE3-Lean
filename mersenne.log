@@ -1,0 +1,55 @@
+MersenneStandalone.lean = Tree3Standalone.lean
+SHA256 1acb5a66d79f974b5caaa8dc472add5bb0d70d41ca388498735dd9ee3cd620cf
+
+lean -o MersenneStandalone.olean MersenneStandalone.lean (selected output)
+Tree3.tree3_mersenne_shape : ∃ h, 109 ≤ h ∧ TREE3 = 2 ^ (tower h + 2) - 1
+Tree3.tree3_mersenne : ∃ p, 2 < p ∧ 2 ∣ p ∧ TREE3 = 2 ^ p - 1
+Tree3.tree3_composite : ∃ q, 1 < q ∧ TREE3 = 3 * q
+'Tree3.tree3_mersenne_shape' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_mersenne' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_composite' depends on axioms: [propext, Classical.choice, Quot.sound]
+
+lean4export MersenneStandalone -- Tree3.tree3_mersenne_shape Tree3.tree3_mersenne Tree3.tree3_composite > Mersenne.ndjson
+SHA256 c779670d9d5deee383c37138350bb87d197e8971d6d38d03153f8bfabbb17418
+
+mer.json
+{"export_file_path":"Mersenne.ndjson","use_stdin":false,"num_threads":4,"stack_size_bytes":67108864,"permitted_axioms":["propext","Classical.choice","Quot.sound"],"unpermitted_axiom_hard_error":true,"nat_extension":true,"string_extension":true,"print_success_message":true,"pp_declars":["Tree3.tree3_mersenne_shape","Tree3.tree3_mersenne","Tree3.tree3_composite"],"pp_to_stdout":true,"pp_options":{"proofs":false,"width":110}}
+
+nanoda_bin mer.json
+theorem Tree3.tree3_mersenne_shape :
+  Exists
+    (fun (h : Nat) =>
+    And (LE.le (OfNat.ofNat 109) h)
+      (Eq Tree3.TREE3
+        (HSub.hSub (HPow.hPow (OfNat.ofNat 2) (HAdd.hAdd (Tree3.tower h) (OfNat.ofNat 2)))
+          (OfNat.ofNat 1)))) :=
+  _
+
+theorem Tree3.tree3_mersenne :
+  Exists
+    (fun (p : Nat) =>
+    And (LT.lt (OfNat.ofNat 2) p)
+      (And (Dvd.dvd (OfNat.ofNat 2) p)
+        (Eq Tree3.TREE3 (HSub.hSub (HPow.hPow (OfNat.ofNat 2) p) (OfNat.ofNat 1))))) :=
+  _
+
+theorem Tree3.tree3_composite :
+  Exists (fun (q : Nat) => And (LT.lt (OfNat.ofNat 1) q) (Eq Tree3.TREE3 (HMul.hMul (OfNat.ofNat 3) q))) :=
+  _
+
+axiom Classical.choice.{u} {α : Sort u} : Nonempty α → α
+
+axiom Quot.sound.{u} {α : Sort u} {r : α → α → Sort 0} {a b : α} :
+  r a b → Eq (Quot.mk r a) (Quot.mk r b)
+
+axiom propext {a b : Sort 0} : Iff a b → Eq a b
+
+Checked 5602 declarations with no errors
+
+con-ron --verified --jobs=4 Mersenne.ndjson
+con-ron: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-ron: accepted 5205 declarations (--verified)
+
+con-leche --verified --jobs=4 Mersenne.ndjson
+con-leche: 2 declarations hoisted ahead of the pinned Nat operations they ground: Nat.mul._f, Nat.mul
+con-leche: accepted 5205 declarations (--verified)

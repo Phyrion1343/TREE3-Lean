@@ -1,4 +1,22 @@
-# TREE(3) 的末 100 位 · Lean 4 形式化证明
+# TREE(3) 的性质 · Lean 4 形式化证明
+
+本项目研究 Friedman 的大写 TREE(3)。树有根、无序，顶点标签从三种颜色中选取。第 i 项至多有 i 个顶点。嵌入保持标签相等和最近公共祖先，根的像可以下移。
+
+## 梅森数与真因子
+
+[Tree3/Mersenne.lean](Tree3/Mersenne.lean) 从 `Tree3.shape` 和 `Tree3.tree3_spec` 直接推出三个无前提的结论。
+
+| Lean 定理 | 结论 |
+|---|---|
+| `Tree3.tree3_mersenne_shape` | 存在 h ≥ 109，使得 TREE(3) = 2^(T(h) + 2) − 1 |
+| `Tree3.tree3_mersenne` | 存在大于 2 的偶数 p，使得 TREE(3) = 2^p − 1 |
+| `Tree3.tree3_composite` | 存在自然数 q > 1，使得 TREE(3) = 3q |
+
+这里 T(0) = 1，T(k+1) = 2^T(k)。由 TREE(3) + 1 = 4T(m) 和 m ≥ 110，取 h = m − 1 即可得到第一式。由于 T(h) 是偶数，把指数写成 2k 可得 TREE(3) = 4^k − 1，故 3 是真因子。**TREE(3) 是合数形式的梅森数。** 这个推导不使用十进制末位。
+
+[梅森数复验日志](mersenne.log) 收录了三个命题的类型、公理依赖和检查结果。将单文件版以 `MersenneStandalone` 为模块名编译后，只导出这三个定理及其依赖。Nanoda、`con-ron --verified` 和 `con-leche --verified` 均通过了检查。检查器版本见[复现说明](audit/README.md)。
+
+## 末 100 位
 
 [顶点版定理](Tree3/Specification.lean) 和 [递归版定理](Tree3/Result.lean) 给出同一结果。令 N 为三色树坏序列的最大可达项数。Lean 证明了这个最大值存在，且 N 除以 10¹⁰⁰ 的余数等于
 
@@ -10,7 +28,7 @@
 
 这里要求嵌入逐点保持标签相等。若允许颜色按全序增大，合法序列会改变，本文没有求出该版本的末位。详见[定义对照和独立内核复验](audit/README.md)与[直接按第 1 项到第 N 项表述的定理](audit/work/WikiCheck.lean)。
 
-仓库包含两份导出的证明、复验脚本和日志。外部检查器需单独取得，版本和使用方法见[复现说明](audit/README.md)。
+[audit](audit/) 中的两份导出、复验脚本和日志保留了最初的末位证明，新增的梅森数定理可用仓库根目录的最新版源码复验。外部检查器需单独取得，版本和使用方法见[复现说明](audit/README.md)。
 
 ## 复验
 
@@ -29,7 +47,7 @@ lake build
 lake env leanchecker --fresh -v Tree3
 ```
 
-[Tree3.lean](Tree3.lean) 列出关键定理的类型与公理依赖。若增量构建只报告缓存命中，可以再执行 `lake env lean Tree3.lean` 查看输出。分模块全新构建、内核重放和单文件检查的退出码均为 0。记录在 [分模块构建日志](build.log)、[重放日志](check.log) 和 [单文件检查日志](standalone.log)。[SHA256SUMS.txt](SHA256SUMS.txt) 列出压缩包内源码、配置、说明和日志的校验值。`leanchecker --fresh` 将主模块及其导入的常量在空环境里用 Lean 内核重新检查。它和编译器使用同一内核。
+[Tree3.lean](Tree3.lean) 列出关键定理的类型与公理依赖。若增量构建只报告缓存命中，可以再执行 `lake env lean Tree3.lean` 查看输出。初版末位证明的分模块构建、内核重放和单文件检查记录见 [分模块构建日志](build.log)、[重放日志](check.log) 和 [单文件检查日志](standalone.log)。[SHA256SUMS.txt](SHA256SUMS.txt) 列出当前源码、配置、说明和历史日志的校验值。`leanchecker --fresh` 将主模块及其导入的常量在空环境里用 Lean 内核重新检查。它和编译器使用同一内核。
 
 `#print axioms Tree3.tree3_mod` 和 `#print axioms Tree3.vertex_result` 均只报告 `propext`、`Classical.choice`、`Quot.sound`。证明源码没有额外公理、`sorry`、`admit` 或 `native_decide`。固定点证书使用 `decide +kernel`。对结论应同时检查定理的完整类型和公理依赖，前者能看出是否仍有显式前提。
 
@@ -56,6 +74,7 @@ lake env leanchecker --fresh -v Tree3
 | 从局部结论到完整末段 | `seed_of_skeleton`、`stage_of_seed`、`sparse_of_stage`、`frontier_of_sparse` | [Reduction](Tree3/Reduction.lean)、[Seed](Tree3/Seed.lean)、[Stage](Tree3/Stage.lean)、[Sparse](Tree3/Sparse.lean) |
 | 至多两叉梳的最优长度 | `Comb.K_exact`、`Comb.K_shape` | [Layers](Tree3/Layers.lean)、[Compete](Tree3/Compete.lean)、[Tail](Tree3/Tail.lean) |
 | 任一最大值满足 N+1 = 4Tₘ，m ≥ 110 | `shape_of_frontier`、`shape` | [Global](Tree3/Global.lean)、[Result](Tree3/Result.lean) |
+| 梅森数形式及真因子 3 | `tree3_mersenne_shape`、`tree3_mersenne`、`tree3_composite` | [Mersenne](Tree3/Mersenne.lean) |
 | 塔余数稳定与最终数字 | `tower_stable`、`decimal`、`tree3_mod`、`vertex_result` | [Decimal](Tree3/Decimal.lean)、[Result](Tree3/Result.lean)、[Specification](Tree3/Specification.lean) |
 
 ### 怎样消去中间前提

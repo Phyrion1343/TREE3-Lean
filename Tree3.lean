@@ -1,4 +1,5 @@
 import Tree3.Specification
+import Tree3.Mersenne
 
 /-!
 Main statements and their dependencies. The proof needs no external packages.
@@ -16,6 +17,9 @@ open Tree3
 #check Tree3.Binary.codec_exists
 #check Tree3.restricted_suffix
 #check Tree3.shape
+#check Tree3.tree3_mersenne_shape
+#check Tree3.tree3_mersenne
+#check Tree3.tree3_composite
 #check Tree3.tree3_mod
 #check Tree3.final_result
 #check Tree3.mod_of_maximum
@@ -63,6 +67,9 @@ open Tree3
 #print axioms Tree3.extract_triple
 #print axioms Tree3.skeleton
 #print axioms Tree3.shape
+#print axioms Tree3.tree3_mersenne_shape
+#print axioms Tree3.tree3_mersenne
+#print axioms Tree3.tree3_composite
 #print axioms Tree3.tree3_mod
 #print axioms Tree3.final_result
 #print axioms Tree3.mod_of_maximum
