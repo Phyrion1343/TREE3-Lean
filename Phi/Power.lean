@@ -213,4 +213,55 @@ theorem β_eq : φ [next (multiple (φω 0) 4)] = β := by
     · exact lt_trans (pow_lt p) k
     · exact k
 
+/-- The ranks needed before and after the first forest of length at
+most three. Neither exponent includes a successor step. -/
+noncomputable def γ := pow (blocks 2)
+noncomputable def θ := pow (blocks 3)
+
+theorem γ_nf : NF γ := (blocks_nf 2).pow
+theorem θ_nf : NF θ := (blocks_nf 3).pow
+theorem blocks_inc (n) : blocks n < blocks (n+1) := by
+  have t := add_left_lt (blocks_nf n) NF.zero (NF.high 0) (Z_lt (.high 0))
+  rw [(blocks_nf n).addZ,comm] at t
+  exact t
+theorem V_γ : V < γ := le_lt (le_add (.high 0) (blocks_nf 1)) (op_lt List.mem_cons_self)
+theorem γ_θ : γ < θ := pow_lt (blocks_inc 2)
+theorem θ_β : θ < β := pow_lt (lt_trans (blocks_inc 3) (blocks_nf 4).lt_next)
+theorem γ_lim : Lim γ := limit_atom γ_nf (.op _)
+  (lt_trans (op_high (by simp [Z_lt (Atom.high _)])) V_γ)
+theorem θ_lim : Lim θ := limit_atom θ_nf (.op _)
+  (lt_trans (op_high (by simp [Z_lt (Atom.high _)])) (lt_trans V_γ γ_θ))
+
+theorem short_wt (n) : wt (pow (blocks (n+1))) ≤ 2*n+2 := by
+  induction n with
+  | zero => rw [wt_pow,blocks,blocks,(NF.high 0).addZ,wt_S]; decide
+  | succ n ih =>
+    have e := wt_add (NF.high 0) (blocks_nf (n+1))
+    rw [wt_S] at e
+    rw [wt_pow] at ih
+    rw [wt_pow,blocks]; unfold V; omega
+
+theorem block_power_eq {n} (s : 2 ≤ n) :
+    φ [multiple (φω 0) n] = pow (blocks n) := by
+  have lo : V < blocks n := lt_le (by
+    have t := blocks_inc 1
+    rw [show blocks 1 = V by rw [blocks,blocks,(NF.high 0).addZ]] at t
+    exact t) (blocks_le s)
+  have l : Lim (blocks n) := by
+    refine ⟨fun e => nlt (NF.high 0).zle (e ▸ lo),?_⟩
+    rintro ⟨b,h,e⟩
+    have m : unit ∈ parts (blocks n) := by rw [e,next_parts h]; simp
+    rw [blocks_parts] at m
+    exact (show unit ≠ V by intro e; cases e) (List.mem_replicate.mp m).2
+  rw [multiple_eq]
+  have h := blocks_nf n
+  refine eq_of_le (unary_min h h.pow (.op _) ?_) (unary_lower h l ?_)
+  · intro x nx lt
+    exact le_lt (eval_aux [x] (by simp) (by simp [Normal,nx])).2.2
+      (pow_lt (l.closed h nx lt))
+  · have t := unary_strict (NF.high 0) h lo
+    rw [show φ [S 0] = V from (high_common 0).2 0] at t
+    have q := (eval_aux [blocks n] (by simp) (by simp [Normal,h])).1
+    exact blocks_lt q.1 q.2.1 t n
+
 end Phi

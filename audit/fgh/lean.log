@@ -1,7 +1,45 @@
 lake build
-Build completed successfully (121 jobs).
+Build completed successfully (127 jobs).
 
 lake env lean FGH.lean
+Tree3.tree3_fgh_interval :
+  have V₀ := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) V₀;
+  have d := Phi.φ [Phi.multiple V₀ 3];
+  Phi.f α (Phi.f (Phi.ordinalSum V₀ V₀) 3) < Tree3.TREE3 ∧ Tree3.TREE3 < Phi.f α (Phi.f (Phi.next d) 3)
+Tree3.vertex_fgh_interval :
+  have V₀ := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) V₀;
+  have d := Phi.φ [Phi.multiple V₀ 3];
+  ∃ N,
+    Tree3.VertexReach N ∧
+      (∀ (n : Nat), Tree3.VertexReach n → n ≤ N) ∧
+        Phi.f α (Phi.f (Phi.ordinalSum V₀ V₀) 3) < N ∧ N < Phi.f α (Phi.f (Phi.next d) 3)
+Tree3.tree3_fgh_next_lower :
+  have V₀ := Phi.φω 0;
+  have α := Phi.ordinalSum (Phi.φω 3) V₀;
+  Phi.f α 3 < Phi.f α (Phi.f (Phi.next V₀) 3) ∧
+    Phi.f α (Phi.f (Phi.next V₀) 3) < Phi.f α (Phi.f (Phi.ordinalSum V₀ V₀) 3) ∧
+      Phi.f α (Phi.f (Phi.ordinalSum V₀ V₀) 3) < Tree3.TREE3
+Tree3.tree3_fgh_below (x : Nat) (h : x ≤ Phi.f (Phi.ordinalSum (Phi.φω 0) (Phi.φω 0)) 3) :
+  Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) x < Tree3.TREE3
+Tree3.tree3_fgh_floor (x : Nat) (h : x ≤ Phi.iter (Phi.f (Phi.φω 0)) 500 3) :
+  Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) x < Tree3.TREE3
+Tree3.tree3_fgh_exclusion (a : Phi.T) (n : Phi.NF a) (le : a ≤ Phi.φω 0)
+  (w : Phi.wt a ≤ 1 + 3 * (Phi.f Phi.three 3 + 1)) :
+  Phi.f (Phi.ordinalSum (Phi.φω 3) (Phi.φω 0)) (Phi.f Phi.three (Phi.f a (Phi.f Phi.three 3))) < Tree3.TREE3
+Tree3.tree3_fgh_comparison :
+  have α := Phi.ordinalSum (Phi.φω 3) (Phi.φω 0);
+  have d := Phi.φ [Phi.multiple (Phi.φω 0) 3];
+  have b := Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)];
+  have z := Phi.f Phi.three (Phi.f d (Phi.f d 3));
+  Tree3.TREE3 < Phi.f α z ∧
+    Phi.f α z < Phi.f α (Phi.f (Phi.next d) 3) ∧
+      Phi.f α (Phi.f (Phi.next d) 3) < Phi.f α (Phi.f Phi.three (Phi.f b (Phi.f Phi.three 3)))
+Phi.block_power_eq {n : Nat} (s : 2 ≤ n) : Phi.φ [Phi.multiple (Phi.φω 0) n] = Phi.pow (Phi.blocks n)
+Phi.VV_eq : Phi.ordinalSum (Phi.φω 0) (Phi.φω 0) = Phi.V ⊞ Phi.V
+Phi.Seed.downV {a : Phi.T} (ha : Phi.NF a) (e : a ≤ Phi.V) (h : Phi.Lim a) (x : Nat) :
+  ∃ b, Phi.Small 0 b ∧ b < a ∧ Phi.wt b ≤ Phi.wt a + 2 + 3 * (x + 1) ∧ Phi.F (Phi.V ⊞ a) x = Phi.F (Phi.V ⊞ b) x
 Tree3.tree3_fgh_tighter :
   have α := Phi.ordinalSum (Phi.φω 3) (Phi.φω 0);
   have d := Phi.φ [Phi.next (Phi.multiple (Phi.φω 0) 4)];
@@ -57,6 +95,16 @@ Phi.f_succ {a : Phi.T} (ha : Phi.NF a) (e : Phi.next a ≤ Phi.Λ) (n : Nat) :
   Phi.f (Phi.next a) n = Phi.iter (Phi.f a) (n + 1) n
 Phi.f_lim {a : Phi.T} (ha : Phi.NF a) (e : a ≤ Phi.Λ) (h : Phi.Lim a) (n : Nat) :
   Phi.f a n = Phi.f (Phi.fundamental a n) n
+'Tree3.tree3_fgh_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.vertex_fgh_interval' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_next_lower' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_below' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_floor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_exclusion' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Tree3.tree3_fgh_comparison' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.block_power_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.VV_eq' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Phi.Seed.downV' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh_tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.tree3_fgh_threshold' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Tree3.vertex_fgh_tighter' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -94,15 +142,22 @@ lake env lean4lean --fresh -v FGH
 [excerpt: selected declarations and final count]
 adding thmDecl Phi.fs_max
 adding thmDecl Phi.target_lt
-adding thmDecl Phi.common_iff
-adding thmDecl Phi.φω_eq
-adding thmDecl Phi.shortest
 adding thmDecl Phi.op_minimum
 adding thmDecl Phi.φ_enumerates
+adding thmDecl Phi.common_iff
+adding thmDecl Phi.φω_eq
+adding thmDecl Phi.multiple_eq
+adding thmDecl Phi.block_power_eq
+adding thmDecl Phi.ordinary_Λ
+adding thmDecl Tree3.tree3_fgh_floor
+adding thmDecl Phi.shortest
+adding thmDecl Phi.Seed.downV
+adding thmDecl Phi.VV_eq
+adding thmDecl Tree3.tree3_fgh_interval
+adding thmDecl Tree3.tree3_fgh_next_lower
+adding thmDecl Tree3.tree3_fgh_exclusion
 adding thmDecl Phi.φ_zero
 adding thmDecl Phi.Λ_nf
-adding thmDecl Phi.ordinary_Λ
-adding thmDecl Phi.multiple_eq
 adding thmDecl Phi.β_eq
 adding thmDecl Tree3.tree3_fgh_threshold
 adding thmDecl Tree3.tree3_fgh
@@ -115,9 +170,12 @@ adding thmDecl Tree3.vertex_fgh_tighter
 adding thmDecl Phi.f_lim
 adding thmDecl Phi.tower_eq
 adding thmDecl Tree3.vertex_fgh
+adding thmDecl Tree3.tree3_fgh_below
+adding thmDecl Tree3.tree3_fgh_comparison
 adding thmDecl Phi.φ_range
 adding thmDecl Phi.ordinary_fs
+adding thmDecl Tree3.vertex_fgh_interval
 adding thmDecl Phi.f_zero
 adding thmDecl Phi.f_succ
-checked 117751 declarations
+checked 118015 declarations
 exit 0

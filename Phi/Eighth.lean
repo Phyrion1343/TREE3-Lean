@@ -126,8 +126,8 @@ private theorem last_triple (r : Run sz Emb 9 l)
   · have low := (quiet_rate c a M).sub (Q := Capped c a M (triple c)) (fun _ p => p.quiet)
     refine end_full (c := c) (M := M) low h.high (mono_rate c)
       r ?_ (by decide) (by decide) (by have := scale_pos; omega)
-      (fun q e => capped_length q e (triple_mono c) (by change 3 ≤ 5; decide)
-        (by decide) (by decide))
+      (fun q e => capped_length q e (triple_mono c) (by change 3 ≤ reserve; have := reserve_big; omega)
+        (Nat.le_refl _) (by decide) (by have := reserve_big; omega))
     intro t mt
     rcases ok _ mt with p|p
     · left
@@ -152,9 +152,7 @@ private theorem last_triple (r : Run sz Emb 9 l)
       · exact .inl (.inr (.inl p))
       · have no : ¬ Matches Emb [leaf c,leaf c] w := fun q =>
           bad ((deck_into _ _ (q.cons h.marked)).trans (perm_emb _ f.symm))
-        have miss : ¬ Matches Emb (triple c) w := fun q =>
-          no ((Matches.skip (leaf c) (Matches.refl Emb.refl _)).whole q)
-        exact .inl (.inr (.inr ⟨_,_,rfl,f,u,miss⟩))
+        exact .inl (.inr (.inr ⟨_,_,rfl,f,u,no⟩))
       · have no : ¬ Matches Emb [leaf c,leaf c] w := fun q =>
           bad ((deck_into _ _ (q.cons (.refl _))).trans (perm_emb _ f.symm))
         exact .inr ⟨_,_,h.singleton,.inr ⟨_,rfl,fail_two u no⟩,

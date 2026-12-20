@@ -112,13 +112,13 @@ theorem pivot (h : Rated Tree L E u) (hA : Rate Tree A B 11)
 theorem end_full (h : Rated Tree L E u) (hA : Rate Tree A B 11)
     (hD : Rate Tree D V 2) (r : Run sz Emb i l) (ok : All (Full c M L A D) l)
     (p : 1 ≤ i) (e : i ≤ 10) (cap : u ≤ 10000*scale)
-    (pre : ∀ {m}, Run sz Emb i m → All L m → i+m.length ≤ secondArg) : Done i l := by
+    (pre : ∀ {m}, Run sz Emb i m → All L m → i+m.length ≤ peak) : Done i l := by
   have big := first_huge
   have bud := scale_big
-  have next : first < secondArg := F_gt β _
+  have next : first < peak := first_peak
   intro z hz
   rcases first_out L l with v|⟨k,t,m,rfl,g,bad⟩
-  · exact Nat.le_trans (pre r v) (Nat.le_trans second_le (Nat.le_trans hz
+  · exact Nat.le_trans (pre r v) (Nat.le_trans peak_le (Nat.le_trans hz
       (Nat.le_of_lt (G_gt _ _))))
   have le := pre r.split.1 g
   obtain ⟨cost,avoid,tail⟩ := r.split.2.1.uncons

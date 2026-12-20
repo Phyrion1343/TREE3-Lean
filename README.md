@@ -4,13 +4,15 @@
 
 ## 快速增长层级中的上下界
 
-令 $V=\varphi(1@\omega)$，$\alpha=\varphi(1@\omega,3@0)+V$，$\beta=\omega^{V\cdot4+1}$。按[本项目的基本序列和迭代约定](FGH.md)，[主定理](Phi.lean) `Tree3.tree3_fgh_tighter` 证明了
+令 $V=\varphi(1@\omega)$，$\alpha=\varphi(1@\omega,3@0)+V$。采用[本项目的基本序列和迭代约定](FGH.md)，[主定理](Phi/Interval.lean) `Tree3.tree3_fgh_interval` 证明了
 
 $$
-F_\alpha(3)<\mathrm{TREE}(3)<F_\alpha\!\left(F_3\!\left(F_\beta(F_3(3))\right)\right).
+\boxed{F_\alpha(F_{V\cdot2}(3))<\mathrm{TREE}(3)<F_\alpha(F_{V^3+1}(3)).}
 $$
 
-新上界严格小于 $F_\alpha(F_{\beta+1}(3))$，后者又严格小于原来的 $F_\alpha(F_{\varphi(1@\omega,1@0)}(3))$。这两次数值比较也经过 Lean 证明。`Tree3.vertex_fgh_tighter` 直接使用顶点嵌入。原先的两次迭代界仍可由 `Tree3.tree3_fgh` 调用。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
+乘法和幂都是序数运算。Lean 中使用 $V+V$ 和 $\varphi(V+V+V)+1$。因为 $\varphi(V)=\omega^V=V$，后一项可以写成 $V^3+1$。`Tree3.vertex_fgh_interval` 直接使用顶点嵌入。
+
+$F_\alpha(F_{V+1}(3))$ 已严格低于左端。右端还可收紧到 $F_\alpha(F_3(F_{V^3}(F_{V^3}(3))))$。这些数值比较都有 Lean 证明。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
 
 ## 梅森数与真因子
 
