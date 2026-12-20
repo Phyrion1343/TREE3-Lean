@@ -1,0 +1,45 @@
+import Phi
+
+/-! Re-run with `lake env lean FGH.lean` to display types and dependencies. -/
+
+#check Tree3.tree3_fgh
+#check Tree3.tree3_fgh_strong
+#check Tree3.vertex_fgh
+#check Phi.φ_enumerates
+#check Phi.φ_range
+#check Phi.φ_zero
+#check Phi.φ_unit
+#check Phi.common_iff
+#check Phi.φω_eq
+#check Phi.ordinary_Λ
+#check Phi.Λ_nf
+#check Phi.Λ_lim
+#check Phi.ordinary_fs
+#check Phi.full_spec
+#check Phi.fs_max
+#check Phi.shortest
+#check Phi.op_minimum
+#check Phi.f_zero
+#check Phi.f_succ
+#check Phi.f_lim
+
+#print axioms Tree3.tree3_fgh
+#print axioms Tree3.tree3_fgh_strong
+#print axioms Tree3.vertex_fgh
+#print axioms Phi.φ_enumerates
+#print axioms Phi.φ_range
+#print axioms Phi.φ_zero
+#print axioms Phi.φ_unit
+#print axioms Phi.common_iff
+#print axioms Phi.φω_eq
+#print axioms Phi.ordinary_Λ
+#print axioms Phi.Λ_nf
+#print axioms Phi.Λ_lim
+#print axioms Phi.ordinary_fs
+#print axioms Phi.full_spec
+#print axioms Phi.fs_max
+#print axioms Phi.shortest
+#print axioms Phi.op_minimum
+#print axioms Phi.f_zero
+#print axioms Phi.f_succ
+#print axioms Phi.f_lim

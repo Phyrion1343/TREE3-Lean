@@ -2,6 +2,16 @@
 
 本项目研究 Friedman 的大写 TREE(3)。树有根、无序，顶点标签从三种颜色中选取。第 i 项至多有 i 个顶点。嵌入保持标签相等和最近公共祖先，根的像可以下移。
 
+## 快速增长层级中的一次与两次迭代
+
+令 $\alpha=\varphi(1@\omega,3@0)+\varphi(1@\omega)$，采用[这里定义的基本序列和迭代约定](FGH.md)。[主定理](Phi.lean) `Tree3.tree3_fgh` 证明了
+
+$$
+F_\alpha(3)<\mathrm{TREE}(3)<F_\alpha(F_\alpha(3)).
+$$
+
+同一文件还给出更强的上界 `Tree3.tree3_fgh_strong` 和直接按顶点嵌入表述的 `Tree3.vertex_fgh`。可查看[序数推导和证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
+
 ## 梅森数与真因子
 
 [Tree3/Mersenne.lean](Tree3/Mersenne.lean) 从 `Tree3.shape` 和 `Tree3.tree3_spec` 直接推出三个无前提的结论。
@@ -34,16 +44,18 @@
 
 工程使用 Lean 4.33.1 和标准库 `Std`，无外部包依赖。版本见 [lean-toolchain](lean-toolchain)。命令在解压后的项目根目录运行，需能调用该版本的 `lean` 和 `lake`。
 
-只检查完整证明时，单文件版最方便。它按依赖顺序收录了全部项目源码，用 `section` 隔开各模块。唯一导入是 `Std`。
-
-```sh
-lean Tree3Standalone.lean
-```
-
-分模块构建与内核重放使用下面两条命令。
+使用下面的命令构建全部模块，打印快速增长层级的定理类型与公理依赖，并在空环境中重放整个导入链。
 
 ```sh
 lake build
+lake env lean FGH.lean
+lake env leanchecker --fresh -v FGH
+```
+
+末位与梅森数的证明另有一个只导入 `Std` 的单文件版。它不含快速增长层级的新模块。以下命令分别检查单文件版和原模块。
+
+```sh
+lean Tree3Standalone.lean
 lake env leanchecker --fresh -v Tree3
 ```
 
@@ -109,4 +121,3 @@ k + 后缀长度 = 2^(T_(k−3) + 2) = 4 T_(k−2).
 | --- | --- |
 | TREE3-Lean-handoff.md | `f4d8d0f43dee647560406c8f60a901b632cb288594ed272c14fc3466548e2acd` |
 | TREE3-comb.md | `3b4aacc09a877a942b6bfd9fdcfbc75556b8731249cdea394bf9a5f44482f956` |
-

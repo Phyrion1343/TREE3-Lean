@@ -1,6 +1,10 @@
 name = "tree3"
 version = "0.1.0"
-defaultTargets = ["Tree3"]
+defaultTargets = ["Tree3", "FGH"]
 
 [[lean_lib]]
 name = "Tree3"
+
+[[lean_lib]]
+name = "FGH"
+roots = ["FGH", "Phi", "ExactTower", "ExactRecursion", "FGHFrames", "FGHBlocks", "FGHSeed", "FGHControl", "FGHIteration"]
