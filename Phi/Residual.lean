@@ -4,7 +4,7 @@ open Tree3 Position Classical
 variable {n d w : Nat} {L M : List Slot} {P : RT → Prop} {x y : RT} {l : List RT} {s : Slot}
 
 theorem vw_low (n L) : n+2 ≤ vw n L ∧ load L+1 ≤ vw n L :=
-  ⟨Nat.le_mul_of_pos_right _ (by omega),Nat.le_mul_of_pos_left _ (by omega)⟩
+  by unfold vw; omega
 
 theorem slot_pay {u v j z : Nat} (a : n ≤ d) (b : u+v ≤ d) (e : j ≤ d)
     (k : w ≤ overhead d) (r : z ≤ j*(2+u+overhead d)) :
@@ -41,7 +41,7 @@ theorem hidden (hs : s.rank < vr n L) (len : 0 < s.k)
     · intro t m
       rcases List.mem_cons.mp m with rfl|m
       · refine ⟨Nat.sub_lt len (by decide),?_⟩
-        exact pow_close (xs := unit::cols n L) (by rw [List.length_cons,cols_len]; omega)
+        exact pow_close (xs := next (col (n+1) L)::cols n L) (by rw [List.length_cons,cols_len]; omega)
           (add_lt s.good.nf h.nf (vr_nf n L) hs p (.op _))
       exact g _ m
     · intro j t m hole
@@ -65,10 +65,10 @@ theorem hidden_all (hs : s.rank < vr n L) (len : l.length = s.k)
   | cons x l =>
     simpa only [Nat.zero_add] using hidden hs (by rw [← len]; simp) sub 0
 
-theorem scheme_residual (cap : MaxK n L) (b : Builds P L) (px : P x)
+theorem scheme_residual (cap : MaxK (n+1) L) (b : Builds P L) (px : P x)
     (rec : ∀ t, P t → sz t < sz x →
       Reduced Tree (Tree.cut P t) (vr n L) (overhead (vw n L+sz t))) :
-    ∃ R, MaxK n R ∧ Builds (Tree.cut P x) R ∧ vr n R < vr n L ∧
+    ∃ R, MaxK (n+1) R ∧ Builds (Tree.cut P x) R ∧ vr n R < vr n L ∧
       vw n R ≤ overhead (vw n L+sz x) := by
   obtain ⟨s,m,d,l,sd,pl,ex⟩ := b _ px
   obtain ⟨M,p⟩ : ∃ M, L.Perm (s::M) := by
@@ -110,10 +110,11 @@ theorem scheme_residual (cap : MaxK n L) (b : Builds P L) (px : P x)
         · exact ⟨_,z,q'⟩
       · exact ⟨_,List.mem_cons_self,data,ys,⟨good,e⟩,ok',z⟩
     · exact ⟨_,List.mem_cons_of_mem _ (List.mem_append_right _ m'),_,_,good,ok',z⟩
-  · rw [← u,vw,load,load_add]
+  · apply Nat.le_trans (vw_bound _ _)
+    rw [← u,load,load_add]
     exact slot_pay (by omega) (by omega) (by omega) le cost
 
-theorem scheme (cap : MaxK n L) (b : Builds P L) : Rate Tree P (vr n L) (vw n L) := by
+theorem scheme (cap : MaxK (n+1) L) (b : Builds P L) : Rate Tree P (vr n L) (vw n L) := by
   suffices ∀ r, r = vr n L → Rate Tree P r (vw n L) from this _ rfl
   intro r
   induction r using wf.induction generalizing L P with

@@ -10,8 +10,10 @@ noncomputable def col (i : Nat) : List Slot → T
 noncomputable def cols : Nat → List Slot → List T
   | 0,l => [col 0 l]
   | n+1,l => col (n+1) l :: cols n l
-noncomputable def vr (n : Nat) (l : List Slot) := op (unit :: cols n l)
-def vw (n : Nat) (l : List Slot) := (n+2)*(load l + 1)
+/-- The leading argument carries the highest column, shifted by one to
+keep the term regular even if that column becomes empty. -/
+noncomputable def vr (n : Nat) (l : List Slot) := op (next (col (n+1) l) :: cols n l)
+def vw (n : Nat) (l : List Slot) := n+2+load l
 
 theorem col_nf (i l) : NF (col i l) := by
   induction l with
@@ -79,40 +81,77 @@ theorem mem_cols : a ∈ cols n L ↔ ∃ i ≤ n, a = col i L := by
       · exact .inr ⟨i,by omega,e⟩
       · exact .inl e
 
-theorem cols_wt (n l) : wts (cols n l) ≤ (n+1)*(8*load l+1) := by
+theorem cols_skip (p : n < s.k) (l) : cols n (s::l) = cols n l := by
   induction n with
-  | zero => simpa [cols,wts] using col_wt 0 l
+  | zero => simp [cols,col,show s.k ≠ 0 by omega]
   | succ n ih =>
-    rw [cols,wts,Nat.succ_mul (n+1)]
-    have := col_wt (n+1) l
-    omega
+    rw [cols,cols,col,if_neg (by omega),ih (by omega)]
+
+/-- Each slot contributes its rank to just one column. -/
+theorem cols_cons (n l) (s : Slot) :
+    wts (cols n (s::l)) ≤ wts (cols n l) + wt s.rank + 1 := by
+  induction n with
+  | zero =>
+    simp only [cols,wts,col]
+    have := wt_add s.good.nf (col_nf 0 l)
+    split <;> omega
+  | succ n ih =>
+    rw [cols,cols,wts,wts,col]
+    split
+    · rename_i eq
+      rw [cols_skip (by omega)]
+      have := wt_add s.good.nf (col_nf (n+1) l)
+      omega
+    · omega
+
+theorem cols_wt (n l) : wts (cols n l) ≤ n+1+8*load l := by
+  induction l with
+  | nil =>
+    induction n with
+    | zero => exact Nat.le_refl _
+    | succ n ih => rw [cols,wts,col,wt_Z]; omega
+  | cons s l ih =>
+    have := s.good.wt
+    have := cols_cons n l s
+    rw [load]; omega
+
+theorem vw_bound (n l) : vw n l ≤ (n+2)*(load l + 1) := by
+  have := Nat.le_mul_of_pos_left (load l) (by omega : 0 < n+2)
+  rw [vw,Nat.mul_add,Nat.mul_one]; omega
 
 theorem vr_nf (n l) : NF (vr n l) := by
-  refine .term (.inr (Atom.op _).ne) ?_
+  refine .term (.inr (fun e => nlt (col_nf (n+1) l).zle (e ▸ (col_nf (n+1) l).lt_next))) ?_
   intro x m
   rcases List.mem_cons.mp m with rfl|m
-  · exact .unit
+  · exact (col_nf _ _).next
   obtain ⟨_,_,rfl⟩ := mem_cols.mp m
   exact col_nf _ _
 
 theorem vr_ok (n l) : ValidRank (vr n l) (vw n l) := by
-  refine ⟨vr_nf _ _,Nat.mul_pos (by omega) (by omega),?_⟩
-  rw [vr,wt_op,List.length_cons,cols_len,wts,wt_unit,vw]
-  have h := cols_wt n l
-  simp only [Nat.mul_add,Nat.add_mul,Nat.mul_one,Nat.one_mul,← Nat.mul_assoc,
-    Nat.mul_comm n 8] at *
+  refine ⟨vr_nf _ _,by unfold vw; omega,?_⟩
+  rw [vr,wt_op,List.length_cons,cols_len,wts,vw]
+  have h := cols_wt (n+1) l
+  rw [cols,wts] at h
+  have := (col_nf (n+1) l).next_wt
   omega
 
-theorem vr_small (n) (h : ∀ s ∈ L, s.rank < S j) : vr n L < S j := by
-  apply op_high
+theorem vr_bdd (hb : NF b) (p : Atom b) (u : unit < b) (h : ∀ s ∈ L, s.rank < b) :
+    Bdd (next (col (n+1) L) :: cols n L) b := by
   intro x m
   rcases List.mem_cons.mp m with rfl|m
-  · exact op_high (by simp [Z_lt (Atom.high _)])
+  · exact add_lt (col_nf _ _) .unit hb (col_lt hb p h _) u p
   obtain ⟨_,_,rfl⟩ := mem_cols.mp m
-  exact col_lt (.high _) (.high _) h _
+  exact col_lt hb p h _
 
-theorem rank_lt (h : MaxK n L) (m : s ∈ L) : s.rank < vr n L :=
-  le_lt (col_mem m) (op_lt (List.mem_cons_of_mem _ (mem_cols.mpr ⟨_,h s m,rfl⟩)))
+theorem vr_small (n) (h : ∀ s ∈ L, s.rank < S j) : vr n L < S j :=
+  op_high (vr_bdd (.high _) (.high _) (op_high (by simp [Z_lt (Atom.high _)])) h)
+
+theorem rank_lt (h : MaxK (n+1) L) (m : s ∈ L) : s.rank < vr n L := by
+  apply le_lt (col_mem m)
+  rcases Nat.lt_or_eq_of_le (h _ m) with l|l
+  · exact op_lt (List.mem_cons_of_mem _ (mem_cols.mpr ⟨_,Nat.le_of_lt_succ l,rfl⟩))
+  · rw [l]
+    exact lt_trans (col_nf _ _).lt_next (op_lt List.mem_cons_self)
 
 theorem cols_lex (e : i ≤ n) (h : col i M < col i L)
     (k : ∀ j, i < j → col j M = col j L) : List.Lex Below (cols n M) (cols n L) := by
@@ -126,7 +165,7 @@ theorem cols_lex (e : i ≤ n) (h : col i M < col i L)
     · rw [k _ l]; exact .cons (ih (by omega))
     · exact .rel h
 
-theorem vr_lt (h : MaxK n L) (m : L.Perm (s::M)) {R : List Slot}
+theorem vr_lt (h : MaxK (n+1) L) (m : L.Perm (s::M)) {R : List Slot}
     (r : t.k = s.k) (e : t.rank < s.rank)
     (f : ∀ p ∈ R, p.k < s.k ∧ p.rank < vr n L) :
     vr n (t::(R++M)) < vr n L := by
@@ -144,12 +183,16 @@ theorem vr_lt (h : MaxK n L) (m : L.Perm (s::M)) {R : List Slot}
     exact add_left_lt (col_nf _ _) t.good.nf s.good.nf e
   have eq (j) (lt : s.k < j) : col j (t::(R++M)) = col j L := by
     rw [col_perm m,col,if_neg (show t.k ≠ j by omega),col,if_neg (by omega),unchanged _ (by omega)]
-  refine op_less ⟨by simp [cols_len],.cons (cols_lex (h _ p) dec eq)⟩ ?_
-  intro x hx
-  rcases List.mem_cons.mp hx with rfl|hx
-  · exact op_lt List.mem_cons_self
-  obtain ⟨_,_,rfl⟩ := mem_cols.mp hx
-  apply col_lt (vr_nf n L) (.op _)
+  refine op_less ⟨by simp [cols_len],?_⟩ ?_
+  · rcases Nat.lt_or_eq_of_le (h _ p) with l|l
+    · rw [eq _ l]
+      exact .cons (cols_lex (Nat.le_of_lt_succ l) dec eq)
+    · rw [l] at dec
+      apply List.Lex.rel
+      rw [next,next,comm _ unit,comm _ unit]
+      exact add_left_lt .unit (col_nf _ _) (col_nf _ _) dec
+  apply vr_bdd (vr_nf n L) (.op _)
+    (le_lt (le_add' (col_nf (n+1) L) NF.unit) (op_lt List.mem_cons_self))
   intro y hy
   rcases List.mem_cons.mp hy with rfl|hy
   · exact lt_trans e (rank_lt h p)

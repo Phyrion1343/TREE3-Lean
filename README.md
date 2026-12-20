@@ -10,33 +10,44 @@ $$
 \boxed{F_\alpha(F_\kappa(3))<\mathrm{TREE}(3)<F_\alpha(F_{\kappa+1}(3)).}
 $$
 
-令 $H(x)=F_\alpha(F_\kappa(x))$，$L=17\,233\,161\,839\,417$。[新界](Phi/FiniteWindow.lean) 在两端使用同一函数，去掉了旧上界输入中的 $F_V$。
-
-**仅用本仓库的 Lean 4.33.1 证明**，有
+令 $H(x)=F_\alpha(F_\kappa(x))$，取
 
 $$
-\boxed{H(L)<\mathrm{TREE}(3)<H(F_4(50)).}
+U=\left\lfloor\frac{2^{49}}{3}\right\rfloor=187\,649\,984\,473\,770.
 $$
 
-**再用 [Dstty 的小写树定理](https://github.com/Dstty/weak-tree3/tree/615d64d95d5ed194f5f5c62c6621d34569d80c66)** $\mathrm{tree}(3)=844\,424\,930\,131\,960$ 的上界部分，可以收紧为
+[新的输入界](Phi/Linear.lean)结合 [Dstty 的小写树上界](https://github.com/Dstty/weak-tree3/tree/615d64d95d5ed194f5f5c62c6621d34569d80c66)，得到
 
 $$
-\boxed{H(L)<\mathrm{TREE}(3)<H\!\left(2^{2^{58}}\right).}
+\boxed{H(U-4)<\mathrm{TREE}(3)<H(U).}
 $$
 
-两档上界的验证范围不同。第一档是无前提定理 `tree3_fgh_finite_window`。第二档由 `tree3_fgh_weak_window` 和 [WeakLink](audit/fgh/WeakLink.lean) 通过同一份[地址树命题](Phi/WeakSpec.lean) 衔接。后者用 Lean 4.19.0 单独检查，依赖原生求值。独立内核复验覆盖主库中的无前提定理和带前提的推导。
+两个输入相差 4。中间只有 $U-3,U-2,U-1$ 三个整数。这里比较的是函数值，没有断言 $\mathrm{TREE}(3)$ 一定是某个整数 $x$ 的 $H(x)$。
 
-`tree3_fgh_inputs`、`tree3_fgh_input_order` 和 `tree3_fgh_refinement` 直接比较了函数值，得到
+[Linear](Phi/Linear.lean) 还证明 $H$ 在整数 $x\ge4$ 上严格递增。旧输入下界为 $17\,233\,161\,839\,417$，旧输入上界为 $2^{2^{58}}$。
+
+对大小为 $s$ 的单色禁树，[新证明](Phi/Narrow.lean)将初始剩余类的描述开销限制在 $5s-3$ 以内。[`mono_linear`](Phi/Linear.lean) 还给出序数范数上界 $40s-24$。这两项都是线性界。通用树编码和后续递归仍保留非多项式估计。
+
+**验证范围**　下界在主库内独立成立。数值上界使用小写 $\mathrm{tree}(3)\le844\,424\,930\,131\,960$。Lean 4.33.1 的 `tree3_fgh_linear_window` 和 `vertex_fgh_linear_window` 将这个[地址树命题](Phi/WeakSpec.lean)列为显式前提。独立内核复验覆盖主库证明和这条条件推导。Lean 4.19.0 的[桥接证明](audit/fgh/WeakLink.lean)单独验证该前提，依赖 Dstty 证明中的 `native_decide` 和 `Lean.ofReduceBool`，见[小写树日志](audit/fgh/weak.log)。
+
+**不使用外部计算时**，设 $m$ 是从大小预算 4 开始的单色树坏序列的最大长度。定义
+
+$$
+J(t)=\left\lceil\frac{2\lfloor t/3\rfloor}{3}\right\rceil.
+$$
+
+主库的 `tree3_fgh_linear` 和 `tree3_fgh_linear_finite` 分别给出两个无前提定理
 
 $$
 \begin{aligned}
-H(5000)&<H(L)<\mathrm{TREE}(3),\\
-H\!\left(2^{2^{58}}\right)&<H(F_3(3))<H(F_4(50))<H(F_V(F_3(3)))\\
-&< H(F_{V+1}(3)) < F_\alpha(F_{\kappa+1}(3)) < F_\alpha(F_{V^2}(3)).
+H(U-4)&<\mathrm{TREE}(3)<H(J(m+5)),\\
+H(U-4)&<\mathrm{TREE}(3)<H(J(F_4(48))).
 \end{aligned}
 $$
 
-这里 $V^2$ 表示序数平方，Lean 中写作 $\varphi(V+V)$。以上严格比较都针对实际函数值。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
+单色树长度满足 $844\,424\,930\,131\,960\le m$ 和 $m+5\le F_4(48)$。代入小写树的上界，得到 $m=3\cdot2^{48}-8$，此时 $J(m+5)=U$。
+
+可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
 
 ## 梅森数与真因子
 

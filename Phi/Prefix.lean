@@ -1,5 +1,5 @@
 import Phi.Spiders
-import Phi.Descent
+import Phi.Narrow
 
 /-! Non-pivot terms after the eighth tree. Two markers already cost
 eight vertices before adding the root. -/
@@ -59,22 +59,19 @@ theorem triple_mono (c) : All (Mono c) (triple c) := by
   simp [All,triple,h]
 
 theorem capped_length (r : Run sz Emb i k) (ok : All (Capped c a M l) k)
-    (p : All (Mono c) l) (cost : forestSize l ≤ reserve) (len : l.length ≤ 3)
+    (p : All (Mono c) l) (cost : forestSize l ≤ reserve-5) (len : l.length ≤ 3)
     (lo : 1 ≤ i) (hi : i ≤ reserve+1) : i+k.length ≤ peak := by
-  let W := overhead (2+reserve)
   have big := reserve_big
-  have q := miss_bound (triple_mono c) (j := reserve) (by change 3 ≤ reserve; omega)
-    (i := 3) (Nat.le_refl _) (by decide) (W := W) (Nat.le_refl _)
-  have n := θ_nf
-  have u : Atom θ := .op _
+  have q : Rated Forest (Miss c (triple c)) (pow D) 58 :=
+    narrow_three (triple_mono c) (by change 1 ≤ arityCap+1; omega)
+  have n := D_nf.pow
+  have u : Atom (pow D) := .op _
   have v := (q.fixed c [M,M]).union (q.fixed c [M,leaf a]) n u
-  have d := miss_bound p cost len (Nat.le_refl _) (W := W) (Nat.le_refl _)
+  have d := narrow_miss p cost len
   have w := (d.fixed c [M]).union v n u
-  obtain ⟨b,g,f⟩ := ((one_rate M 0).up (lt_trans V_γ γ_θ)).union w n u
-  have wp : 2+reserve+1 ≤ W := overhead_big _
-  have paid : 8192*W = startArg := rfl
-  change Rate Tree _ _ (1+1+(1+130*W+(1+130*W+130*W))) at g
-  exact g.log_length κ_nf κ_spec.1 κ_spec.2 three_κ f r ok lo (by omega)
+  obtain ⟨b,g,f⟩ := ((one_rate M 0).up (lt_trans V_D (op_lt List.mem_cons_self))).union w n u
+  change Rate Tree _ _ (1+1+(1+10*reserve+(1+58+58))) at g
+  exact g.log_length D_nf D_lim D_sum three_D f r ok lo (by unfold startArg; omega)
 
 def Few (c : Color) (M : RT) :=
   FixedRoot c [M] (fun l => All (Mono c) l ∧ l.length ≤ 3)

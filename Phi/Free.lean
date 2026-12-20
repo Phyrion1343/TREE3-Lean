@@ -31,26 +31,36 @@ def Restricted (P : RT → Prop) (c : Color) :=
 theorem Restricted.cut {x} (h : Restricted P c) : Restricted (Tree.cut P x) c :=
   fun k t a m => ⟨h k t.1 a m,fun e => t.2 (Emb.down m e)⟩
 
-theorem fails (c : Color) (incl : ∀ t, P t → Q t) (sub : ∀ t ∈ l, Reduced Tree (Tree.cut Q t) (S n) w) (i) :
-    ∃ R, load R ≤ l.length*(w+2) ∧
-      (∀ s ∈ R, s.k ≤ i+l.length ∧ s.rank < S n) ∧
+def charges (pay : RT → Nat) : List RT → Nat
+  | [] => 0
+  | x::l => (pay x+2) + charges pay l
+
+theorem fixed_charges (w : Nat) (l) : charges (fun _ => w) l = l.length*(w+2) := by
+  induction l with
+  | nil => simp [charges]
+  | cons t l ih => rw [charges,ih,List.length_cons,Nat.succ_mul]; omega
+
+theorem fails_under {cap : T} (pay : RT → Nat) (closed : ∀ {a}, NF a → a < cap → mf a < cap)
+    (c : Color) (incl : ∀ t, P t → Q t) (sub : ∀ t ∈ l, Reduced Tree (Tree.cut Q t) cap (pay t)) (i) :
+    ∃ R, load R ≤ charges pay l ∧
+      (∀ s ∈ R, s.k < i+l.length ∧ s.rank < cap) ∧
       ∀ ys, All P ys → ¬ Matches Emb l ys →
       ∀ zs : List RT, zs.length = i → All P zs →
       ∀ k : List RT, k.Perm (zs++ys) → ∃ s ∈ R, Uses P (node c k) s := by
   induction l generalizing i with
   | nil =>
-    refine ⟨[],by simp [load],by simp,?_⟩
+    refine ⟨[],by simp [load,charges],by simp,?_⟩
     exact fun _ _ bad => (bad (Matches.nil _)).elim
   | cons x l ih =>
     obtain ⟨a,v,hv,cost,h⟩ := sub x List.mem_cons_self
     obtain ⟨R,k,g,r⟩ := ih (fun _ m => sub _ (List.mem_cons_of_mem _ m)) (i+1)
     refine ⟨failure c i h::R,?_,?_,?_⟩
-    · rw [load,List.length_cons,Nat.succ_mul]
+    · rw [load,charges]
       change 1+(v+1)+_ ≤ _
       omega
     · intro s m
       rcases List.mem_cons.mp m with rfl|m
-      · exact ⟨Nat.le_add_right _ _,(Small.mf (show Small n a from ⟨h.nf,hv⟩)).lt⟩
+      · exact ⟨by change i < _; rw [List.length_cons]; omega,closed h.nf hv⟩
       · have e := g _ m
         rw [List.length_cons]
         exact ⟨by have := e.1; omega,e.2⟩
@@ -83,12 +93,16 @@ theorem free_residual {L : List Slot}
     (sub : ∀ t ∈ l, Reduced Tree (Tree.cut P t) (S n) w) :
     Reduced Tree (Tree.cut P (node c l)) (S n)
       ((l.length+2)*(load L+l.length*(w+2)+1)) := by
-  obtain ⟨R,h,g,f⟩ := fails c (P := Tree.cut P (node c l)) (fun _ m => m.1) sub 0
+  obtain ⟨R,h,g,f⟩ := fails_under (cap := S n) (fun _ => w)
+    (fun {a} h e => (Small.mf (show Small n a from ⟨h,e⟩)).lt) c
+    (P := Tree.cut P (node c l)) (fun _ m => m.1) sub 0
+  rw [fixed_charges] at h
   have k : ∀ s ∈ L++R, s.k ≤ l.length ∧ s.rank < S n := by
     intro s m
     rcases List.mem_append.mp m with m|m
     · exact ⟨by rw [(base.1 _ m).1]; omega,(base.1 _ m).2⟩
-    · simpa using g _ m
+    · have a := g _ m
+      exact ⟨by have := a.1; omega,a.2⟩
   have b : Builds (Tree.cut P (node c l)) (L++R) := by
     rintro t ht
     by_cases e : color t = c
@@ -102,8 +116,8 @@ theorem free_residual {L : List Slot}
     · obtain ⟨s,m,d,v,p⟩ := base.2 _ ht.1 e
       exact ⟨s,List.mem_append_left _ m,d,[],v,by simp [All],p⟩
   refine ⟨_,_,vr_small l.length (fun _ m => (k _ m).2),?_,
-    scheme (n := l.length) (fun _ m => (k _ m).1) b⟩
-  unfold vw
+    scheme (n := l.length) (fun _ m => Nat.le_succ_of_le (k _ m).1) b⟩
+  apply Nat.le_trans (vw_bound _ _)
   rw [load_add]
   exact Nat.mul_le_mul_left _ (by omega)
 

@@ -160,7 +160,7 @@ theorem weak_spec : MaxWeak weak := by
   rw [weak,dif_pos ex]
   exact ex.choose_spec
 
-theorem weak_room (r : Run sz Emb 4 l) (h : All (Mono c) l) : l.length+16 ≤ reserve := by
+theorem weak_room (r : Run sz Emb 4 l) (h : All (Mono c) l) : l.length+13 ≤ reserve := by
   have k := weak_spec.2 _ ⟨c,_,r,h,rfl⟩
   have t := weak_upper r h
   change 4+l.length+1 ≤ F four 48 at t

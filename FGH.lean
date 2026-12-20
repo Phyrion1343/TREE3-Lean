@@ -2,6 +2,27 @@ import Phi
 
 /-! Re-run with `lake env lean FGH.lean` to display types and dependencies. -/
 
+#check Tree3.tree3_fgh_linear_finite
+#check Tree3.tree3_fgh_linear
+#check Tree3.tree3_fgh_linear_window
+#check Tree3.vertex_fgh_linear_window
+#check Tree3.tree3_fgh_star_below
+#check Tree3.tree3_fgh_linear_above
+#check Tree3.tree3_fgh_input_range
+#check Tree3.tree3_H_strict
+#check Tree3.tree3_fgh_linear_order
+#check Phi.F_far
+#check Phi.linear_gap
+#check Phi.cap_eq
+#check Phi.step_D
+#check Phi.mono_narrow
+#check Phi.mono_linear
+#check Phi.narrow_miss
+#check Phi.cols_wt
+#check Phi.Seed.Triple.fine_block
+#check Phi.Seed.Triple.exclude_star
+#check Phi.Seed.Triple.gate_run
+#check Phi.Seed.Triple.star_lower
 #check Tree3.tree3_fgh_finite_window
 #check Tree3.vertex_fgh_finite_window
 #check Tree3.tree3_fgh_inputs
@@ -69,6 +90,27 @@ import Phi
 #check Phi.f_succ
 #check Phi.f_lim
 
+#print axioms Tree3.tree3_fgh_linear_finite
+#print axioms Tree3.tree3_fgh_linear
+#print axioms Tree3.tree3_fgh_linear_window
+#print axioms Tree3.vertex_fgh_linear_window
+#print axioms Tree3.tree3_fgh_star_below
+#print axioms Tree3.tree3_fgh_linear_above
+#print axioms Tree3.tree3_fgh_input_range
+#print axioms Tree3.tree3_H_strict
+#print axioms Tree3.tree3_fgh_linear_order
+#print axioms Phi.F_far
+#print axioms Phi.linear_gap
+#print axioms Phi.cap_eq
+#print axioms Phi.step_D
+#print axioms Phi.mono_narrow
+#print axioms Phi.mono_linear
+#print axioms Phi.narrow_miss
+#print axioms Phi.cols_wt
+#print axioms Phi.Seed.Triple.fine_block
+#print axioms Phi.Seed.Triple.exclude_star
+#print axioms Phi.Seed.Triple.gate_run
+#print axioms Phi.Seed.Triple.star_lower
 #print axioms Tree3.tree3_fgh_finite_window
 #print axioms Tree3.vertex_fgh_finite_window
 #print axioms Tree3.tree3_fgh_inputs

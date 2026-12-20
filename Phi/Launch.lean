@@ -1,4 +1,5 @@
 import Phi.Rows
+import Phi.Offsets
 import Phi.Compare
 namespace Phi
 open Tree3 Position Classical
@@ -16,11 +17,13 @@ def WeakLength (n : Nat) := ∃ (c : Color) (l : List RT),
   Run sz Emb 4 l ∧ All (Mono c) l ∧ l.length = n
 def MaxWeak (n : Nat) := WeakLength n ∧ ∀ k, WeakLength k → k ≤ n
 noncomputable def weak := if h : ∃ n, MaxWeak n then h.choose else 0
-noncomputable def reserve := max 1000000 (min weak (F four 48)) + 16
+noncomputable def reserve := max 1000000 (min weak (F four 48)) + 13
 noncomputable def reduced := F κ (F four 50)
-noncomputable def startArg := 8192 * overhead (2+reserve)
+noncomputable def startArg := 1952 + 176*reserve
 noncomputable def sharp := F κ (F V first)
-noncomputable def peak := F κ startArg
+noncomputable def arityCap := (reserve-5)/3-1
+noncomputable def D := blocks 2 ⊞ diag arityCap
+noncomputable def peak := F D startArg
 noncomputable def cutoff := F three peak
 noncomputable def cubic := F three (F θ (F θ 3))
 def Done (i : Nat) (l : List RT) := ∀ z, cutoff ≤ z → i+l.length ≤ target z
@@ -99,8 +102,48 @@ theorem wt_κ : wt κ ≤ 5 := by
 
 theorem reserve_big : 1000000 ≤ reserve := by unfold reserve; omega
 theorem reserve_lt : reserve < startArg := by
-  have := overhead_big (2+reserve)
   unfold startArg; omega
+
+theorem start_overhead : startArg ≤ 8192*overhead (2+reserve) := by
+  have h : ∀ a b : Nat, 2+a+1 ≤ b → 1952+176*a ≤ 8192*b := by intro a b h; omega
+  exact h _ _ (overhead_big (2+reserve))
+
+theorem cap_big : 2 ≤ arityCap := by unfold arityCap; have := reserve_big; omega
+
+theorem D_nf : NF D := (blocks_nf _).add (diagNF _)
+theorem D_lim : Lim D := Seed.Triple.shift 2 (diagNF _) (.inl (diag_hi _ _))
+  (limit_atom (diagNF _) (diag_atom _) (diag_gt _))
+
+theorem D_sum : ¬ Atom D := by
+  intro h
+  have t := congrArg List.length h.parts
+  rw [D,factors (blocks_nf _) (diagNF _),(sort_perm _).length_eq,
+    List.length_append,blocks_parts,List.length_replicate,(diag_atom _).parts] at t
+  contradiction
+
+theorem two_D : blocks 2 < D := by
+  have k := add_left_lt (blocks_nf 2) .zero (diagNF arityCap) (Z_lt (diag_atom _))
+  rwa [(blocks_nf 2).addZ] at k
+theorem V_D : V < D := lt_trans
+  (le_lt (le_add (.high 0) (blocks_nf 0)) (blocks_inc 1)) two_D
+theorem three_D : three < D := lt_trans (three_low _) V_D
+
+theorem D_lt : D < κ := by
+  have k := add_left_lt (blocks_nf 2) (diagNF arityCap) (.high 0) (diag_hi _ _)
+  rwa [Seed.Triple.blocks_add] at k
+
+theorem D_cost : wt D ≤ 2*arityCap+7 := by
+  have := wt_add (blocks_nf 2) (diagNF arityCap)
+  rw [wt_diag] at this
+  have := Seed.Triple.two_weight
+  unfold D; omega
+
+theorem D_room : wt D ≤ startArg := by
+  have h := D_cost
+  have := reserve_big
+  have := reserve_lt
+  unfold arityCap at h; omega
+
 theorem start_lt : startArg < peak := F_gt _ _
 theorem peak_le : peak ≤ cutoff := Nat.le_of_lt (F_gt _ _)
 theorem surplus {d : T} (hd : NF d) (e : three ≤ d) {n} (big : 5 ≤ n) :
@@ -150,8 +193,8 @@ theorem four_mono {x y} (e : x ≤ y) : F four x ≤ F four y := by
 
 theorem first_peak : first < peak := by
   have m : first ≤ F three startArg := three_mono (by have := reserve_big; have := reserve_lt; omega)
-  have k : four < κ := lt_trans four_V V_κ
-  have j := F_le four_nf κ_nf (.inl k) (x := startArg)
+  have k : four < D := lt_trans four_V V_D
+  have j := F_le four_nf D_nf (.inl k) (x := startArg)
     (by have := reserve_lt; have := reserve_big; have := three_cost; have := three_nf.next_wt
         unfold four; omega)
   apply Nat.lt_of_lt_of_le _ j
@@ -165,8 +208,8 @@ theorem first_le : first ≤ cutoff := Nat.le_trans (Nat.le_of_lt first_peak) pe
 
 /-- Compare two arguments of a limit function by simulating the chosen
 fundamental-sequence term and then taking two more iterations. -/
-theorem limit_room (ha : NF a) (l : Lim a) (lo : three < a) (wt_a : wt a ≤ 5)
-    {x y} (big : 3 ≤ x) (gap : 32*x+32 ≤ y) :
+theorem limit_room_core (ha : NF a) (l : Lim a) (lo : three < a)
+    {x y} (wt_a : wt a ≤ x+5) (big : 3 ≤ x) (gap : 32*x+32 ≤ y) :
     32*F three (F a x)+32 ≤ F a y := by
   obtain ⟨h,lt,w⟩ := fs_spec false ha l x
   let b := fs false a x
@@ -196,11 +239,22 @@ theorem limit_room (ha : NF a) (l : Lim a) (lo : three < a) (wt_a : wt a ≤ 5)
   unfold b at *
   omega
 
+theorem limit_room (ha : NF a) (l : Lim a) (lo : three < a) (wt_a : wt a ≤ 5)
+    {x y} (big : 3 ≤ x) (gap : 32*x+32 ≤ y) :
+    32*F three (F a x)+32 ≤ F a y :=
+  limit_room_core ha l lo (by omega) big gap
+
+theorem cutoff_bound : 32*cutoff+32 ≤ 32*F three (F κ startArg)+32 := by
+  have h : peak ≤ F κ startArg := F_le D_nf κ_nf (.inl D_lt) (by have := D_room; omega)
+  have := three_mono h
+  unfold cutoff; omega
+
 theorem overhead_room : 32*startArg+32 ≤ 2^(20*(2+reserve+1)^2+19) := by
   have u := Nat.mul_le_mul_right (2^19) (overhead_bound (2+reserve))
   rw [Nat.pow_add]
   have t : ∀ n : Nat, 0 < n → 32*(8192*n)+32 ≤ n*524288 := by intro n h; omega
-  exact Nat.le_trans (t _ (overhead_pos (2+reserve))) u
+  have a := Nat.le_trans (t _ (overhead_pos (2+reserve))) u
+  exact Nat.le_trans (Nat.add_le_add_right (Nat.mul_le_mul_left 32 start_overhead) _) a
 
 theorem finite_room : 32*startArg+32 ≤ F four 50 := by
   have t := four_step 48
@@ -220,7 +274,7 @@ theorem finite_room : 32*startArg+32 ≤ F four 50 := by
     (Nat.le_trans (F_three (by omega)) u))
 
 theorem finite_gap : 32*cutoff+32 ≤ reduced :=
-  limit_room κ_nf κ_spec.1 three_κ wt_κ (x := startArg)
+  Nat.le_trans cutoff_bound <| limit_room κ_nf κ_spec.1 three_κ wt_κ (x := startArg)
     (by have := reserve_lt; have := reserve_big; omega) finite_room
 
 theorem old_room : 32*F four 50+32 ≤ F V first := by

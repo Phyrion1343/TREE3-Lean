@@ -126,7 +126,7 @@ private theorem last_triple (r : Run sz Emb 9 l)
   · have low := (quiet_rate c a M).sub (Q := Capped c a M (triple c)) (fun _ p => p.quiet)
     refine end_full (c := c) (M := M) low h.high (mono_rate c)
       r ?_ (by decide) (by decide) (by have := scale_pos; omega)
-      (fun q e => capped_length q e (triple_mono c) (by change 3 ≤ reserve; have := reserve_big; omega)
+      (fun q e => capped_length q e (triple_mono c) (by change 3 ≤ reserve-5; have := reserve_big; omega)
         (Nat.le_refl _) (by decide) (by have := reserve_big; omega))
     intro t mt
     rcases ok _ mt with p|p

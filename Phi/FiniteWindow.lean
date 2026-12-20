@@ -43,6 +43,7 @@ theorem room_linear {n k : Nat} (e : reserve ≤ n) (u : n+3 ≤ 2^50)
     (b : 25+208*(2+n) ≤ k) : 32*startArg+32 ≤ 2^k := by
   have g := overhead_linear (n := 2+reserve) (by omega)
   have t : ∀ j : Nat, 0 < j → 32*(8192*j)+32 ≤ j*524288 := by intro j h; omega
+  apply Nat.le_trans (Nat.add_le_add_right (Nat.mul_le_mul_left 32 start_overhead) _)
   apply Nat.le_trans (t _ (overhead_pos (2+reserve)))
   rw [show 524288 = 2^19 by decide]
   apply Nat.le_trans (Nat.mul_le_mul_right (2^19) g)
@@ -57,7 +58,7 @@ theorem small_room (h : Address.Upper 844424930131960) {k : Nat}
 
 theorem small_gap (h : Address.Upper 844424930131960) {k : Nat}
     (d : 25+208*(2+844424930131976) ≤ k) : 32*cutoff+32 ≤ F κ (2^k) :=
-  limit_room κ_nf κ_spec.1 three_κ wt_κ (x := startArg)
+  Nat.le_trans cutoff_bound <| limit_room κ_nf κ_spec.1 three_κ wt_κ (x := startArg)
     (by have := reserve_lt; have := reserve_big; omega) (small_room h d)
 
 theorem first_compare {n : Nat} (le : n ≤ 2^58) : 32*2^n+32 ≤ first := by
