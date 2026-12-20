@@ -7,13 +7,16 @@ noncomputable def E := mf (next V)
 noncomputable def first := F three 3
 noncomputable def secondArg := F β first
 noncomputable def threshold := F three secondArg
-noncomputable def warm := F γ 3
-noncomputable def reserve := F γ warm
-noncomputable def startArg := F θ 3
-noncomputable def peak := F θ startArg
-noncomputable def cutoff := F three peak
-def Done (i : Nat) (l : List RT) := ∀ z, cutoff ≤ z → i+l.length ≤ target z
+noncomputable def κ := blocks 3
 def scale := overhead 20 + 2^100
+def warm := 1000000*scale
+noncomputable def reserve := F V warm
+noncomputable def startArg := F three reserve
+noncomputable def sharp := F κ (F V first)
+noncomputable def peak := F κ startArg
+noncomputable def cutoff := F three peak
+noncomputable def cubic := F three (F θ (F θ 3))
+def Done (i : Nat) (l : List RT) := ∀ z, cutoff ≤ z → i+l.length ≤ target z
 variable {a b : T} {i j u v w z : Nat} {l : List RT} {P Q A : RT → Prop}
   {R : List RT → Prop} {c : Color}
 
@@ -35,42 +38,64 @@ theorem first_big : 2^30000 ≤ first := by
     (show 30000 ≤ 2^(2^(3+1)) by decide)) e
 
 set_option exponentiation.threshold 65536 in
-theorem scale_big : 1000000*scale ≤ first := by
+theorem scale_room : 32*warm+32 ≤ first := by
   have a : overhead 20 ≤ 2^10000 :=
     Nat.le_trans (m := 2^(20*(20+1)^2)) (overhead_bound 20) (pow2 (by decide))
   have b : 2^100 ≤ 2^10000 := pow2 (by decide)
   have k : scale ≤ 2^10001 := by
     exact Nat.le_trans (Nat.add_le_add a b) (Nat.le_of_eq (by rw [Nat.pow_succ 2 10000,Nat.mul_two]))
   apply Nat.le_trans _ first_big
-  apply Nat.le_trans (Nat.mul_le_mul (show 1000000 ≤ 2^20 by decide) k)
+  have p : 1 ≤ scale := Nat.le_trans (overhead_pos 20) (Nat.le_add_right _ _)
+  apply Nat.le_trans (m := 2^26 * 2^10001) (Nat.le_trans
+    (show 32*warm+32 ≤ 2^26*scale by unfold warm; omega)
+    (Nat.mul_le_mul_left _ k))
   rw [← Nat.pow_add]
   exact pow2 (by decide)
 
 theorem scale_pos : 1 ≤ scale := Nat.le_trans (overhead_pos 20) (Nat.le_add_right _ _)
+theorem scale_big : 1000000*scale ≤ first := by
+  have := scale_room
+  unfold warm at this; omega
+
 theorem first_huge : 1000000 ≤ first := Nat.le_trans
   (Nat.le_mul_of_pos_right _ scale_pos) scale_big
 
 theorem three_γ : three < γ := lt_trans (three_low _) V_γ
 theorem three_θ : three < θ := lt_trans three_γ γ_θ
-theorem first_warm : first ≤ warm :=
-  F_le three_nf γ_nf (.inl three_γ) (by have := three_cost; omega)
+theorem κ_nf : NF κ := blocks_nf 3
+theorem κ_γ : κ < γ := blocks_lt γ_nf (.op _) V_γ 3
+theorem V_κ : V < κ := by
+  have t := blocks_inc 1
+  rw [show blocks 1 = V by rw [blocks,blocks,(NF.high 0).addZ]] at t
+  exact lt_trans t (blocks_inc 2)
+theorem three_κ : three < κ := lt_trans (three_low _) V_κ
+
+theorem many_blocks {j} (p : 2 ≤ j) : Lim (blocks j) ∧ ¬ Atom (blocks j) := by
+  have bad : (parts (blocks j)).length = j := by rw [blocks_parts,List.length_replicate]
+  refine ⟨⟨?_,?_⟩,?_⟩
+  · intro e
+    rw [e,parts_Z,List.length_nil] at bad
+    omega
+  · rintro ⟨b,h,e⟩
+    have m : unit ∈ parts (blocks j) := by rw [e,next_parts h]; simp
+    rw [blocks_parts] at m
+    exact (show unit ≠ V by intro e; cases e) (List.mem_replicate.mp m).2
+  · intro e
+    rw [e.parts,List.length_singleton] at bad
+    omega
+
+theorem κ_spec : Lim κ ∧ ¬ Atom κ := many_blocks (by decide : 2 ≤ 3)
+
+theorem wt_κ : wt κ ≤ 5 := by
+  have k : wt (pow κ) ≤ 6 := short_wt 2
+  rw [wt_pow] at k; omega
+
+theorem warm_big : 1000000 ≤ warm := Nat.le_mul_of_pos_right _ scale_pos
 theorem warm_lt : warm < reserve := F_gt _ _
-theorem reserve_pay : F three reserve ≤ startArg := by
-  have k := F_le γ_nf.next θ_nf (next_le γ_nf θ_nf γ_θ)
-    (x := 3) (by have : wt γ ≤ 4 := short_wt 1; have := γ_nf.next_wt; omega)
-  apply Nat.le_trans _ k
-  rw [F,hier_succ _ _ γ_nf]
-  change F three reserve ≤ F γ (F γ reserve)
-  apply Nat.le_trans _ (Nat.le_of_lt (F_gt _ _))
-  exact F_le three_nf γ_nf (.inl three_γ)
-    (by have := first_huge; have := first_warm; have := warm_lt; have := three_cost; omega)
+theorem reserve_pay : F three reserve ≤ startArg := Nat.le_refl _
 theorem reserve_lt : reserve < startArg := Nat.lt_of_lt_of_le (F_gt _ _) reserve_pay
 theorem start_lt : startArg < peak := F_gt _ _
 theorem peak_le : peak ≤ cutoff := Nat.le_of_lt (F_gt _ _)
-theorem first_peak : first < peak :=
-  Nat.lt_of_le_of_lt first_warm (Nat.lt_trans warm_lt (Nat.lt_trans reserve_lt start_lt))
-theorem first_le : first ≤ cutoff := Nat.le_trans (Nat.le_of_lt first_peak) peak_le
-
 theorem surplus {d : T} (hd : NF d) (e : three ≤ d) {n} (big : 5 ≤ n) :
     32*n+32 ≤ F d n := by
   have p := F_le two_nf hd (.inl (lt_le two_nf.lt_next e)) (x := n)
@@ -93,6 +118,50 @@ theorem three_mono {x y : Nat} (le : x ≤ y) : F three x ≤ F three y := by
       | succ n => rw [iter,iter]; exact ih n _ _ (Nat.le_of_succ_le_succ k) (aux p)
   rw [F,three,hier_succ _ _ two_nf,hier_succ _ _ two_nf]
   exact it _ _ _ _ (Nat.succ_le_succ le) le
+
+theorem first_peak : first < peak :=
+  Nat.lt_of_le_of_lt (three_mono (by have := warm_big; have := warm_lt; omega : 3 ≤ reserve))
+    start_lt
+theorem first_le : first ≤ cutoff := Nat.le_trans (Nat.le_of_lt first_peak) peak_le
+
+/-- Compare two arguments of a limit function by simulating the chosen
+fundamental-sequence term and then taking two more iterations. -/
+theorem limit_room (ha : NF a) (l : Lim a) (lo : three < a) (wt_a : wt a ≤ 5)
+    {x y} (big : 3 ≤ x) (gap : 32*x+32 ≤ y) :
+    32*F three (F a x)+32 ≤ F a y := by
+  obtain ⟨h,lt,w⟩ := fs_spec false ha l x
+  let b := fs false a x
+  have k : three ≤ b := fs_max ha l (by simp)
+    ⟨three_nf,lo,by have := three_cost; have := wt_pos a; omega⟩
+  have v : three ≤ next b := .inl (le_lt k h.lt_next)
+  have e : F a x = F b x := hier_lim _ _ ha l _
+  have t := F_sim h (x := x) (y := y) (by omega)
+  change 4*(F b x+wt b+1) ≤ F (next b) y at t
+  have g := F_gt (next b) y
+  have u := Nat.le_trans (three_mono (show F a x ≤ F (next b) y by omega))
+    (F_le three_nf h.next v (by have := three_cost; omega))
+  have m := F_gt (next b) (F (next b) y)
+  have p := surplus h.next v (n := F (next b) (F (next b) y)) (by omega)
+  apply Nat.le_trans _ (F_le h.next.next ha (next_le h.next ha (l.closed ha h lt))
+    (x := y) (by have := h.next_wt; have := h.next.next_wt; omega))
+  rw [F,hier_succ _ _ h.next]
+  change _ ≤ iter (F (next b)) (y+1) y
+  have aux : ∀ n, 2 ≤ n → F (next b) (F (next b) (F (next b) y)) ≤ iter (F (next b)) (n+1) y := by
+    intro n r
+    obtain ⟨m,rfl⟩ := Nat.exists_eq_add_of_le r
+    rw [Nat.add_comm 2]
+    rw [iter,iter,iter]
+    exact Nat.le_trans (Nat.le_add_right _ _) (gain _ (F_gt _) _ _)
+  apply Nat.le_trans _ (aux _ (by omega))
+  change 32*F three (F a x)+32 ≤ F (next b) (F (next b) (F (next b) y))
+  unfold b at *
+  omega
+
+theorem tight_gap : 32*cutoff+32 ≤ sharp := by
+  have k := limit_room (NF.high 0) (lim_S 0) (three_low 0) (by rw [wt_S]; decide)
+    (x := warm) (by have := warm_big; omega) scale_room
+  exact limit_room κ_nf κ_spec.1 three_κ wt_κ
+    (x := startArg) (by have := reserve_lt; have := warm_big; have := warm_lt; omega) k
 
 theorem two_cover (a_nf : NF a) (a_lim : Lim a) (three_a : three < a) (wt_a : wt a ≤ 11) : F a first ≤ F a (F a 3) := by
   have big := first_huge
@@ -138,16 +207,69 @@ theorem previous_gap : 12*F (τ 2) 3+16 ≤ F (S 1) 3 := by
   have := surplus (n := F (τ 2) 3) (τ_nf 2) (.inl (lt_trans three_β β_lt)) (by omega)
   omega
 
-theorem new_gap : 12*cutoff+16 ≤ F (next θ) 3 := by
+theorem inner_gap (ha : NF a) (t : three < a) :
+    12*F three (F a (F a 3))+16 ≤ F (next a) 3 := by
+  have b : first ≤ F a 3 := F_le three_nf ha (.inl t) (by have := three_cost; omega)
   have := first_huge
-  have := first_peak
-  have le : cutoff ≤ F θ peak :=
-    F_le three_nf θ_nf (.inl three_θ) (by have := three_cost; omega)
-  have := peak_le
-  have := surplus θ_nf (.inl three_θ) (n := F θ peak) (by omega)
-  rw [F,hier_succ _ _ θ_nf]
-  change _ ≤ F θ (F θ peak)
+  have := F_gt a (F a 3)
+  have j := F_le three_nf ha (.inl t) (x := F a (F a 3)) (by have := three_cost; omega)
+  have := F_gt a (F a (F a 3))
+  have := surplus ha (.inl t) (n := F a (F a (F a 3))) (by omega)
+  rw [F,hier_succ _ _ ha]
+  change 12*F three (F a (F a 3))+16 ≤ F a (F a (F a (F a 3)))
   omega
+
+theorem cubic_gap : 12*cubic+16 ≤ F (next θ) 3 := inner_gap θ_nf three_θ
+
+theorem index_gap (ha : NF a) (hb : NF b) (t : three < a) (lt : a < b)
+    (w : wt (next a) ≤ 13) : 12*F a 3+16 ≤ F b 3 := by
+  have h := F_le ha.next hb (next_le ha hb lt) (x := 3) w
+  apply Nat.le_trans _ h
+  rw [F,hier_succ _ _ ha]
+  apply Nat.le_trans _ (second (F_gt _) (by decide))
+  change 12*F a 3+16 ≤ F a (F a 3)
+  have b : first ≤ F a 3 := F_le three_nf ha (.inl t) (by have := three_cost; omega)
+  have := first_huge
+  have := surplus ha (.inl t) (n := F a 3) (by omega)
+  omega
+
+theorem V_next_room : 32*F V first+32 ≤ F (next V) 3 := by
+  have h := two_cover (NF.high 0) (lim_S 0) (three_low 0) (by rw [wt_S]; decide)
+  change F V first ≤ F V (F V 3) at h
+  have g := F_gt V first
+  have := first_huge
+  have t := surplus (NF.high 0) (.inl (three_low 0)) (n := F V (F V 3)) (by omega)
+  change 32*F V (F V 3)+32 ≤ F V (F V (F V 3)) at t
+  rw [F,hier_succ _ _ (.high 0)]
+  change 32*F V first+32 ≤ F V (F V (F V (F V 3)))
+  have := F_gt V (F V (F V (F V 3)))
+  omega
+
+theorem sharp_gap : 12*sharp+16 ≤ F (next κ) 3 := by
+  have h := F_le (NF.high 0).next κ_nf (next_le (.high 0) κ_nf V_κ) (x := 3)
+    (by have w := (NF.high 0).next_wt; rw [wt_S] at w; omega)
+  have k := limit_room κ_nf κ_spec.1 three_κ wt_κ
+    (by have := first_huge; have := F_gt V first; omega : 3 ≤ F V first)
+    (Nat.le_trans V_next_room h)
+  have := F_gt three sharp
+  have := F_gt κ (F κ 3)
+  have t := inner_gap κ_nf three_κ
+  have q := F_gt three (F κ (F κ 3))
+  change 32*F three sharp+32 ≤ F κ (F κ 3) at k
+  omega
+
+theorem new_gap : 12*cutoff+16 ≤ F (next κ) 3 := by
+  have := tight_gap; have := sharp_gap; omega
+
+theorem square_gap : 12*F (next κ) 3+16 ≤ F γ 3 :=
+  index_gap κ_nf.next γ_nf (lt_trans three_κ κ_nf.lt_next)
+    (γ_lim.closed γ_nf κ_nf κ_γ)
+    (by have := wt_κ; have := κ_nf.next_wt; have := κ_nf.next.next_wt; omega)
+
+theorem square_cubic : 12*F γ 3+16 ≤ cubic := by
+  have e := index_gap γ_nf θ_nf three_γ γ_θ
+    (by have : wt γ ≤ 4 := short_wt 1; have := γ_nf.next_wt; omega)
+  exact Nat.le_trans e (Nat.le_trans (Nat.le_of_lt (F_gt _ _)) (Nat.le_of_lt (F_gt _ _)))
 
 theorem cutoff_gap : 12*F (next θ) 3+16 ≤ threshold := by
   have j : wt θ ≤ 6 := short_wt 2

@@ -11,7 +11,20 @@ ROOT = Path(__file__).resolve().parents[2]
 BIN = ROOT / "audit" / "tools"
 EXE = ".exe" if os.name == "nt" else ""
 EXPORT = BIN / "lean4export-15f6055e299ad5b89345e533cc2192f4cc00f659" / ".lake" / "build" / "bin" / ("lean4export" + EXE)
-GOALS = """Tree3.tree3_fgh_interval
+GOALS = """Tree3.tree3_fgh_window
+Tree3.vertex_fgh_window
+Tree3.tree3_fgh_adjacent
+Tree3.tree3_fgh_refinement
+Tree3.tree3_fgh_indices
+Tree3.tree3_fgh_boundary
+Tree3.tree3_fgh_above_index
+Tree3.tree3_fgh_triple_below
+Tree3.tree3_fgh_triple_above
+Phi.Rate.log_length
+Phi.Seed.Triple.separates
+Phi.Seed.Triple.reduce
+Phi.limit_room
+Tree3.tree3_fgh_interval
 Tree3.vertex_fgh_interval
 Tree3.tree3_fgh_next_lower
 Tree3.tree3_fgh_below

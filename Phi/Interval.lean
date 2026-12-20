@@ -44,7 +44,7 @@ theorem VV_gap : 12*F (next V) 3+16 ≤ F (V ⊞ V) 3 := by
   unfold V at *
   omega
 
-theorem cutoff_lt : target cutoff < target (F (next θ) 3) := target_lt new_gap
+theorem cutoff_lt : target cubic < target (F (next θ) 3) := target_lt cubic_gap
 theorem previous_lt : target (F (next θ) 3) < target threshold := target_lt cutoff_gap
 
 end Phi
@@ -62,7 +62,7 @@ theorem tree3_fgh_interval :
   rw [ordinary_Λ,θ_eq,VV_eq,f_small ((NF.high 0).add (.high 0)) VV_B,
     f_small θ_nf.next ((lim_S 3).closed (.high 3) θ_nf θ_B)]
   exact ⟨by rw [Λ_eq]; exact Seed.lower_double (Nat.le_refl _),
-    upper_cutoff _ (by have := new_gap; omega)⟩
+    upper_cubic _ (by have := cubic_gap; omega)⟩
 
 theorem tree3_fgh_below (x : Nat) (h : x ≤ f (ordinalSum (φω 0) (φω 0)) 3) :
     f (ordinalSum (φω 3) (φω 0)) x < TREE3 := by
@@ -117,7 +117,7 @@ theorem tree3_fgh_comparison :
   have low := lt_trans β_lt (lt_trans (τ_small 2).lt (high_lt (show 1 < 3 by decide)))
   rw [ordinary_Λ,θ_eq,β_eq,f_small three_nf (three_low _),f_small θ_nf θ_B,
       f_small θ_nf.next ((lim_S 3).closed (.high 3) θ_nf θ_B),f_small β_nf low]
-  refine ⟨upper_cutoff _ (Nat.le_refl _),?_⟩
+  refine ⟨upper_cubic _ (Nat.le_refl _),?_⟩
   rw [Λ_eq]
   exact ⟨cutoff_lt,previous_lt⟩
 

@@ -215,8 +215,11 @@ theorem upper_cutoff (z : Nat) (h : cutoff ≤ z) : TREE3 < f Λ z := by
   rw [Λ_eq,← e]
   omega
 
+theorem upper_cubic (z : Nat) (h : cubic ≤ z) : TREE3 < f Λ z :=
+  upper_cutoff z (by have := new_gap; have := square_gap; have := square_cubic; omega)
+
 theorem upper_threshold (z : Nat) (h : threshold ≤ z) : TREE3 < f Λ z :=
-  upper_cutoff z (by have := new_gap; have := cutoff_gap; omega)
+  upper_cubic z (by have := cubic_gap; have := cutoff_gap; omega)
 
 theorem upper_tower (z : Nat) (h : F (τ 2) 3 ≤ z) : TREE3 < f Λ z :=
   upper_threshold z (by have := launch; have := next_cover; omega)

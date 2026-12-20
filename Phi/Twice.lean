@@ -111,7 +111,7 @@ theorem runV (ha : Small 0 a) (ht : Small 0 t) (x) :
       unfold fuel at *
       omega
 
-private theorem start_size : sz (C (diag 20)) ≤ 200 := by
+theorem diag_size (n : Nat) : sz (C (diag n)) ≤ 4*n+20 := by
   have z (i) : sums unit (List.replicate i Z) = List.replicate i unit := by
     induction i with
     | zero => rfl
@@ -121,15 +121,17 @@ private theorem start_size : sz (C (diag 20)) ≤ 200 := by
     change sz (C (op [Z])) = 4
     rw [e,slots,sums,NF.zero.addZ,sums,List.map_cons,List.map_cons,List.map_cons,C_Z]
     rfl
-  have g := (Branch.large (xs := unit::List.replicate 20 Z)
-    (.inr (Atom.op _).ne) (diag_norm 20)).enc
+  have g := (Branch.large (xs := unit::List.replicate n Z)
+    (.inr (Atom.op _).ne) (diag_norm n)).enc
   rw [diag,g,slots,sums,NF.unit.Zadd,z]
   have w (i) : forestSize ((List.replicate i unit).map C) = 4*i := by
     induction i with
     | zero => rfl
     | succ i ih => rw [List.replicate_succ,List.map_cons,forestSize,s,ih]; omega
-  simp only [sz,List.map_cons,forestSize,w,C_Z,s]
-  decide
+  simp only [sz,List.map_cons,forestSize,w,C_Z,s,show sz (leaf 0) = 1 by rfl]
+  omega
+
+theorem start_size : sz (C (diag 20)) ≤ 200 := Nat.le_trans (diag_size 20) (by decide)
 
 theorem large_group (q) (big : 262140 ≤ q) {y}
     (e : y ≤ F (V ⊞ V) 3) : Win q (diag 20) y := by

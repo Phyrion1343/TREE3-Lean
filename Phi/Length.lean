@@ -50,19 +50,24 @@ theorem second {g : Nat → Nat} (hg : ∀ n, n < g n) (h : 1 ≤ x) :
     rw [iter]
     exact Nat.le_trans (Nat.le_add_right _ _) (gain _ hg _ _)
 
-theorem after_pay {d : Nat} (h : Rate Tree P a w) (p : 1 ≤ i)
+theorem pay_three {d : Nat} (h : Rate Tree P a w) (p : 1 ≤ i)
     (start : 16*(w+i+1) ≤ x) (k : d ≤ w+i) (e : v ≤ overhead d) :
-    16*(v+(i+1)+1) ≤ F (bump a) x := by
+    16*(v+(i+1)+1) ≤ F three x := by
   have s := h.pos
   have t := upper_budget (M := 1) (x := x) s p (Nat.le_refl _) (by simpa using start)
     (d := d) (by simpa using k) e
   have q : i+1 ≤ 1*overhead d*(i+1) := Nat.le_mul_of_pos_left _ (by simpa using overhead_pos d)
-  have f := Nat.le_trans (F_three (x := x) (by omega)) (F_le three_nf h.nf.bump (three_bump h.nf)
-    (by have := three_cost; omega))
+  have f := F_three (x := x) (by omega)
   have big : 2^(2^x) ≤ 2^(2^(2^(x+1))) :=
     Nat.pow_le_pow_right (by decide) (Nat.pow_le_pow_right (by decide)
       (Nat.le_of_lt (Nat.lt_trans (Nat.lt_succ_self _) Nat.lt_two_pow_self)))
   exact Nat.le_trans (by omega) (Nat.le_trans t.1 (Nat.le_trans t.2 (Nat.le_trans big f)))
+
+theorem after_pay {d : Nat} (h : Rate Tree P a w) (p : 1 ≤ i)
+    (start : 16*(w+i+1) ≤ x) (k : d ≤ w+i) (e : v ≤ overhead d) :
+    16*(v+(i+1)+1) ≤ F (bump a) x := by
+  exact Nat.le_trans (pay_three h p start k e)
+    (F_le three_nf h.nf.bump (three_bump h.nf) (by have := three_cost; omega))
 
 theorem Rate.length (h : Rate Tree P a w) (r : Run sz Emb i l) (ok : All P l)
     (p : 1 ≤ i) (start : 16*(w+i+1) ≤ x) : i + l.length ≤ F (idx a) x := by

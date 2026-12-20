@@ -4,15 +4,25 @@
 
 ## 快速增长层级中的上下界
 
-令 $V=\varphi(1@\omega)$，$\alpha=\varphi(1@\omega,3@0)+V$。采用[本项目的基本序列和迭代约定](FGH.md)，[主定理](Phi/Interval.lean) `Tree3.tree3_fgh_interval` 证明了
+令 $V=\varphi(1@\omega)$，$\alpha=\varphi(1@\omega,3@0)+V$，$\kappa=V\cdot3=V+V+V$。固定[本项目的基本序列和后继迭代约定](FGH.md)后，[主定理](Phi/Adjacent.lean) `Tree3.tree3_fgh_adjacent` 给出相邻下标的界
 
 $$
-\boxed{F_\alpha(F_{V\cdot2}(3))<\mathrm{TREE}(3)<F_\alpha(F_{V^3+1}(3)).}
+\boxed{F_\alpha(F_\kappa(3))<\mathrm{TREE}(3)<F_\alpha(F_{\kappa+1}(3)).}
 $$
 
-乘法和幂都是序数运算。Lean 中使用 $V+V$ 和 $\varphi(V+V+V)+1$。因为 $\varphi(V)=\omega^V=V$，后一项可以写成 $V^3+1$。`Tree3.vertex_fgh_interval` 直接使用顶点嵌入。
+更紧的界在两侧使用同一个函数 $H(x)=F_\alpha(F_\kappa(x))$。
 
-$F_\alpha(F_{V+1}(3))$ 已严格低于左端。右端还可收紧到 $F_\alpha(F_3(F_{V^3}(F_{V^3}(3))))$。这些数值比较都有 Lean 证明。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
+$$
+\boxed{H(5000)<\mathrm{TREE}(3)<H(F_V(F_3(3))).}
+$$
+
+`Tree3.tree3_fgh_window` 和 `Tree3.vertex_fgh_window` 分别使用递归嵌入和顶点嵌入。`Tree3.tree3_fgh_refinement` 还验证了 $H(3)<H(5000)$ 以及
+
+$$
+H(F_V(F_3(3))) < H(F_{V+1}(3)) < F_\alpha(F_{\kappa+1}(3)) < F_\alpha(F_{V^2}(3)).
+$$
+
+这里 $V^2$ 表示序数平方，Lean 中写作 $\varphi(V+V)$。以上严格比较都针对实际函数值。可查看[证明路线](FGH.md)、[完整命题与公理依赖](audit/fgh/lean.log)及[独立检查器日志](audit/fgh/replay.log)。
 
 ## 梅森数与真因子
 

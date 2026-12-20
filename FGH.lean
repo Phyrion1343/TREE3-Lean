@@ -2,6 +2,19 @@ import Phi
 
 /-! Re-run with `lake env lean FGH.lean` to display types and dependencies. -/
 
+#check Tree3.tree3_fgh_window
+#check Tree3.vertex_fgh_window
+#check Tree3.tree3_fgh_adjacent
+#check Tree3.tree3_fgh_refinement
+#check Tree3.tree3_fgh_indices
+#check Tree3.tree3_fgh_boundary
+#check Tree3.tree3_fgh_above_index
+#check Tree3.tree3_fgh_triple_below
+#check Tree3.tree3_fgh_triple_above
+#check Phi.Rate.log_length
+#check Phi.Seed.Triple.separates
+#check Phi.Seed.Triple.reduce
+#check Phi.limit_room
 #check Tree3.tree3_fgh_interval
 #check Tree3.vertex_fgh_interval
 #check Tree3.tree3_fgh_next_lower
@@ -40,6 +53,19 @@ import Phi
 #check Phi.f_succ
 #check Phi.f_lim
 
+#print axioms Tree3.tree3_fgh_window
+#print axioms Tree3.vertex_fgh_window
+#print axioms Tree3.tree3_fgh_adjacent
+#print axioms Tree3.tree3_fgh_refinement
+#print axioms Tree3.tree3_fgh_indices
+#print axioms Tree3.tree3_fgh_boundary
+#print axioms Tree3.tree3_fgh_above_index
+#print axioms Tree3.tree3_fgh_triple_below
+#print axioms Tree3.tree3_fgh_triple_above
+#print axioms Phi.Rate.log_length
+#print axioms Phi.Seed.Triple.separates
+#print axioms Phi.Seed.Triple.reduce
+#print axioms Phi.limit_room
 #print axioms Tree3.tree3_fgh_interval
 #print axioms Tree3.vertex_fgh_interval
 #print axioms Tree3.tree3_fgh_next_lower

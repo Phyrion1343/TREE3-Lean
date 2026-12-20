@@ -1,4 +1,5 @@
 import Phi.ShortForest
+import Phi.Descent
 
 /-! Non-pivot terms after the eighth tree. Two markers already cost
 eight vertices before adding the root. -/
@@ -58,7 +59,7 @@ theorem triple_mono (c) : All (Mono c) (triple c) := by
   simp [All,triple,h]
 
 theorem reserve_big : 1000000 ≤ reserve :=
-  Nat.le_trans first_huge (Nat.le_trans first_warm (Nat.le_of_lt warm_lt))
+  Nat.le_trans warm_big (Nat.le_of_lt warm_lt)
 
 theorem capped_length (r : Run sz Emb i k) (ok : All (Capped c a M l) k)
     (p : All (Mono c) l) (cost : forestSize l ≤ reserve) (len : l.length ≤ 3)
@@ -84,9 +85,7 @@ theorem capped_length (r : Run sz Emb i k) (ok : All (Capped c a M l) k)
     rw [Nat.mul_succ]; have := Nat.le_mul_of_pos_left reserve
       (show 0 < 400*W+2 by omega); omega
   change Rate Tree _ _ (1+1+(1+130*W+(1+130*W+130*W))) at g
-  have bd := g.length (x := startArg) r ok lo (by omega)
-  exact Nat.le_trans bd (F_le g.nf.idx θ_nf (.inl (four_limit g.nf θ_nf θ_lim f))
-    (by have := wt_idx g.nf; have := g.wt; omega))
+  exact g.log_length κ_nf κ_spec.1 κ_spec.2 three_κ f r ok lo (by omega)
 
 def Few (c : Color) (M : RT) :=
   FixedRoot c [M] (fun l => All (Mono c) l ∧ l.length ≤ 3)
@@ -98,51 +97,178 @@ theorem Waiting.has (p : Waiting c M t) : Emb M t := by
   · exact below (f.symm.subset List.mem_cons_self)
   · exact below (f.symm.subset List.mem_cons_self)
 
-theorem four_length (r : Run sz Emb i (t::k)) (ok : All (LongWait c M) (t::k))
-    (four : sz M = 4) (lo : 9 ≤ i) (hi : i ≤ 11)
-    (a : FixedRoot c [M] (fun l => All (Mono c) l ∧ l.length ≤ 4) t) :
-    i+(t::k).length ≤ reserve := by
-  obtain ⟨cost,bad,tail⟩ := r.uncons
-  obtain ⟨l,m,rfl,e,p,z⟩ := a
-  have len : m.length = 4 := by
-    have h := (all_cons ok).1.2
-    exact Nat.le_antisymm z (Nat.le_of_not_gt fun j => h ⟨_,_,rfl,e,p,by omega⟩)
-  have s : forestSize m ≤ 6 := by
-    rw [sz,perm_cost e] at cost
-    change sz M+forestSize m+1 ≤ i at cost
-    omega
-  obtain ⟨b,u,lenb,sb,link⟩ := thin_four p len s
-  have w : overhead (2+4) ≤ scale :=
-    Nat.le_trans (overhead_mono (by decide : 2+4 ≤ 20)) (Nat.le_add_right _ _)
-  have left := miss_bound u sb (Nat.le_of_eq lenb) (by decide) w
-  have right := miss_bound (c := c) (l := pairLeaf c) (by
-    have h := (all_cons (triple_mono c)).2
-    exact h) (by change 2 ≤ 4; decide) (i := 2) (Nat.le_refl _) (by decide) w
-  have atom : Atom γ := .op _
-  obtain ⟨d,g,f⟩ := ((one_rate M 0).up V_γ).union
-    ((left.fixed c [M]).union (right.fixed c [M,M]) γ_nf atom) γ_nf atom
-  have mul := scale_big
-  have big := first_huge
-  have := first_warm
-  have bd := g.length (x := warm) tail (by
-    intro x hx
-    obtain ⟨xv,small⟩ := (all_cons ok).2 x hx
-    rcases xv with a|⟨s,w,rfl,j,v⟩|a
-    · exact .inl a
-    · have long : 4 ≤ w.length := Nat.le_of_not_gt (fun q => small ⟨_,_,rfl,j,v,by omega⟩)
-      exact .inr (.inl ⟨_,_,rfl,j,v,fun q => bad _ hx ((perm_emb _ e).trans
-        ((deck_into _ _ (link w v long q)).trans (perm_emb _ j.symm)))⟩)
-    · exact .inr (.inr a)) (by omega) (by omega)
-  rw [List.length_cons,show i+(k.length+1)=i+1+k.length by omega]
-  exact Nat.le_trans bd (F_le g.nf.idx γ_nf (.inl (four_limit g.nf γ_nf γ_lim f))
-    (by have := wt_idx g.nf; have := g.wt; omega))
-
 private theorem close_marker (r : Run sz Emb i (M::k)) (ok : All (LongWait c M) (M::k))
-    (hi : i ≤ 11) : i+(M::k).length ≤ reserve := by
+    (hi : i ≤ 12) : i+(M::k).length ≤ reserve := by
   cases k with
   | nil => simp; have := reserve_big; omega
   | cons y ys => exact (r.uncons.2.1 _ List.mem_cons_self
       ((all_cons ok).2 _ List.mem_cons_self).1.has).elim
+
+private theorem low_tail {b : List RT} {u}
+    (h : Mono c u) (small : sz u ≤ 12) (r : Run sz Emb i k)
+    (ok : All (fun t => t = M ∨ FixedRoot c b (All (Tree.cut (Mono c) u)) t) k)
+    (lo : 1 ≤ i) (hi : i ≤ 13) : i+k.length ≤ reserve := by
+  obtain ⟨a,v,lt,le,g⟩ := (mono_rate c).cut h
+  have m : Rated Tree (Tree.cut (Mono c) u) V scale := by
+    refine ⟨_,g.weaken (Nat.le_trans le (Nat.le_trans (overhead_mono ?_) (Nat.le_add_right _ _))),lt⟩
+    change 2+sz u ≤ 20; omega
+  obtain ⟨d,f,l⟩ := (one_rate M 0).sum (m.bag.fixed c b)
+  have := scale_pos
+  have cost : 16*(1+1+(scale+1)+i+1) ≤ warm := by unfold warm; omega
+  have p := f.length r ok lo cost
+  exact Nat.le_trans p (F_le f.nf.idx (.high 0)
+    (.inl (four_limit f.nf (.high 0) (lim_S 0) l))
+    (by have := wt_idx f.nf; have := f.wt; omega))
+
+private def ThreeTips (c : Color) (w : List RT) :=
+  ∃ x, w.Perm [leaf c,leaf c,leaf c,x]
+
+private def edges (c : Color) := [up c (leaf c),up c (leaf c)]
+
+private theorem single_or_edges (p : All (Mono c) l) (len : l.length = 4) :
+    ThreeTips c l ∨ Matches Emb (edges c) l := by
+  have pick : ∃ x m, l.Perm (x::m) ∧ (∀ y ∈ m, 1 < sz y → 1 < sz x) := by
+    by_cases h : ∃ x ∈ l, 1 < sz x
+    · obtain ⟨x,v,e⟩ := h
+      obtain ⟨m,u⟩ := pop v
+      exact ⟨_,_,u,fun _ _ _ => e⟩
+    · cases l with
+      | nil => contradiction
+      | cons x l => exact ⟨_,_,List.Perm.refl _,fun y m s =>
+          (h ⟨_,List.mem_cons_of_mem _ m,s⟩).elim⟩
+  obtain ⟨x,m,e,t⟩ := pick
+  obtain ⟨px,pm⟩ := all_cons (all_perm e p)
+  by_cases z : ∃ y ∈ m, 1 < sz y
+  · obtain ⟨y,v,s⟩ := z
+    obtain ⟨a,j⟩ := pop v
+    exact .inr ((Matches.cons (px.edge (t _ v s)) (.cons ((pm y v).edge s) (.nil a))).whole
+      (perm_matches (e.trans (j.cons x)).symm))
+  · have u (y) (v : y ∈ m) : y = leaf c :=
+      small_mono (pm _ v) (Nat.le_of_not_gt fun b => z ⟨_,v,b⟩)
+    have h : m = List.replicate 3 (leaf c) :=
+      List.eq_replicate_iff.mpr ⟨by have := e.length_eq; rw [List.length_cons] at this; omega,u⟩
+    subst m
+    exact .inl ⟨x,e.trans (List.perm_append_singleton _ _).symm⟩
+
+private theorem pair_forced (p : All (Mono c) l) (len : l.length = 4)
+    (s : forestSize l ≤ 6) (n : ¬ ThreeTips c l) :
+    6 ≤ forestSize l ∧ ∀ w, All (Mono c) w → 4 ≤ w.length →
+      Matches Emb (edges c) w → Matches Emb l w := by
+  obtain ⟨u,a⟩ := trim p (by omega)
+  have q := (all_cons (all_perm a p)).2
+  have lu := a.length_eq
+  rw [List.length_cons] at lu
+  rw [perm_cost a,forestSize,show sz (leaf c) = 1 by rfl] at s
+  obtain ⟨k,b⟩ := trim q (by omega)
+  have lk := b.length_eq
+  rw [List.length_cons] at lk
+  have f := a.trans (b.cons _)
+  have m := (all_cons (all_perm b q)).2
+  rw [perm_cost b,forestSize,show sz (leaf c) = 1 by rfl] at s
+  have two : k.length = 2 := by omega
+  have shape : ∃ y z, k = [y,z] := by
+    cases k with
+    | nil => contradiction
+    | cons y k =>
+      obtain ⟨z,rfl⟩ := List.length_eq_one_iff.mp (by rw [List.length_cons] at two; omega : k.length = 1)
+      exact ⟨_,_,rfl⟩
+  obtain ⟨y,z,rfl⟩ := shape
+  have large : 4 ≤ forestSize [y,z] := by
+    apply Nat.le_of_not_gt
+    intro g
+    obtain ⟨w,d⟩ := trim m g
+    obtain ⟨x,rfl⟩ := List.length_eq_one_iff.mp (Nat.succ.inj d.length_eq.symm)
+    exact n ⟨x,f.trans ((d.cons _).cons _)⟩
+  have edge {t : RT} (h : Mono c t) (u : sz t ≤ 2) (v : 1 < sz t) : t = up c (leaf c) := by
+    cases t with
+    | node a l =>
+      have e : a = c := h.head
+      subst a
+      rcases node_two ((mono_closed c).res c _ h) u with rfl|rfl
+      · exact ((by decide : ¬ 1 < 1) v).elim
+      · rfl
+  have ne (w) (r : w ∈ [y,z]) : 1 < sz w := by
+    apply Nat.lt_of_not_ge
+    intro v
+    have e := small_mono (m _ r) v
+    obtain ⟨a,d⟩ := pop r
+    obtain ⟨x,rfl⟩ := List.length_eq_one_iff.mp (Nat.succ.inj d.length_eq.symm)
+    rw [e] at d
+    exact n ⟨x,f.trans ((d.cons _).cons _)⟩
+  have ey := ne y (by simp)
+  have ez := ne z (by simp)
+  simp only [forestSize] at s
+  rw [edge (m y (by simp)) (by omega) ey,edge (m z (by simp)) (by omega) ez] at f
+  refine ⟨by rw [perm_cost f]; exact Nat.le_refl 6,?_⟩
+  intro w hw lw v
+  exact (perm_matches f).whole (spare_slot hw (by change 3 < _; omega)
+    (spare_slot hw (by change 2 < _; omega) v))
+
+private def OnlyOne (c : Color) (M : RT) (k : List RT) :=
+  ∀ t ∈ k, ¬ FixedRoot c [M,M] (Miss c (pairLeaf c)) t
+
+private theorem single_end {v} (r : Run sz Emb i (node c l::k))
+    (ok : All (LongWait c M) (node c l::k)) (no : OnlyOne c M k)
+    (lo : 10 ≤ i) (hi : i ≤ 12) (e : l.Perm (M::v)) (p : All (Mono c) v)
+    (h : ThreeTips c v) : i+(node c l::k).length ≤ reserve := by
+  obtain ⟨x,d⟩ := h
+  obtain ⟨cost,bad,tail⟩ := r.uncons
+  rw [sz,perm_cost (e.trans (d.cons M))] at cost
+  simp only [forestSize] at cost
+  have u := all_perm d p x (by simp)
+  rw [List.length_cons,show i+(k.length+1)=i+1+k.length by omega]
+  apply low_tail (M := M) (b := [M]) u (by omega) tail _ (by omega) (by omega)
+  intro t ht
+  obtain ⟨a,b⟩ := (all_cons ok).2 t ht
+  rcases a with w|⟨l',w,rfl,j,y⟩|w
+  · exact .inl w
+  · have len : 4 ≤ w.length := Nat.le_of_not_gt (fun g => b ⟨_,_,rfl,j,y,by omega⟩)
+    refine .inr ⟨_,_,rfl,j,fun t m => ⟨y t m,?_⟩⟩
+    intro c
+    obtain ⟨z,g⟩ := pop m
+    have q : Matches Emb [x] w := (Matches.cons c (.nil z)).whole (perm_matches g.symm)
+    have f := spare_slot y (by change 1 < _; omega) q
+    have f := spare_slot y (by change 2 < _; omega) f
+    have f := spare_slot y (by change 3 < _; omega) f
+    exact bad _ ht ((perm_emb _ e).trans
+      ((deck_into _ _ ((perm_matches d).whole f)).trans (perm_emb _ j.symm)))
+  · exact (no _ ht w).elim
+
+/-- With just six vertices for four children, the only exception
+to three leaves is a pair of two-vertex trees and two leaves. -/
+private theorem four_length (r : Run sz Emb i (t::k)) (ok : All (LongWait c M) (t::k))
+    (four : sz M = 4) (lo : 10 ≤ i) (hi : i ≤ 11)
+    (a : FixedRoot c [M] (fun l => All (Mono c) l ∧ l.length ≤ 4) t)
+    (no : OnlyOne c M k)
+    (short : i = 11 → ∀ x ∈ k, ∀ l w, x = node c l → l.Perm (M::w) →
+      All (Mono c) w → w.length ≤ 4) :
+    i+(t::k).length ≤ reserve := by
+  obtain ⟨l,m,rfl,e,p,z⟩ := a
+  have len : m.length = 4 := by
+    have h := (all_cons ok).1.2
+    exact Nat.le_antisymm z (Nat.le_of_not_gt fun j => h ⟨_,_,rfl,e,p,by omega⟩)
+  by_cases h : ThreeTips c m
+  · exact single_end r ok no lo (by omega) e p h
+  obtain ⟨cost,bad,tail⟩ := r.uncons
+  rw [sz,perm_cost e] at cost
+  change sz M+forestSize m+1 ≤ i at cost
+  obtain ⟨s,f⟩ := pair_forced p len (by omega) h
+  rw [List.length_cons,show i+(k.length+1)=i+1+k.length by omega]
+  have rest := (all_cons ok).2
+  cases k with
+  | nil => simp; have := reserve_big; omega
+  | cons t k =>
+    rcases (all_cons rest).1.1 with rfl|⟨l',w,rfl,j,y⟩|q
+    · exact close_marker tail rest (by omega)
+    · have long : 4 ≤ w.length := Nat.le_of_not_gt fun b =>
+        (all_cons rest).1.2 ⟨_,_,rfl,j,y,by omega⟩
+      have lw := Nat.le_antisymm (short (by omega) _ List.mem_cons_self _ _ rfl j y) long
+      rcases single_or_edges y lw with v|v
+      · exact single_end tail rest (fun x u => no x (List.mem_cons_of_mem _ u))
+          (by omega) (by omega) j y v
+      · exact (bad _ List.mem_cons_self ((perm_emb _ e).trans
+          ((deck_into _ _ (f w y long v)).trans (perm_emb _ j.symm)))).elim
+    · exact (no _ List.mem_cons_self q).elim
 
 private theorem after_double (r : Run sz Emb 10 k) (ok : All (LongWait c M) k)
     (four : sz M = 4) (no : ∀ t ∈ k, ¬ Emb (Deck c M [M]) t) : 10+k.length ≤ reserve := by
@@ -156,6 +282,7 @@ private theorem after_double (r : Run sz Emb 10 k) (ok : All (LongWait c M) k)
     · exact close_marker r ok (by decide)
     · by_cases a : m.length ≤ 4
       · exact four_length r ok four (by decide) (by decide) ⟨_,_,rfl,e,p,a⟩
+          (fun x m => stop x (List.mem_cons_of_mem _ m)) (by intro h; contradiction)
       obtain ⟨cost,bad,tail⟩ := r.uncons
       rw [sz,perm_cost e] at cost
       change sz M + forestSize m + 1 ≤ 10 at cost
@@ -167,12 +294,17 @@ private theorem after_double (r : Run sz Emb 10 k) (ok : All (LongWait c M) k)
       | cons x k =>
         rcases (all_cons rest).1.1 with rfl|⟨v,w,rfl,f,u⟩|q
         · exact close_marker tail rest (by decide)
-        · refine four_length tail rest four (by decide) (by decide) ⟨_,_,rfl,f,u,?_⟩
-          apply Nat.le_of_not_gt
-          intro larger
-          have b := fit_leaves p u (by omega) (by omega)
-          exact bad _ List.mem_cons_self
-            ((perm_emb _ e).trans ((deck_into _ _ b).trans (perm_emb _ f.symm)))
+        · have short (t) (h : t ∈ node c v::k) (l m) (eq : t = node c l)
+              (j : l.Perm (M::m)) (q : All (Mono c) m) : m.length ≤ 4 := by
+            subst t
+            apply Nat.le_of_not_gt
+            intro larger
+            have b := fit_leaves p q (by omega) (by omega)
+            exact bad _ h ((perm_emb _ e).trans ((deck_into _ _ b).trans (perm_emb _ j.symm)))
+          exact four_length tail rest four (by decide) (by decide)
+            ⟨_,_,rfl,f,u,short _ List.mem_cons_self _ _ rfl f u⟩
+            (fun x m => stop x (List.mem_cons_of_mem _ (List.mem_cons_of_mem _ m)))
+            (fun _ x m => short x (List.mem_cons_of_mem _ m))
         · exact (stop _ (List.mem_cons_of_mem _ List.mem_cons_self) q).elim
     · exact (stop _ List.mem_cons_self q).elim
 
@@ -187,7 +319,44 @@ theorem long_length (r : Run sz Emb 9 k) (ok : All (LongWait c M) k) (four : sz 
     · rw [sz,perm_cost f] at cost
       change sz M + forestSize w + 1 ≤ 9 at cost
       have := length_le_size w
-      exact four_length r ok four (by decide) (by decide) ⟨_,_,rfl,f,u,by omega⟩
+      have len : 4 ≤ w.length := Nat.le_of_not_gt fun g =>
+        (all_cons ok).1.2 ⟨_,_,rfl,f,u,by omega⟩
+      have stop (x) (m : x ∈ k) (h : FixedRoot c [M] (All (Mono c)) x) : False := by
+        obtain ⟨_,_,rfl,j,p⟩ := h
+        have low := (all_cons ok).2 _ m
+        apply bad _ m
+        apply (perm_emb _ f).trans
+        refine (deck_into _ _ (fit_leaves u p (by omega) ?_)).trans (perm_emb _ j.symm)
+        exact Nat.le_of_not_gt fun g => low.2 ⟨_,_,rfl,j,p,by omega⟩
+      have a := (all_cons ok).2
+      rw [List.length_cons,show 9+(k.length+1)=10+k.length by omega]
+      cases k with
+      | nil => simp; have := reserve_big; omega
+      | cons x k =>
+        rcases (all_cons a).1.1 with rfl|p|⟨b,d,rfl,j,p,_⟩
+        · exact close_marker tail a (by decide)
+        · exact (stop _ List.mem_cons_self p).elim
+        obtain ⟨s,no,run⟩ := tail.uncons
+        rw [sz,perm_cost j] at s
+        change sz M+(sz M+forestSize d)+1 ≤ 10 at s
+        have := length_le_size d
+        rw [List.length_cons,show 10+(k.length+1)=11+k.length by omega]
+        apply low_tail (M := M) (b := [M,M]) (all_cons (triple_mono c)).1
+          (by change 1 ≤ 12; decide) run _ (by decide) (by decide)
+        intro t m
+        have h := List.mem_cons_of_mem (node c b) m
+        rcases (a _ h).1 with eq|g|⟨y,z,rfl,r,pl,_⟩
+        · exact .inl eq
+        · exact (stop _ h g).elim
+        · refine .inr ⟨_,_,rfl,r,?_⟩
+          intro v hv
+          have pos := List.length_pos_of_mem hv
+          have t := fit_leaves p pl (by
+            cases d with
+            | nil => exact Nat.le_refl _
+            | cons => rw [List.length_cons]; omega) (by omega)
+          exact (no _ m ((perm_emb _ j).trans
+            ((deck_into _ _ (.cons (.refl _) t)).trans (perm_emb _ r.symm)))).elim
     · rw [sz,perm_cost f] at cost
       change sz M + (sz M + forestSize w) + 1 ≤ 9 at cost
       have := length_le_size w
